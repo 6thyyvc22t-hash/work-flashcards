@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-11-28-approved-input-review-batch-57",
+  "revision": "2026-11-29-approved-input-review-batch-58",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 422,
+  "nextId": 423,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4229,6 +4229,16 @@
       "explanation": "文字コードは文字を識別するための数値などを定め、グリフは実際に表示・印刷される形状を表す。フォントはグリフの形状や文字との対応情報などを持つ。例えば同一の漢字でもフォントや異体字の扱いによって形状が異なることがある。Glyphは略語ではない。",
       "point": "ホストからWeb画面やPDF帳票へ移行する際は文字コード変換だけでなく、外字・異体字のグリフ、フォントの対応、PDFへのフォント埋め込み、端末やプリンタでの実際の表示・印刷結果を確認する。",
       "origin": "legacy-host-operation-reference-patterns.md 第9・10章（文字コード・外字・帳票出力）／system-modernization-anonymized.md（文字コード移行）／一般的なフォント・文字表現の知識"
+    },
+    {
+      "id": "422",
+      "section_no": 31,
+      "category": "認証/セキュリティ",
+      "question": "クレデンシャルとは何か？",
+      "answer": "Credential（認証情報）。パスワード、秘密鍵、証明書など、利用者やシステムの身元を確認するために使用される情報。",
+      "explanation": "利用者のログインやアプリケーション間の認証で、認証主体が正当であることを確認するために使用する情報の総称。例えばユーザーIDとパスワードの組合せ、クライアントIDとクライアントシークレット、クライアント証明書と対応する秘密鍵などがある。IDは識別子であり、IDだけでは通常、本人確認にならない。証明書自体は一般に秘密情報ではなく、対応する秘密鍵の保有を証明することで認証に利用される。Credentialは略語ではない。",
+      "point": "認証情報をソースコードや設定ファイルへ平文で埋め込まない。秘密情報はAzure Key Vaultなどで適切に管理し、有効期限、ローテーション、失効、アクセス権、ログへの漏えい防止を確認する。対応するAzureサービス間ではManaged Identity（マネージドID）を利用し、アプリケーションが長期的な秘密情報を直接管理する必要を減らせるか検討する。",
+      "origin": "system-modernization-anonymized.md 第9章（認証・認可・特権アクセス）／azure-architecture-glossary.md（Key Vault・マネージドID・サービスプリンシパル）／azure-hub-spoke-design-review.md（認証・実行ID・秘密情報管理）／一般的な認証技術知識"
     }
   ],
   "archivedCards": [],
