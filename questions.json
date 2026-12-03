@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-02-approved-input-review-batch-61",
+  "revision": "2026-12-03-palo-alto-added-436",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 436,
+  "nextId": 437,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4369,6 +4369,16 @@
       "explanation": "補足：最大多重度を4と設定する例では、対象となる処理を同時に4件まで実行できるよう制御する。上限を超えた要求の待機、拒否、再試行などの扱いは実行基盤の仕様・設定に依存する。最大多重度は実際の稼働数ではなく上限値を意味する。",
       "point": "上限の適用単位（サーバ、ジョブネット、実行基盤など）、超過時の挙動、ピーク時の処理時間、障害時の残存処理能力、DB接続数を確認する。設定値は性能試験と業務要件から決める。",
       "origin": "一般的なバッチ実行数制御の技術知識（提供資料からの関連補足）／legacy-host-operation-reference-patterns.md 第12章（バッチ運行・ジョブ管理）"
+    },
+    {
+      "id": "436",
+      "section_no": 32,
+      "category": "認証/セキュリティ",
+      "question": "Palo Altoとは何か？",
+      "answer": "Palo Alto Networks社が提供する次世代ファイアウォール（NGFW）製品。アプリケーション識別や侵入防御などにより、ネットワーク通信を保護する。",
+      "explanation": "NGFWはNext-Generation Firewallの略。Palo Alto Networksは企業名であり、実務では同社のファイアウォール製品を「Palo Alto」と呼ぶことがある。従来のIPアドレス・ポート番号に基づく制御に加え、アプリケーション識別、ユーザー識別、脅威検知などを組み合わせて通信を制御できる。",
+      "point": "ファイアウォールの配置場所、許可する通信、セキュリティポリシー、IPS機能、ログ監視、冗長化を確認する。",
+      "origin": "一般知識／ネットワークセキュリティ（Palo Alto NetworksのNGFW）"
     }
   ],
   "archivedCards": [],
