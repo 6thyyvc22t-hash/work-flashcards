@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-03-palo-alto-added-436",
+  "revision": "2026-12-03-approved-approval-budget-9-445",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 437,
+  "nextId": 446,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4379,6 +4379,96 @@
       "explanation": "NGFWはNext-Generation Firewallの略。Palo Alto Networksは企業名であり、実務では同社のファイアウォール製品を「Palo Alto」と呼ぶことがある。従来のIPアドレス・ポート番号に基づく制御に加え、アプリケーション識別、ユーザー識別、脅威検知などを組み合わせて通信を制御できる。",
       "point": "ファイアウォールの配置場所、許可する通信、セキュリティポリシー、IPS機能、ログ監視、冗長化を確認する。",
       "origin": "一般知識／ネットワークセキュリティ（Palo Alto NetworksのNGFW）"
+    },
+    {
+      "id": "437",
+      "section_no": 13,
+      "category": "開発/調達",
+      "question": "計画決裁とは何か？",
+      "answer": "案件の目的、概要、予定期間、概算予算などの計画を承認すること。",
+      "explanation": "事業やIT案件の必要性、実現方針、概算費用などを整理し、具体化に進むための判断を受ける。実施や発注の承認とは区別される場合がある。",
+      "point": "承認された目的・範囲・予算と後続の実施内容が整合するか、追加承認の要否を確認する。",
+      "origin": "approval-budget-management-glossary.md §3（一般化した学習知識）"
+    },
+    {
+      "id": "438",
+      "section_no": 14,
+      "category": "開発/調達",
+      "question": "実施決裁とは何か？",
+      "answer": "具体的な仕様、見積、実施方法、所要額などを踏まえて実施を承認すること。",
+      "explanation": "計画を具体化し、実施内容や費用、工程などを明確にして承認を受ける。契約・発注の承認と同一とは限らない。",
+      "point": "計画からの変更点、見積範囲、予算確保、契約・発注に必要な承認を確認する。",
+      "origin": "approval-budget-management-glossary.md §3（一般化した学習知識）"
+    },
+    {
+      "id": "439",
+      "section_no": 15,
+      "category": "開発/調達",
+      "question": "設備予算とは何か？",
+      "answer": "設備の取得や改良などの投資に関する予算。",
+      "explanation": "長期利用する設備やシステムなどへの投資を管理する予算区分の例。予算区分と会計上の資産認識は必ずしも一致しない。",
+      "point": "取得・改良の範囲、支出内訳、年度配分、適用される会計方針を確認する。",
+      "origin": "approval-budget-management-glossary.md §4（一般化した学習知識）"
+    },
+    {
+      "id": "440",
+      "section_no": 16,
+      "category": "開発/調達",
+      "question": "損益予算とは何か？",
+      "answer": "事業活動に伴う収益や費用を管理するための予算。",
+      "explanation": "事業活動による収益と費用を計画・管理する。ITでは保守費用や利用料などが費用に該当する場合があるが、具体的な扱いは会計方針による。",
+      "point": "設備予算との区分、継続費用、契約期間と費用認識の時期を確認する。",
+      "origin": "approval-budget-management-glossary.md §4（一般化した学習知識）"
+    },
+    {
+      "id": "441",
+      "section_no": 17,
+      "category": "開発/調達",
+      "question": "枠予算とは何か？",
+      "answer": "一定の案件や期間に対して予算総額を設定し、その範囲内で執行を管理する予算。",
+      "explanation": "個別案件の詳細が確定する前などに総額の枠を設け、その範囲で配分や執行を管理する。枠の確保だけで個別の実施が承認されるとは限らない。",
+      "point": "対象範囲、残額、個別案件の承認要件、枠を超える場合の手続きを確認する。",
+      "origin": "approval-budget-management-glossary.md §4（一般化した学習知識）"
+    },
+    {
+      "id": "442",
+      "section_no": 18,
+      "category": "開発/調達",
+      "question": "予算流用とは何か？",
+      "answer": "所定の手続きに従い、予算の配分を別の科目や案件などへ変更すること。",
+      "explanation": "当初の予算配分と実際の必要額が異なる場合に、認められた範囲で配分を見直す。流用可能な区分や条件は組織の制度による。",
+      "point": "流用元・流用先、残額、承認権限、年度や科目の制約、管理システムへの反映を確認する。",
+      "origin": "approval-budget-management-glossary.md §4（一般化した学習知識）"
+    },
+    {
+      "id": "443",
+      "section_no": 19,
+      "category": "開発/調達",
+      "question": "予算引当とは何か？",
+      "answer": "将来の支出に備えて、利用可能な予算の一部をあらかじめ確保すること。",
+      "explanation": "案件に必要な予算を確保し、他案件での重複使用などを防ぐ管理上の考え方。契約、実際の支払い、会計上の引当金とは区別する。",
+      "point": "引当額、契約額、執行額、残額の整合と、案件変更時の引当解除・更新を確認する。",
+      "origin": "approval-budget-management-glossary.md §4（一般化した学習知識）"
+    },
+    {
+      "id": "444",
+      "section_no": 20,
+      "category": "開発/調達",
+      "question": "無形固定資産とは何か？",
+      "answer": "物理的な形を持たない長期利用の資産。会計上の認識要件を満たすソフトウェアなどが該当する。",
+      "explanation": "ソフトウェアなどは利用目的や取得形態、適用される会計基準によって資産として認識される場合がある。すべてのIT支出が資産となるわけではない。",
+      "point": "開発・保守費用の区分、認識要件、取得原価、利用開始時期を会計担当と確認する。",
+      "origin": "approval-budget-management-glossary.md §5（一般化した学習知識）"
+    },
+    {
+      "id": "445",
+      "section_no": 21,
+      "category": "開発/調達",
+      "question": "建設仮勘定とは何か？",
+      "answer": "建設・取得途中の固定資産に関する支出を一時的に計上する勘定科目。",
+      "explanation": "完成・利用開始前の固定資産に関する支出を仮の勘定で管理し、所定の条件を満たした段階で適切な資産勘定へ振り替える。開発中のソフトウェアに使う勘定は会計方針による。",
+      "point": "計上対象、完成・利用開始の判定、段階リリース時の扱い、資産振替の根拠を確認する。",
+      "origin": "approval-budget-management-glossary.md §10（一般化した学習知識）"
     }
   ],
   "archivedCards": [],
