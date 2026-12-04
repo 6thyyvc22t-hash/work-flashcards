@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-logs-metrics-7-498",
+  "revision": "2026-12-04-approved-ucxsingle-3-501",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 499,
+  "nextId": 502,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4999,6 +4999,36 @@
       "explanation": "CPU（Central Processing Unit：中央処理装置）の使用率やリクエスト数などの測定値を時系列で収集し、性能評価、異常検知、容量計画に利用する。ログが個々の事象の記録であるのに対し、メトリクスは数値による状態把握に適している。",
       "point": "測定対象、単位、収集間隔、集計方法、警報閾値、保持期間を確認する。必要に応じてログと突き合わせて原因を調査する。",
       "origin": "azure-architecture-glossary.md 第7章（運用・監視・バックアップ）／一般的なシステム監視技術知識"
+    },
+    {
+      "id": "499",
+      "section_no": 40,
+      "category": "帳票",
+      "question": "UCXSingleとは何か？",
+      "answer": "Universal Connect/Xに同梱され、上位アプリケーションから任意のタイミングで帳票出力を指示するためのモジュール。",
+      "explanation": "UCXはUniversal Connect/Xの略。UCXSingleは、上位アプリケーションなどからUCXに即時処理を要求するためのモジュール。JOB ID（ジョブ識別子）やデータファイル名などを指定し、登録済みのジョブ定義に基づく帳票処理を要求する。",
+      "point": "呼出し方式、JOB ID、入力データファイル、出力先、処理結果の確認方法を確認する。使用可能な引数や動作は製品版・実行方式によって確認する。",
+      "origin": "ウイングアーク1st公式マニュアル 8-1 UCXSingleの概要：https://repo.svfcloud.com/manual/release/ja/ucx/ucx92/ja/2814281.html ／一般的な帳票出力・運用管理技術知識"
+    },
+    {
+      "id": "500",
+      "section_no": 41,
+      "category": "帳票",
+      "question": "UCXSingleとUniversal Connect/Xの違いは何か？",
+      "answer": "UCXSingleは帳票処理の実行指示を行い、Universal Connect/Xは指示された帳票処理の実行を管理する。",
+      "explanation": "UCX（Universal Connect/X）は帳票データの処理やSVF実行部との連携を制御する製品。UCXSingleはUCXに同梱される即時実行要求用のモジュールであり、単独で帳票を描画するエンジンではない。SVF実行部が帳票の生成・出力を担う。",
+      "point": "上位アプリケーション、UCXSingle、UCX、SVF実行部の責任分界を確認し、実行要求の受付と帳票処理の完了を区別する。",
+      "origin": "ウイングアーク1st公式マニュアル 8-1 UCXSingleの概要：https://repo.svfcloud.com/manual/release/ja/ucx/ucx92/ja/2814281.html ／一般的な帳票出力・運用管理技術知識"
+    },
+    {
+      "id": "501",
+      "section_no": 42,
+      "category": "帳票",
+      "question": "UCXSingleを利用する目的は何か？",
+      "answer": "上位アプリケーションやバッチ処理から、必要なタイミングで帳票の作成・出力を要求するため。",
+      "explanation": "UCXSingleを利用すると、定期的なファイル監視による起動を待たずに、上位処理の都合に合わせてUCX（Universal Connect/X）へ帳票処理を要求できる。例えば帳票用データの作成完了後に即時処理を要求する方式がある。",
+      "point": "データファイルの作成完了後に要求すること、二重実行の防止、異常時の再実行、終了結果の判定を確認する。即時要求が帳票の即時完成を保証するわけではない。",
+      "origin": "ウイングアーク1st公式マニュアル 8-1 UCXSingleの概要：https://repo.svfcloud.com/manual/release/ja/ucx/ucx92/ja/2814281.html ／一般的な帳票出力・運用管理技術知識"
     }
   ],
   "archivedCards": [],
