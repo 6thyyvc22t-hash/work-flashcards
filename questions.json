@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-client-credentials-http-5-514",
+  "revision": "2026-12-04-approved-service-principal-2-516",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 515,
+  "nextId": 517,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5159,6 +5159,26 @@
       "explanation": "HTTPはHypertext Transfer Protocolの略。例えばリクエストヘッダーのAuthorizationでアクセストークンを送り、Content-Typeで本文の形式を示す。ボディにはJSON（JavaScript Object Notation）形式の登録データや応答結果などを格納する。本文を持たないメッセージもある。",
       "point": "API仕様書でヘッダーとボディの必須項目、データ形式、認証情報の取扱いを確認する。アクセストークンや機密データがログに残らないようにする。",
       "origin": "RFC 9110（HTTP Semantics）§5・§6.3・§6.4：https://www.rfc-editor.org/rfc/rfc9110.html ／一般的なHTTP・REST API技術知識"
+    },
+    {
+      "id": "515",
+      "section_no": 42,
+      "category": "認証/セキュリティ",
+      "question": "サービスプリンシパルを利用する目的は何か？",
+      "answer": "人間のユーザーIDを使用せず、アプリケーションやシステム自身のIDで認証・アクセス権限の管理を行うため。",
+      "explanation": "Service Principal（サービスプリンシパル）は、Microsoft Entra IDのテナント内でアプリケーションなどを表すセキュリティ主体。例えばバッチ処理がAzure Storageにアクセスする際、アプリケーション自身の資格情報などを用いてアクセストークンを取得し、割り当てられた権限で処理を実行できる。人間のログインを必要としない処理に適している。",
+      "point": "サービスプリンシパルの作成だけでは対象リソースへの権限は付与されないため、Azure RBAC（Role-Based Access Control）などによる必要最小限の権限、資格情報の保管・更新、監査ログを確認する。対応する環境ではマネージドIDも検討する。",
+      "origin": "azure-architecture-glossary.md 第6章／Microsoft Learn（Application and service principal objects）：https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals ／ Microsoft Learn（Azure RBACの概要）：https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+    },
+    {
+      "id": "516",
+      "section_no": 43,
+      "category": "認証/セキュリティ",
+      "question": "プリンシパル（Principal）とは何か？",
+      "answer": "システムにアクセスするユーザーやアプリケーションなど、認証やアクセス制御の対象となる主体。",
+      "explanation": "Principalは認証・認可の対象となる主体を指す。Microsoft Entra IDやAzureのアクセス制御では、ユーザー、グループ、サービスプリンシパルなどがセキュリティプリンシパルとして扱われる。プリンシパルは誰に権限を与えるかを表し、ロールはどの操作を許可するかを表す。",
+      "point": "アクセス制御の設計では、権限を付与する主体、ロール、適用範囲（Scope）を区別する。表示名だけでなく対象のオブジェクトID（Object Identifier）も確認し、誤った主体への権限付与を防ぐ。",
+      "origin": "azure-architecture-glossary.md 第6章／Microsoft Learn（Application and service principal objects）：https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals ／ Microsoft Learn（Azure RBACの概要）：https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
     }
   ],
   "archivedCards": [],
