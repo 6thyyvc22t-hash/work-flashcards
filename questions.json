@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-adf-pipeline-485",
+  "revision": "2026-12-04-approved-session-affinity-2-487",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 486,
+  "nextId": 488,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4869,6 +4869,26 @@
       "explanation": "ADFはAzure Data Factoryの略。パイプライン（Pipeline）は一つ以上のアクティビティ（Activity：個々の処理）をまとめた論理的な単位。例えばデータの取得、変換、格納を一連の処理として定義し、依存関係や実行条件を制御する。トリガーによる自動起動のほか、手動操作やAPIを利用した外部からの起動も可能。",
       "point": "アクティビティの実行順序、依存関係、起動条件、パラメーター、異常時の再実行方法を確認する。外部ジョブ管理と連携する場合は二重起動を防ぎ、実行要求の成功とパイプラインの正常終了を区別する。",
       "origin": "azure-architecture-glossary.md（ADF）／Microsoft Learn（ADFのパイプラインとアクティビティ）：https://learn.microsoft.com/ja-jp/azure/data-factory/concepts-pipelines-activities ／Microsoft Learn（パイプラインの実行とトリガー）：https://learn.microsoft.com/ja-jp/azure/data-factory/concepts-pipeline-execution-triggers"
+    },
+    {
+      "id": "486",
+      "section_no": 34,
+      "category": "ネットワーク",
+      "question": "セッションアフィニティとは何か？",
+      "answer": "同じ利用者からの一連のリクエストを、原則として同じサーバーやインスタンスに振り分ける機能。",
+      "explanation": "Session Affinity（セッションアフィニティ）。Sticky Session（スティッキーセッション）とも呼ばれる。ロードバランサーなどがCookieや送信元IPアドレスなどの情報を用いて、後続の通信を同じバックエンドへ振り分ける。方式は製品によって異なり、障害や停止時まで接続先が保証されるわけではない。",
+      "point": "振り分け方式、Cookieの扱い、負荷の偏り、スケールインやサーバー障害時の動作を確認する。セッション情報自体を複製・共有する機能ではないことに注意する。",
+      "origin": "Microsoft Learn（Application Gatewayのセッションアフィニティ）：https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings ／一般的な負荷分散・Webセッション管理技術知識"
+    },
+    {
+      "id": "487",
+      "section_no": 35,
+      "category": "ネットワーク",
+      "question": "セッションアフィニティを有効にする目的は何か？",
+      "answer": "サーバー内に保持されたログイン状態や作業状態などのセッション情報を、後続のリクエストでも利用できるようにするため。",
+      "explanation": "例えばスケールアウトによってWebサーバーを複数台に増やした場合、セッション情報を各サーバーのメモリ内だけに保持していると、別のサーバーでは状態を参照できないことがある。同じサーバーへ振り分けることで状態の継続利用を支援する。共有セッションストアなどを利用する構成では必須ではない。",
+      "point": "セッションの保存場所、負荷分散の偏り、インスタンス停止・障害時の状態消失、再ログインの要否を確認する。共有DBなどへのセッション外部化も比較検討する。",
+      "origin": "Microsoft Learn（Application Gatewayのセッションアフィニティ）：https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings ／一般的な負荷分散・Webセッション管理技術知識"
     }
   ],
   "archivedCards": [],
