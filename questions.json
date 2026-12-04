@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-ucxsingle-3-501",
+  "revision": "2026-12-04-approved-http-rest-8-509",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 502,
+  "nextId": 510,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5029,6 +5029,86 @@
       "explanation": "UCXSingleを利用すると、定期的なファイル監視による起動を待たずに、上位処理の都合に合わせてUCX（Universal Connect/X）へ帳票処理を要求できる。例えば帳票用データの作成完了後に即時処理を要求する方式がある。",
       "point": "データファイルの作成完了後に要求すること、二重実行の防止、異常時の再実行、終了結果の判定を確認する。即時要求が帳票の即時完成を保証するわけではない。",
       "origin": "ウイングアーク1st公式マニュアル 8-1 UCXSingleの概要：https://repo.svfcloud.com/manual/release/ja/ucx/ucx92/ja/2814281.html ／一般的な帳票出力・運用管理技術知識"
+    },
+    {
+      "id": "502",
+      "section_no": 56,
+      "category": "外部IF",
+      "question": "GETメソッドとは何か？",
+      "answer": "指定したリソースの情報を取得するためのHTTPメソッド。",
+      "explanation": "HTTP（Hypertext Transfer Protocol）のメソッドの一つ。例えばGET /customers/001で顧客情報の表現を取得する。GETは安全なメソッド（状態変更を意図しない）であり、冪等性を持つ。アクセスログの記録などの副作用まで禁止するものではない。",
+      "point": "取得処理に業務データの更新を組み込まないこと、認可、検索条件、キャッシュ制御、URLに機密情報を含めないことを確認する。",
+      "origin": "RFC 9110（HTTP Semantics）§9.3.1：https://www.rfc-editor.org/rfc/rfc9110.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "503",
+      "section_no": 57,
+      "category": "外部IF",
+      "question": "POSTメソッドとは何か？",
+      "answer": "サーバーにデータを送信し、リソースの新規登録や処理の実行などを要求するHTTPメソッド。",
+      "explanation": "HTTP（Hypertext Transfer Protocol）のメソッドの一つ。例えばPOST /customersで新規顧客の登録を要求する。POSTは対象リソース固有の意味に従って送信内容を処理させるもので、登録以外の用途にも使われる。仕様上、冪等性は保証されない。",
+      "point": "入力項目の検証、認証・認可、登録結果、タイムアウト後の再送による二重登録の防止を確認する。",
+      "origin": "RFC 9110（HTTP Semantics）§9.3.3：https://www.rfc-editor.org/rfc/rfc9110.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "504",
+      "section_no": 58,
+      "category": "外部IF",
+      "question": "PUTメソッドとは何か？",
+      "answer": "指定したリソースを送信した内容で置き換える、または新規作成するHTTPメソッド。",
+      "explanation": "HTTP（Hypertext Transfer Protocol）のメソッドの一つ。例えばPUT /customers/001に更新後の表現を送信して対象を置き換える。対象が存在しない場合の作成も仕様上可能。PUTは冪等なメソッドだが、応答コードが毎回同じとは限らない。",
+      "point": "対象の識別方法、必須項目、省略項目の扱い、新規作成の可否、同時更新による上書き防止を確認する。",
+      "origin": "RFC 9110（HTTP Semantics）§9.3.4：https://www.rfc-editor.org/rfc/rfc9110.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "505",
+      "section_no": 59,
+      "category": "外部IF",
+      "question": "PATCHメソッドとは何か？",
+      "answer": "指定したリソースの一部を変更するためのHTTPメソッド。",
+      "explanation": "HTTP（Hypertext Transfer Protocol）のメソッドの一つ。例えば顧客の住所だけを変更するための差分や変更指示を送信する。PUTが対象の表現の置換を要求するのに対し、PATCHは変更指示を適用する。PATCHの冪等性は変更内容や実装に依存する。",
+      "point": "パッチの形式、更新可能な項目、未指定項目とnullの扱い、変更の原子性、同時更新および再送時の動作を確認する。",
+      "origin": "RFC 9110（HTTP Semantics）§9：https://www.rfc-editor.org/rfc/rfc9110.html ／ RFC 5789（PATCH Method for HTTP）§2：https://www.rfc-editor.org/rfc/rfc5789.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "506",
+      "section_no": 60,
+      "category": "外部IF",
+      "question": "APIのエンドポイントとは何か？",
+      "answer": "APIの機能やリソースにアクセスするための接続先。通常はURLやHTTPメソッドによって操作を指定する。",
+      "explanation": "APIはApplication Programming Interface、URLはUniform Resource Locator、HTTPはHypertext Transfer Protocolの略。例えばGET /customers/001とPUT /customers/001は同じパスでも異なる操作を表す。エンドポイントという用語の具体的な範囲はAPIの設計による。",
+      "point": "接続先、パス、メソッド、APIバージョン、認証方式、入出力仕様、環境ごとのURLの違いを確認する。",
+      "origin": "RFC 9110（HTTP Semantics）§4・§9：https://www.rfc-editor.org/rfc/rfc9110.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "507",
+      "section_no": 61,
+      "category": "外部IF",
+      "question": "REST APIにおけるリソースとは何か？",
+      "answer": "顧客情報や商品情報など、APIを通じて取得・操作する対象。",
+      "explanation": "RESTはRepresentational State Transfer、APIはApplication Programming Interfaceの略。HTTPではリソースはURI（Uniform Resource Identifier）で識別される対象であり、JSON（JavaScript Object Notation）などの表現を通じて取得・操作する。リソースは必ずしもDBの1レコードに対応しない。",
+      "point": "URIの命名、識別子、リソースの単位、操作権限、公開する項目と内部データ構造の分離を確認する。",
+      "origin": "RFC 9110（HTTP Semantics）§3.1・§3.2・§4：https://www.rfc-editor.org/rfc/rfc9110.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "508",
+      "section_no": 62,
+      "category": "外部IF",
+      "question": "HTTPリクエストボディとは何か？",
+      "answer": "HTTPリクエストで送信される本文データ。JSON形式の登録・更新データなどが格納される。",
+      "explanation": "HTTPはHypertext Transfer Protocol、JSONはJavaScript Object Notationの略。リクエストボディにはメソッドやAPI仕様に応じて送信するデータを格納する。Content-Typeヘッダーは本文のメディアタイプを示す。すべてのリクエストに本文が必要なわけではない。",
+      "point": "本文の形式、Content-Type、必須項目、型、最大サイズ、入力検証、機密情報のログ出力防止を確認する。",
+      "origin": "RFC 9110（HTTP Semantics）§6.4・§8.3：https://www.rfc-editor.org/rfc/rfc9110.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "509",
+      "section_no": 63,
+      "category": "外部IF",
+      "question": "クエリパラメーターとは何か？",
+      "answer": "URLのクエリ部分に指定する情報。検索条件や取得件数などの指定に利用される。",
+      "explanation": "URLはUniform Resource Locatorの略。例えば /customers?status=active&limit=10 のように、?以降に検索条件などを指定する。キーと値を&で区切る形式は一般的な慣例であり、具体的な解釈はAPI仕様による。パスパラメーターやリクエストボディとは位置が異なる。",
+      "point": "パラメーター名、型、必須・任意、既定値、URLエンコード、件数制限を確認する。URLがログ等に残る可能性を考慮し機密情報を含めない。",
+      "origin": "RFC 9110（HTTP Semantics）§4.2：https://www.rfc-editor.org/rfc/rfc9110.html ／ RFC 3986（Uniform Resource Identifier: Generic Syntax）§3.4：https://www.rfc-editor.org/rfc/rfc3986.html ／ 一般的なREST API設計技術知識"
     }
   ],
   "archivedCards": [],
