@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-dao-dto-entity-4-491",
+  "revision": "2026-12-04-approved-logs-metrics-7-498",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 492,
+  "nextId": 499,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4929,6 +4929,76 @@
       "explanation": "Entity（実体）は、例えば顧客番号によって識別される顧客などを表す。JPA（Java Persistence API、現在のJakarta Persistence）では、永続化可能なクラスのインスタンスを指し、識別子や属性をDBのテーブルなどに対応付けて管理する。DTOとは役割が異なる。",
       "point": "識別子、テーブルとの対応、関連データ、更新・永続化のタイミングを確認する。EntityをAPIの応答に直接公開する場合は内部項目の露出や依存関係に注意する。",
       "origin": "Oracle公式（Data Access Object・Transfer Object）／Jakarta Persistence公式資料：https://jakarta.ee/learn/docs/jakartaee-tutorial/current/persist/persistence-intro/persistence-intro.html ／一般的なJava設計パターン"
+    },
+    {
+      "id": "492",
+      "section_no": 36,
+      "category": "運用/非機能",
+      "question": "アプリケーションログとは何か？",
+      "answer": "アプリケーションが出力する、業務処理の実行状況や処理結果、エラーなどの記録。",
+      "explanation": "Application Log。アプリケーションの処理開始・終了、業務処理の結果、例外、外部サービスとの連携失敗などを記録する。障害調査や稼働状況の把握に利用する。",
+      "point": "処理日時、処理名、結果、相関ID、エラー情報などの出力項目と、機密情報の混入防止、保存・監視方法を確認する。",
+      "origin": "legacy-host-operation-reference-patterns.md 第11-7節（ログの種類・収集・保存・監査）／一般的なログ管理技術知識"
+    },
+    {
+      "id": "493",
+      "section_no": 37,
+      "category": "運用/非機能",
+      "question": "システムログとは何か？",
+      "answer": "OSやシステム基盤の起動・停止、稼働状況、異常などを記録したログ。",
+      "explanation": "System Log。OS（Operating System：オペレーティングシステム）や基盤サービスの起動、停止、障害、デバイス異常などを記録する。対象範囲は製品や設計によって異なる。",
+      "point": "OSや基盤のログ取得対象、収集方法、異常検知条件、時刻同期、保存期間、障害時の調査方法を確認する。",
+      "origin": "legacy-host-operation-reference-patterns.md 第11-7節（ログの種類・収集・保存・監査）／一般的なログ管理技術知識"
+    },
+    {
+      "id": "494",
+      "section_no": 38,
+      "category": "運用/非機能",
+      "question": "アプリケーションログとシステムログの違いは何か？",
+      "answer": "アプリケーションログは業務処理などの動作を記録し、システムログは主にOSやシステム基盤の動作を記録する。",
+      "explanation": "例えば業務処理の例外はアプリケーションログ、OSのサービス停止やディスク異常はシステムログに記録されることがある。出力先が共通の場合もあり、発生元と記録目的で区別する。OSはOperating Systemの略。",
+      "point": "障害調査では両方のログを時刻や識別子で突き合わせる。ログの発生元、収集範囲、担当範囲、保存先を確認する。",
+      "origin": "legacy-host-operation-reference-patterns.md 第11-7節（ログの種類・収集・保存・監査）／一般的なログ管理技術知識"
+    },
+    {
+      "id": "495",
+      "section_no": 39,
+      "category": "運用/非機能",
+      "question": "アクセスログとは何か？",
+      "answer": "Webサーバーなどへのアクセス日時、接続元、要求先、応答結果などを記録したログ。",
+      "explanation": "Access Log。Web通信では要求されたURL（Uniform Resource Locator）、HTTP（Hypertext Transfer Protocol）メソッド、ステータスコード、応答時間などを記録する場合がある。利用者の本人識別や具体的な業務操作まで記録されるとは限らない。",
+      "point": "出力項目、プロキシ経由時の接続元識別、時刻、保存期間、機密情報の混入防止を確認する。",
+      "origin": "legacy-host-operation-reference-patterns.md 第11-7節（ログの種類・収集・保存・監査）／一般的なログ管理技術知識"
+    },
+    {
+      "id": "496",
+      "section_no": 40,
+      "category": "運用/非機能",
+      "question": "操作ログとは何か？",
+      "answer": "利用者がシステム上で実施した検索、登録、更新、削除などの操作を記録したログ。",
+      "explanation": "Operation Log。誰が、いつ、何を対象に、どのような操作を行い、どのような結果になったかなどを記録する。業務操作の追跡や監査に利用できるが、監査要件を満たすには証跡の保護なども必要になる。",
+      "point": "操作主体、対象、操作内容、結果の記録範囲、閲覧権限、改ざん対策、機密情報の記録制限を確認する。",
+      "origin": "legacy-host-operation-reference-patterns.md 第11-7節（ログの種類・収集・保存・監査）／一般的なログ管理技術知識"
+    },
+    {
+      "id": "497",
+      "section_no": 41,
+      "category": "運用/非機能",
+      "question": "ログレベルとは何か？",
+      "answer": "ログの重要度や詳細度を分類するための区分。DEBUG、INFO、WARN、ERRORなどがある。",
+      "explanation": "Log Level。一般的なJavaのログライブラリではTRACE（詳細な処理経過）、DEBUG（デバッグ情報）、INFO（Information：通常情報）、WARN（Warning：警告）、ERROR（エラー）などを用いる。設定した閾値以上を出力する方式が一般的だが、分類や制御方法は製品によって異なる。",
+      "point": "通常時と障害調査時の出力レベル、変更手順、性能・容量への影響、警報条件、機密情報の出力防止を確認する。",
+      "origin": "一般的なJava・アプリケーションログ管理技術知識"
+    },
+    {
+      "id": "498",
+      "section_no": 42,
+      "category": "運用/非機能",
+      "question": "メトリクスとは何か？",
+      "answer": "Metrics。CPU使用率、メモリ使用量、応答時間など、システムの状態を数値として表した測定情報。",
+      "explanation": "CPU（Central Processing Unit：中央処理装置）の使用率やリクエスト数などの測定値を時系列で収集し、性能評価、異常検知、容量計画に利用する。ログが個々の事象の記録であるのに対し、メトリクスは数値による状態把握に適している。",
+      "point": "測定対象、単位、収集間隔、集計方法、警報閾値、保持期間を確認する。必要に応じてログと突き合わせて原因を調査する。",
+      "origin": "azure-architecture-glossary.md 第7章（運用・監視・バックアップ）／一般的なシステム監視技術知識"
     }
   ],
   "archivedCards": [],
