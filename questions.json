@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-service-principal-2-516",
+  "revision": "2026-12-04-approved-dump-file-1-517",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 517,
+  "nextId": 518,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5179,6 +5179,16 @@
       "explanation": "Principalは認証・認可の対象となる主体を指す。Microsoft Entra IDやAzureのアクセス制御では、ユーザー、グループ、サービスプリンシパルなどがセキュリティプリンシパルとして扱われる。プリンシパルは誰に権限を与えるかを表し、ロールはどの操作を許可するかを表す。",
       "point": "アクセス制御の設計では、権限を付与する主体、ロール、適用範囲（Scope）を区別する。表示名だけでなく対象のオブジェクトID（Object Identifier）も確認し、誤った主体への権限付与を防ぐ。",
       "origin": "azure-architecture-glossary.md 第6章／Microsoft Learn（Application and service principal objects）：https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals ／ Microsoft Learn（Azure RBACの概要）：https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+    },
+    {
+      "id": "517",
+      "section_no": 43,
+      "category": "運用/非機能",
+      "question": "ダンプファイルとは何か？",
+      "answer": "メモリやプロセスの状態などを記録した、主に障害原因の解析に使用するファイル。",
+      "explanation": "Dump File。障害解析では、異常終了時や調査時点のメモリ内容、レジスタ、スレッドの状態などを、ダンプの種類や設定に応じて保存する。処理の履歴を記録するログとは異なり、取得時点の内部状態の調査に役立つ。なお、DBダンプなど、データや定義の書き出しを指す用法もある。",
+      "point": "ダンプの取得条件、取得対象、保存先、容量・保存期間、解析手順を確認する。ログや発生時刻と照合して原因を調査する。メモリ内容に認証情報や個人情報などが含まれる可能性があるため、アクセス制限や安全な受渡し・廃棄を徹底する。",
+      "origin": "legacy-host-operation-reference-patterns.md 第11・12章（障害解析・運用関連）／ IBM z/OS ABEND dump：https://www.ibm.com/docs/en/zos/2.5.0?topic=aids-abend-dump ／ 一般的な障害解析・ダンプ管理技術知識"
     }
   ],
   "archivedCards": [],
