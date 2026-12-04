@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-development-process-7-480",
+  "revision": "2026-12-04-approved-aad-rbac-roles-4-484",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 481,
+  "nextId": 485,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4819,6 +4819,46 @@
       "explanation": "複数機能や外部連携を組み合わせ、実際の業務シナリオに沿ってシステム全体を検証する。運用手順や異常時の対応を確認する場合もある。システムテスト・受入テストとの区分は開発方法によって異なる。",
       "point": "業務シナリオの網羅性、本番相当の環境・データ条件、外部連携、障害対応、完了基準と未解決課題を確認する。",
       "origin": "提示された開発工程の定義を一般化した学習用整理／一般的なシステム開発技術知識"
+    },
+    {
+      "id": "481",
+      "section_no": 34,
+      "category": "認証/セキュリティ",
+      "question": "ロール（Role）とは何か？",
+      "answer": "利用者やシステムなどに付与する操作権限を、役割に応じてまとめたもの。",
+      "explanation": "Role（役割）。個々の操作権限を直接割り当てる代わりに、閲覧者や管理者などの役割に必要な権限をまとめて付与する。RBAC（Role-Based Access Control：ロールベースのアクセス制御）で利用される。",
+      "point": "ロールに含まれる操作、割当対象、適用範囲を確認し、必要最小限の権限を付与する。",
+      "origin": "azure-architecture-glossary.md／Microsoft Learn（AzureロールとMicrosoft Entraロール・ロール割り当て）：https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles ／一般的なセキュリティ技術知識"
+    },
+    {
+      "id": "482",
+      "section_no": 35,
+      "category": "認証/セキュリティ",
+      "question": "AADロールとは何か？",
+      "answer": "Azure Active Directoryロール。現在のMicrosoft Entraロールであり、ユーザーやグループなどのディレクトリ資源を管理するための権限。",
+      "explanation": "AADはAzure Active Directoryの略で、現在の名称はMicrosoft Entra ID。グローバル管理者やユーザー管理者などのロールによって、ディレクトリ内のユーザー、グループ、アプリケーション、認証設定などの管理操作を制御する。",
+      "point": "管理対象に適したロール、割当範囲、特権の必要性を確認する。EntraロールだけでAzureリソースへの管理権限が自動的に付与されるわけではない。",
+      "origin": "azure-architecture-glossary.md／Microsoft Learn（AzureロールとMicrosoft Entraロール・ロール割り当て）：https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles ／一般的なセキュリティ技術知識"
+    },
+    {
+      "id": "483",
+      "section_no": 36,
+      "category": "認証/セキュリティ",
+      "question": "Azure RBACロールとは何か？",
+      "answer": "Role-Based Access Controlにおいて、Azureリソースに対して実行できる操作を定義した権限の集合。",
+      "explanation": "RBACはRole-Based Access Control（ロールベースのアクセス制御）の略。Owner（所有者）、Contributor（共同作成者）、Reader（閲覧者）などがあり、主体・ロール定義・スコープを組み合わせて割り当てる。管理操作とデータ操作の権限は区別される。",
+      "point": "ロール定義、割当対象、スコープ、上位から継承される権限を確認する。リソースの管理権限とデータへの直接アクセス権限を混同しない。",
+      "origin": "azure-architecture-glossary.md／Microsoft Learn（AzureロールとMicrosoft Entraロール・ロール割り当て）：https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles ／一般的なセキュリティ技術知識"
+    },
+    {
+      "id": "484",
+      "section_no": 37,
+      "category": "認証/セキュリティ",
+      "question": "AADロールとAzure RBACロールの違いは何か？",
+      "answer": "AADロールはMicrosoft Entra IDのディレクトリ資源に対する管理権限、Azure RBACロールはAzureリソースに対するアクセス権限を管理する。",
+      "explanation": "AAD（Azure Active Directory）は現在のMicrosoft Entra ID。Entraロールはユーザー管理などのディレクトリ管理に、Azure RBAC（Role-Based Access Control）ロールはVMやストレージなどのAzureリソースへの操作権限に利用する。両者の割り当ては原則として独立している。",
+      "point": "ID管理とAzureリソース管理のどちらが必要かを確認し、適切なロールと範囲を選ぶ。グローバル管理者によるAzureアクセス権の昇格など、例外的な特権操作も管理・監査する。",
+      "origin": "azure-architecture-glossary.md／Microsoft Learn（AzureロールとMicrosoft Entraロール・ロール割り当て）：https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles ／一般的なセキュリティ技術知識"
     }
   ],
   "archivedCards": [],
