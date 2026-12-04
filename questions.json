@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-erp-package-459",
+  "revision": "2026-12-04-approved-aim-online-3-462",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 460,
+  "nextId": 463,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4609,6 +4609,36 @@
       "explanation": "ERPはEnterprise Resource Planning（企業資源計画）の略。ERPパッケージは企業の経営資源や業務情報を統合管理するため、各業務の標準機能を提供する。代表例はSAP S/4HANA、Oracle Fusion Cloud ERPなど。個々の業務要件に応じて設定や他システムとの連携を行う。",
       "point": "標準機能と業務要件の適合性、追加開発の必要性、会計・購買などのデータ連携、権限管理、導入・保守費用を確認する。",
       "origin": "一般的なERP・業務システム技術知識"
+    },
+    {
+      "id": "460",
+      "section_no": 58,
+      "category": "メインフレーム",
+      "question": "AIM系オンラインとは何か？",
+      "answer": "富士通のメインフレーム上で、AIMを利用して利用者の操作や処理要求に応じたオンライン業務処理を行う方式。",
+      "explanation": "AIMはAdvanced Information Managerの略。AIM/DCなどのオンライン制御機能が端末からの要求受付や業務プログラムの実行を支える。AIM系オンラインという呼称の具体的な範囲はシステムによって異なる。",
+      "point": "オンライン制御基盤、業務プログラム、画面定義、DBアクセス、端末接続方式の役割と依存関係を確認する。",
+      "origin": "aim-screen-study.md／mainframe-architecture-glossary.md 第4章／富士通公開資料（AIMの一般的な技術知識）"
+    },
+    {
+      "id": "461",
+      "section_no": 59,
+      "category": "メインフレーム",
+      "question": "AIM系オンラインとWeb系オンラインの違いは何か？",
+      "answer": "AIM系は主にメインフレームのAIMを利用し、Web系はWeb・アプリケーション基盤を利用してオンライン業務処理を行う。",
+      "explanation": "典型例ではAIM系は端末とAIM/DC、COBOLなどの業務プログラムを組み合わせ、Web系はブラウザとWeb・アプリケーション基盤を組み合わせる。ただしWeb画面からAIM上の業務を利用する構成もあり、画面方式だけでは区別できない。",
+      "point": "画面入出力、業務ロジック、状態管理、認証・認可、DBアクセス、トランザクション境界の違いを確認する。",
+      "origin": "aim-screen-study.md／mainframe-architecture-glossary.md 第4章／富士通公開資料（AIMの一般的な技術知識）"
+    },
+    {
+      "id": "462",
+      "section_no": 60,
+      "category": "メインフレーム",
+      "question": "AIM系オンラインにおける処理の流れは？",
+      "answer": "端末からの要求をAIM/DCが受け付け、業務プログラムを起動し、必要に応じてDBにアクセスして処理結果を返す。",
+      "explanation": "AIM/DCのDCはData Communication（データ通信）。一般的な構成では端末の入力や操作を受け付け、業務プログラムへ処理を渡し、必要な検索・計算・更新などを行った結果を端末に返す。具体的な起動や画面遷移の方式は設計による。",
+      "point": "要求受付から結果返却までの処理経路、プログラム間のデータ引継ぎ、DB更新・排他制御、異常時の処理と応答時間を確認する。",
+      "origin": "aim-screen-study.md／mainframe-architecture-glossary.md 第4章／富士通公開資料（AIMの一般的な技術知識）"
     }
   ],
   "archivedCards": [],
