@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-cdc-kafka-5-472",
+  "revision": "2026-12-04-approved-vpn-expressroute-473",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 473,
+  "nextId": 474,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4739,6 +4739,16 @@
       "explanation": "Kafka Connectでトピックのレコードを読み取り、外部DBやストレージなどに書き出すコンポーネント。更新・削除の扱いや書込み方式はコネクタの実装・設定によって異なる。",
       "point": "入力トピック、書込み先、データ変換、更新・削除の扱い、重複への対策、書込み失敗時の再試行と処理遅延を確認する。",
       "origin": "Apache Kafka公式ドキュメント（Kafka Connect）／一般的なKafka技術知識"
+    },
+    {
+      "id": "473",
+      "section_no": 59,
+      "category": "Azure/クラウド",
+      "question": "VPN GatewayとExpressRouteの違いは何か？",
+      "answer": "VPN Gatewayは暗号化トンネルによる接続を提供し、ExpressRouteは公開インターネットを経由しないプライベート接続を提供する。",
+      "explanation": "VPNはVirtual Private Network（仮想専用網）の略。Azure VPN Gatewayの拠点間接続では一般にインターネット上にIPsec（Internet Protocol Security）/IKE（Internet Key Exchange）による暗号化トンネルを確立する。ExpressRouteは通信事業者などを介したプライベート接続を提供するが、通信内容の暗号化が標準で保証されるわけではない。",
+      "point": "必要な帯域・遅延・可用性、回線費用、経路制御、冗長化、障害時の代替経路、暗号化要件を確認する。プライベート接続と通信の暗号化を混同しない。",
+      "origin": "azure-architecture-glossary.md（ネットワーク）／Microsoft Learn（Azure VPN Gateway）：https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-about-vpngateways ／一般的なネットワーク技術知識"
     }
   ],
   "archivedCards": [],
