@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-aim-online-3-462",
+  "revision": "2026-12-04-approved-arcs-cordex-2-464",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 463,
+  "nextId": 465,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4639,6 +4639,26 @@
       "explanation": "AIM/DCのDCはData Communication（データ通信）。一般的な構成では端末の入力や操作を受け付け、業務プログラムへ処理を渡し、必要な検索・計算・更新などを行った結果を端末に返す。具体的な起動や画面遷移の方式は設計による。",
       "point": "要求受付から結果返却までの処理経路、プログラム間のデータ引継ぎ、DB更新・排他制御、異常時の処理と応答時間を確認する。",
       "origin": "aim-screen-study.md／mainframe-architecture-glossary.md 第4章／富士通公開資料（AIMの一般的な技術知識）"
+    },
+    {
+      "id": "463",
+      "section_no": 61,
+      "category": "メインフレーム",
+      "question": "ARCSとは何か？",
+      "answer": "富士通のメインフレームにおいて、DASD上のデータの退避・復元・複写・移行などを行う機能。",
+      "explanation": "富士通のAFIIに含まれるデータ管理機能。DASD（Direct Access Storage Device：直接アクセス記憶装置）上のデータを退避したり、復元・複写・移行したりするために利用される。",
+      "point": "利用している機能、対象データセット、退避先、復元手順、処理中の更新制御、移行先での代替手段を確認する。",
+      "origin": "富士通公開資料（AFII V10 基本制御プログラム）：https://docs.fujitsu/documents/003298/fujitsu-software-af2-msp-brochure-ja.pdf"
+    },
+    {
+      "id": "464",
+      "section_no": 49,
+      "category": "外部IF",
+      "question": "CORDEXとは何か？",
+      "answer": "Corporate Data Exchange System。企業間でファイルを送受信するための富士通のファイル伝送パッケージ。",
+      "explanation": "企業間のデータ交換を支えるパッケージ。全銀手順やJCA手順などを利用するファイル伝送の例が公開資料に記載されている。実際の対応手順や機能は製品・版・設定による。",
+      "point": "接続先、通信手順、ファイル形式、伝送スケジュール、異常時の再送・重複防止、移行先との互換性を確認する。",
+      "origin": "JIPDEC公開資料 第4章（CORDEX・標準通信手順）：https://www.jipdec.or.jp/archives/publications/J0000488.pdf#page=173"
     }
   ],
   "archivedCards": [],
