@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-http-rest-8-509",
+  "revision": "2026-12-04-approved-client-credentials-http-5-514",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 510,
+  "nextId": 515,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5109,6 +5109,56 @@
       "explanation": "URLはUniform Resource Locatorの略。例えば /customers?status=active&limit=10 のように、?以降に検索条件などを指定する。キーと値を&で区切る形式は一般的な慣例であり、具体的な解釈はAPI仕様による。パスパラメーターやリクエストボディとは位置が異なる。",
       "point": "パラメーター名、型、必須・任意、既定値、URLエンコード、件数制限を確認する。URLがログ等に残る可能性を考慮し機密情報を含めない。",
       "origin": "RFC 9110（HTTP Semantics）§4.2：https://www.rfc-editor.org/rfc/rfc9110.html ／ RFC 3986（Uniform Resource Identifier: Generic Syntax）§3.4：https://www.rfc-editor.org/rfc/rfc3986.html ／ 一般的なREST API設計技術知識"
+    },
+    {
+      "id": "510",
+      "section_no": 38,
+      "category": "認証/セキュリティ",
+      "question": "クライアントクレデンシャルズとは何か？",
+      "answer": "Client Credentials。アプリケーション自身の身元を証明するために使用するクライアントシークレットや証明書などの資格情報。",
+      "explanation": "OAuth 2.0では、クライアントID（Client Identifier）でアプリケーションを識別し、シークレットや証明書に対応する秘密鍵などでクライアントを認証する。クライアントクレデンシャルズは資格情報を指し、クライアントクレデンシャルフローはそれを利用するトークン取得方式を指す。",
+      "point": "資格情報の保管先、有効期限、更新方法、漏えい対策を確認する。クライアントID自体は通常秘密情報ではない。対応する環境ではマネージドID等の利用も検討する。",
+      "origin": "azure-architecture-glossary.md 第6章／Microsoft Learn（OAuth 2.0クライアントクレデンシャルフロー）：https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow"
+    },
+    {
+      "id": "511",
+      "section_no": 39,
+      "category": "認証/セキュリティ",
+      "question": "クライアントクレデンシャルフローを利用する目的は何か？",
+      "answer": "利用者のログイン操作を必要とせず、アプリケーション自身の権限でシステム間のAPI連携などを行うため。",
+      "explanation": "Client Credentials FlowはOAuth 2.0の認可方式の一つ。API（Application Programming Interface）を呼び出す機密クライアントが自身を認証してアクセストークンを取得し、許可された権限でAPIを利用する。バッチ処理やサーバー間連携などに適している。",
+      "point": "利用者の委任権限とアプリケーション自身の権限を区別し、最小権限、資格情報の管理、トークンの有効期限と再取得方法を確認する。",
+      "origin": "azure-architecture-glossary.md 第6章／Microsoft Learn（OAuth 2.0クライアントクレデンシャルフロー）：https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow"
+    },
+    {
+      "id": "512",
+      "section_no": 40,
+      "category": "認証/セキュリティ",
+      "question": "認可サーバーとは何か？",
+      "answer": "Authorization Server。クライアントの認証や認可などを行い、アクセストークンを発行するサーバー。",
+      "explanation": "OAuth 2.0では認可サーバーが認可方式に応じてクライアントの認証や認可の確認を行い、アクセストークンを発行する。Microsoft Entra IDはその役割を担うサービスの一例。保護されたAPIを提供するリソースサーバーとは論理的な役割が異なる。",
+      "point": "信頼するトークン発行元、トークンエンドポイント、クライアント認証方式、許可する権限、有効期限を確認する。",
+      "origin": "RFC 6749（OAuth 2.0）§1.1・§4.4：https://www.rfc-editor.org/rfc/rfc6749.html ／ RFC 6750（Bearer Token Usage）：https://www.rfc-editor.org/rfc/rfc6750.html ／ Microsoft Learn（Scopes and permissions）：https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc"
+    },
+    {
+      "id": "513",
+      "section_no": 41,
+      "category": "認証/セキュリティ",
+      "question": "リソースサーバーとは何か？",
+      "answer": "Resource Server。保護されたリソースやAPIを提供し、アクセストークンなどに基づいてアクセスを制御するサーバー。",
+      "explanation": "OAuth 2.0においてクライアントからアクセストークン付きの要求を受け、トークンの有効性と権限を確認して保護されたリソースへのアクセスを許可または拒否する役割。APIはApplication Programming Interfaceの略。トークンを発行する認可サーバーとは役割が異なる。",
+      "point": "トークンの発行元、対象者、有効期限、必要な権限などの検証方法を確認する。JWTの場合は署名の検証も必要。API側で操作ごとの認可を徹底する。",
+      "origin": "RFC 6749（OAuth 2.0）§1.1・§4.4：https://www.rfc-editor.org/rfc/rfc6749.html ／ RFC 6750（Bearer Token Usage）：https://www.rfc-editor.org/rfc/rfc6750.html ／ Microsoft Learn（Scopes and permissions）：https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc"
+    },
+    {
+      "id": "514",
+      "section_no": 64,
+      "category": "外部IF",
+      "question": "HTTPヘッダーとHTTPボディの違いは何か？",
+      "answer": "ヘッダーは通信やデータに関する付加情報を伝え、ボディは送受信する本文データを格納する。",
+      "explanation": "HTTPはHypertext Transfer Protocolの略。例えばリクエストヘッダーのAuthorizationでアクセストークンを送り、Content-Typeで本文の形式を示す。ボディにはJSON（JavaScript Object Notation）形式の登録データや応答結果などを格納する。本文を持たないメッセージもある。",
+      "point": "API仕様書でヘッダーとボディの必須項目、データ形式、認証情報の取扱いを確認する。アクセストークンや機密データがログに残らないようにする。",
+      "origin": "RFC 9110（HTTP Semantics）§5・§6.3・§6.4：https://www.rfc-editor.org/rfc/rfc9110.html ／一般的なHTTP・REST API技術知識"
     }
   ],
   "archivedCards": [],
