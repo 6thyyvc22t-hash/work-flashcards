@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-03-approved-environment-cleanup-3-453",
+  "revision": "2026-12-04-approved-runbook-454",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 454,
+  "nextId": 455,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4549,6 +4549,16 @@
       "explanation": "Purgeは不要なデータやファイルを取り除く処理を指す。通常の削除と区別して完全削除を表す製品もあるが、バックアップや複製を含む消去範囲は実装によって異なる。",
       "point": "対象範囲、保持期間、監査・法令上の保存要件、復元可否、依存関係、削除結果を確認する。",
       "origin": "一般的なIT技術知識（環境クリーンアップ・クリーンアップの基本用語）"
+    },
+    {
+      "id": "454",
+      "section_no": 58,
+      "category": "Azure/クラウド",
+      "question": "Runbookとは何か？",
+      "answer": "Azure Automationにおいて、運用作業や管理操作を自動実行するための処理手順やスクリプト。",
+      "explanation": "Azure AutomationのRunbookには運用処理を定義でき、手動、スケジュール、Webhookなどを契機に実行できる。例えばAzure Monitorのアラートからアクショングループを介して起動し、警報装置との連携や復旧処理を実行する。警報の検知・鳴動そのものを標準で担う機能ではなく、必要な連携処理を定義する。",
+      "point": "起動条件、実行権限、認証方式、警報連携先、異常終了時の通知・再実行、重複起動への対策、実行ログを確認する。",
+      "origin": "azure-architecture-glossary.md（監視・運用）／Microsoft Learn（Azure Monitor・Azure Automation）：https://learn.microsoft.com/ja-jp/azure/automation/automation-create-alert-triggered-runbook ／一般的なIT技術知識"
     }
   ],
   "archivedCards": [],
