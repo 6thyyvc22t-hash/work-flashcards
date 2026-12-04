@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-arcs-cordex-2-464",
+  "revision": "2026-12-04-approved-staffx-fdf-smp-3-467",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 465,
+  "nextId": 468,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4659,6 +4659,36 @@
       "explanation": "企業間のデータ交換を支えるパッケージ。全銀手順やJCA手順などを利用するファイル伝送の例が公開資料に記載されている。実際の対応手順や機能は製品・版・設定による。",
       "point": "接続先、通信手順、ファイル形式、伝送スケジュール、異常時の再送・重複防止、移行先との互換性を確認する。",
       "origin": "JIPDEC公開資料 第4章（CORDEX・標準通信手順）：https://www.jipdec.or.jp/archives/publications/J0000488.pdf#page=173"
+    },
+    {
+      "id": "465",
+      "section_no": 62,
+      "category": "メインフレーム",
+      "question": "STAFF/X（STAFFX）とは何か？",
+      "answer": "富士通のメインフレームで、データの抽出・加工・集計や報告書作成などを支援するソフトウェア。",
+      "explanation": "STAFF/Xは対話型のデータ処理ソフトウェア。ファイルの項目や形式を定義し、処理の指示に従ってデータの抽出・加工・集計などを行う。",
+      "point": "利用中のデータ定義、入力ファイル、処理指示、集計条件、出力形式、移行先での代替方法を確認する。",
+      "origin": "情報処理学会 コンピュータ博物館（OSIV/X8）：https://museum.ipsj.or.jp/computer/os/fujitsu/0009.html ／経歴情報解析のためのシステム"
+    },
+    {
+      "id": "466",
+      "section_no": 63,
+      "category": "メインフレーム",
+      "question": "STAFF/XにおけるFDFとは何か？",
+      "answer": "STAFF/Xが利用するデータベースの管理に関連するファイル。DEFINE/FDFはそのDB管理を支援するソフトウェア。",
+      "explanation": "公開されたSTAFF/Xの利用事例では、FDFはデータベース管理に関連するファイルとして扱われている。英語の正式名称、内部形式、詳細仕様は未確認であり、製品マニュアル等で確認が必要。",
+      "point": "FDFが保持する情報、参照元の処理、関連ファイルとの依存関係、更新方法、移行時の定義情報の引継ぎを確認する。",
+      "origin": "長崎大学学術研究成果リポジトリ／経歴情報解析のためのシステム（正式名称・詳細仕様は未確認）"
+    },
+    {
+      "id": "467",
+      "section_no": 64,
+      "category": "メインフレーム",
+      "question": "SMPとは何か？（富士通メインフレーム）",
+      "answer": "OS/MSPを構成するソフトウェア製品のインストールや、一括修正・緊急修正の適用を行う機能。",
+      "explanation": "富士通のAFIIに含まれるソフトウェア導入・保守機能。製品の導入や修正の適用を支援する。対象製品・版に応じて適用手順や前提条件が異なる。英語の正式名称は未確認。",
+      "point": "対象製品と版、適用済み修正、依存関係、事前検証、適用後の確認、切戻し手順を確認する。",
+      "origin": "富士通公開資料 AFII V10 基本制御プログラム 第2ページ：https://docs.fujitsu/documents/003298/fujitsu-software-af2-msp-brochure-ja.pdf#page=2"
     }
   ],
   "archivedCards": [],
