@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-aad-rbac-roles-4-484",
+  "revision": "2026-12-04-approved-adf-pipeline-485",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 485,
+  "nextId": 486,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4859,6 +4859,16 @@
       "explanation": "AAD（Azure Active Directory）は現在のMicrosoft Entra ID。Entraロールはユーザー管理などのディレクトリ管理に、Azure RBAC（Role-Based Access Control）ロールはVMやストレージなどのAzureリソースへの操作権限に利用する。両者の割り当ては原則として独立している。",
       "point": "ID管理とAzureリソース管理のどちらが必要かを確認し、適切なロールと範囲を選ぶ。グローバル管理者によるAzureアクセス権の昇格など、例外的な特権操作も管理・監査する。",
       "origin": "azure-architecture-glossary.md／Microsoft Learn（AzureロールとMicrosoft Entraロール・ロール割り当て）：https://learn.microsoft.com/ja-jp/azure/role-based-access-control/rbac-and-directory-admin-roles ／一般的なセキュリティ技術知識"
+    },
+    {
+      "id": "485",
+      "section_no": 55,
+      "category": "外部IF",
+      "question": "ADFにおけるパイプラインとは何か？",
+      "answer": "データの転送や変換など、複数の処理を一つの流れとしてまとめた論理的な実行単位。",
+      "explanation": "ADFはAzure Data Factoryの略。パイプライン（Pipeline）は一つ以上のアクティビティ（Activity：個々の処理）をまとめた論理的な単位。例えばデータの取得、変換、格納を一連の処理として定義し、依存関係や実行条件を制御する。トリガーによる自動起動のほか、手動操作やAPIを利用した外部からの起動も可能。",
+      "point": "アクティビティの実行順序、依存関係、起動条件、パラメーター、異常時の再実行方法を確認する。外部ジョブ管理と連携する場合は二重起動を防ぎ、実行要求の成功とパイプラインの正常終了を区別する。",
+      "origin": "azure-architecture-glossary.md（ADF）／Microsoft Learn（ADFのパイプラインとアクティビティ）：https://learn.microsoft.com/ja-jp/azure/data-factory/concepts-pipelines-activities ／Microsoft Learn（パイプラインの実行とトリガー）：https://learn.microsoft.com/ja-jp/azure/data-factory/concepts-pipeline-execution-triggers"
     }
   ],
   "archivedCards": [],
