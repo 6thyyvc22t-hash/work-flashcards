@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-staffx-fdf-smp-3-467",
+  "revision": "2026-12-04-approved-cdc-kafka-5-472",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 468,
+  "nextId": 473,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -4689,6 +4689,56 @@
       "explanation": "富士通のAFIIに含まれるソフトウェア導入・保守機能。製品の導入や修正の適用を支援する。対象製品・版に応じて適用手順や前提条件が異なる。英語の正式名称は未確認。",
       "point": "対象製品と版、適用済み修正、依存関係、事前検証、適用後の確認、切戻し手順を確認する。",
       "origin": "富士通公開資料 AFII V10 基本制御プログラム 第2ページ：https://docs.fujitsu/documents/003298/fujitsu-software-af2-msp-brochure-ja.pdf#page=2"
+    },
+    {
+      "id": "468",
+      "section_no": 50,
+      "category": "外部IF",
+      "question": "CDCとDebeziumの違いは何か？",
+      "answer": "CDCはDBの変更を検知・連携する方式であり、DebeziumはCDCを実現するオープンソースのソフトウェア。",
+      "explanation": "CDCはChange Data Captureの略。変更データを取得する技術の総称で、ログベースなどの方式がある。DebeziumはDBの変更をイベントとして取得するためのソフトウェアで、Kafka ConnectのSource Connectorとして利用できる。",
+      "point": "CDCの取得方式、対象DB・テーブル、変更イベントの形式、遅延、障害時の再開方法を確認する。",
+      "origin": "Debezium公式ドキュメント（PostgreSQL Connector）：https://debezium.io/documentation/reference/stable/connectors/postgresql.html ／一般化したCDC技術知識"
+    },
+    {
+      "id": "469",
+      "section_no": 51,
+      "category": "外部IF",
+      "question": "PostgreSQL・Debezium・KafkaによるCDC連携の仕組みは？",
+      "answer": "PostgreSQLの変更ログをDebeziumで取得し、変更イベントとしてKafkaへ送信することで、下流システムへ連携する。",
+      "explanation": "PostgreSQLのWAL（Write-Ahead Log）を論理デコーディングし、Debeziumが変更情報を取得してKafkaのトピックへ送信する。ConsumerやSink Connectorがイベントを取得して下流へ反映する。レプリケーションスロットは必要なWALの保持などを担う。",
+      "point": "大量更新時のWAL保持量、Debezium内部キュー、Kafkaの処理遅延を区別して監視する。再開位置、重複反映の防止、連携先との整合性も確認する。",
+      "origin": "Debezium公式ドキュメント（PostgreSQL Connector）：https://debezium.io/documentation/reference/stable/connectors/postgresql.html ／一般化したCDC技術知識"
+    },
+    {
+      "id": "470",
+      "section_no": 52,
+      "category": "外部IF",
+      "question": "ログベースCDCとは何か？",
+      "answer": "データベースの変更ログを読み取り、データの追加・更新・削除などを検知するCDC方式。",
+      "explanation": "DBの変更ログを利用するため、変更検知のためにテーブル全体を繰り返し検索する必要がない。PostgreSQLではWALの論理デコーディングを利用できる。取得可能な変更情報はDBや設定によって異なる。",
+      "point": "ログの保持期間・容量、必要な権限、対象テーブル、削除・更新情報の取得条件、障害時の再開位置を確認する。",
+      "origin": "Debezium公式ドキュメント（PostgreSQL Connector）：https://debezium.io/documentation/reference/stable/connectors/postgresql.html ／一般化したCDC技術知識"
+    },
+    {
+      "id": "471",
+      "section_no": 53,
+      "category": "外部IF",
+      "question": "Source Connectorとは何か？",
+      "answer": "外部システムからデータを取得し、Kafkaへ取り込むためのコネクタ。",
+      "explanation": "Kafka Connectで外部のDBやファイルなどからデータを取得し、Kafkaのトピックへ送信するコンポーネント。DebeziumのPostgreSQL ConnectorはDBの変更を取り込むSource Connectorの一例。",
+      "point": "接続元、対象データ、出力先トピック、認証、取得位置の管理、処理能力、障害時の再開方法を確認する。",
+      "origin": "Apache Kafka公式ドキュメント（Kafka Connect）／一般的なKafka技術知識"
+    },
+    {
+      "id": "472",
+      "section_no": 54,
+      "category": "外部IF",
+      "question": "Sink Connectorとは何か？",
+      "answer": "Kafkaからデータを取得し、外部のDBやシステムなどへ出力するためのコネクタ。",
+      "explanation": "Kafka Connectでトピックのレコードを読み取り、外部DBやストレージなどに書き出すコンポーネント。更新・削除の扱いや書込み方式はコネクタの実装・設定によって異なる。",
+      "point": "入力トピック、書込み先、データ変換、更新・削除の扱い、重複への対策、書込み失敗時の再試行と処理遅延を確認する。",
+      "origin": "Apache Kafka公式ドキュメント（Kafka Connect）／一般的なKafka技術知識"
     }
   ],
   "archivedCards": [],
