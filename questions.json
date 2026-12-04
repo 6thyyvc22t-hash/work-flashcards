@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-04-approved-dump-file-1-517",
+  "revision": "2026-12-04-approved-jwt-payload-4-521",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 518,
+  "nextId": 522,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5189,6 +5189,46 @@
       "explanation": "Dump File。障害解析では、異常終了時や調査時点のメモリ内容、レジスタ、スレッドの状態などを、ダンプの種類や設定に応じて保存する。処理の履歴を記録するログとは異なり、取得時点の内部状態の調査に役立つ。なお、DBダンプなど、データや定義の書き出しを指す用法もある。",
       "point": "ダンプの取得条件、取得対象、保存先、容量・保存期間、解析手順を確認する。ログや発生時刻と照合して原因を調査する。メモリ内容に認証情報や個人情報などが含まれる可能性があるため、アクセス制限や安全な受渡し・廃棄を徹底する。",
       "origin": "legacy-host-operation-reference-patterns.md 第11・12章（障害解析・運用関連）／ IBM z/OS ABEND dump：https://www.ibm.com/docs/en/zos/2.5.0?topic=aids-abend-dump ／ 一般的な障害解析・ダンプ管理技術知識"
+    },
+    {
+      "id": "518",
+      "section_no": 44,
+      "category": "認証/セキュリティ",
+      "question": "JWTにおけるペイロードとは何か？",
+      "answer": "ユーザーやアプリケーションの識別情報、アクセス権限、有効期限などのクレームを格納する部分。",
+      "explanation": "JWT（JSON Web Token）のペイロードにはクレーム（Claim）と呼ばれる情報項目を格納する。例えばsub（Subject：主体）、iss（Issuer：発行者）、aud（Audience：受信対象）、exp（Expiration Time：有効期限）などがある。権限を表すクレームの種類は発行元や用途によって異なる。通常の署名付きJWTではペイロードは暗号化されていない。",
+      "point": "必要なクレームとその意味をAPI仕様で確認する。署名とクレームを検証するまでは内容を信用しない。パスワードなどの秘密情報を平文で格納しない。",
+      "origin": "azure-architecture-glossary.md 第6章／RFC 7519（JSON Web Token）：https://www.rfc-editor.org/rfc/rfc7519.html ／ RFC 7519 §3・§4"
+    },
+    {
+      "id": "519",
+      "section_no": 45,
+      "category": "認証/セキュリティ",
+      "question": "JWTの構成要素は何か？",
+      "answer": "一般的な署名付きJWTは、Header（ヘッダー）、Payload（ペイロード）、Signature（署名）の3部分で構成される。",
+      "explanation": "JWTはJSON Web Tokenの略。JWS（JSON Web Signature）のコンパクト形式では、ヘッダー、ペイロード、署名またはMAC（Message Authentication Code：メッセージ認証コード）の各部分をBase64URLで表し、ピリオドで連結する。ヘッダーは処理方式、ペイロードはクレーム、署名等は完全性の保護に用いる。暗号化されたJWE（JSON Web Encryption）のコンパクト形式は5部分で構成される。",
+      "point": "トークンの形式、署名方式、信頼する鍵、クレームの検証条件を確認する。3部分に分かれていることだけで正当なトークンとは判断しない。",
+      "origin": "azure-architecture-glossary.md 第6章／RFC 7519（JSON Web Token）：https://www.rfc-editor.org/rfc/rfc7519.html ／ RFC 7515 §3.1：https://www.rfc-editor.org/rfc/rfc7515.html ／ RFC 7516 §3.1：https://www.rfc-editor.org/rfc/rfc7516.html"
+    },
+    {
+      "id": "520",
+      "section_no": 46,
+      "category": "認証/セキュリティ",
+      "question": "JWTのヘッダーとは何か？",
+      "answer": "トークンの種類や署名アルゴリズムなどの情報を格納する部分。",
+      "explanation": "JWT（JSON Web Token）のヘッダーには、例えばalg（Algorithm：アルゴリズム）、typ（Type：種類）、kid（Key ID：鍵識別子）などのパラメーターを格納できる。署名付きJWTでは署名の処理や検証に必要な情報を示す。typやkidは常に含まれるとは限らない。",
+      "point": "受信したalgを無条件に信頼せず、許可したアルゴリズムに限定して署名を検証する。kidを使う場合も、信頼する発行元の鍵の中から適切な鍵を選ぶ。",
+      "origin": "azure-architecture-glossary.md 第6章／RFC 7519（JSON Web Token）：https://www.rfc-editor.org/rfc/rfc7519.html ／ RFC 7515 §4：https://www.rfc-editor.org/rfc/rfc7515.html ／ RFC 8725 §3.1：https://www.rfc-editor.org/rfc/rfc8725.html"
+    },
+    {
+      "id": "521",
+      "section_no": 47,
+      "category": "認証/セキュリティ",
+      "question": "JWTのペイロードを検証する目的は何か？",
+      "answer": "発行元、受信対象、有効期限、権限などが、APIの利用条件を満たしていることを確認するため。",
+      "explanation": "JWT（JSON Web Token）を受け取るリソースサーバーは、トークンの署名などを検証したうえで、iss（Issuer：発行者）、aud（Audience：受信対象）、exp（Expiration Time：有効期限）、必要に応じてnbf（Not Before：有効開始時刻）や権限に関するクレームを確認する。APIはApplication Programming Interfaceの略。署名が正しくても、対象外のAPI向けや権限不足のトークンは許可してはならない。",
+      "point": "信頼する発行元、対象API、有効期限、許容する時刻差、必要な権限を定義する。署名検証とクレーム検証の両方を実施し、操作ごとの認可を行う。検証失敗時はアクセスを拒否する。",
+      "origin": "RFC 7519 §4・§7.2：https://www.rfc-editor.org/rfc/rfc7519.html ／ RFC 8725（JWT Best Current Practices）§3：https://www.rfc-editor.org/rfc/rfc8725.html ／ RFC 7515・7516・7517（JWS・JWE・JWK）"
     }
   ],
   "archivedCards": [],
