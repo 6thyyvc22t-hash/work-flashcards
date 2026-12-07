@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-07-approved-kafka-flink-1-522",
+  "revision": "2026-12-08-approved-cookie-session-1-523",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 523,
+  "nextId": 524,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5239,6 +5239,16 @@
       "explanation": "Apache Kafkaは変更イベントなどを蓄積・配信するイベントストリーミング基盤。Apache Flinkは流れてくるデータを変換・抽出・集計する分散処理エンジン。例えばCDC（Change Data Capture：変更データ捕捉）で取得した変更イベントをKafkaに蓄積し、Flinkで読み取って加工し、連携先へ出力する構成がある。Kafka Streamsでもストリーム処理は可能であり、この問題は両製品を組み合わせる場合の一般的な役割分担を問う。",
       "point": "Kafkaのトピック・保持期間・順序保証の範囲と、Flinkの変換ルール・状態管理・チェックポイント・障害時の再処理方法を確認する。連携先への重複反映防止も確認する。",
       "origin": "ユーザー提示の問題を一般化／Apache Kafka公式 Introduction：https://kafka.apache.org/documentation/ ／ Apache Flink公式 Learn Flink Overview：https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/overview/"
+    },
+    {
+      "id": "523",
+      "section_no": 64,
+      "category": "Web/Java",
+      "question": "Cookieとセッションの保存場所の違いは何か？",
+      "answer": "Cookieはブラウザ側に保存され、セッション情報はサーバー側に保存される。",
+      "explanation": "一般的なサーバー側セッション管理では、ブラウザのCookieにセッションID（Session Identifier）を保存し、以降のHTTPリクエストで送信する。サーバーはそのIDに対応するセッション情報を参照して、ログイン状態や作業状態を維持する。HTTPはHypertext Transfer Protocolの略。なお、セッション情報をクライアント側で保持する方式もある。",
+      "point": "セッション情報の保存先、有効期限、ログアウト時の無効化、複数サーバー間での状態共有を確認する。セッションIDを保護するため、CookieのSecure・HttpOnly・SameSite属性などの設定も確認する。",
+      "origin": "添付資料「IT用語を60秒で #24 Cookieとセッションの違い」／一般的なHTTP Cookie・サーバー側セッション管理技術知識"
     }
   ],
   "archivedCards": [],
