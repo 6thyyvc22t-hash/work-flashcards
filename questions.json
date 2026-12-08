@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-09-approved-cli-gui-3-540",
+  "revision": "2026-12-09-oauth-simple-answer-540",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
   "nextId": 541,
   "categories": [
@@ -1215,7 +1215,7 @@
       "section_no": 15,
       "category": "認証/セキュリティ",
       "question": "OAuth 2.0とは何か？",
-      "answer": "アプリケーションに対して、保護されたリソースへのアクセス権限を付与するための認可の枠組み。単体では認証の規格ではない。",
+      "answer": "ユーザーのパスワードを外部アプリに渡さず、サービスへのアクセス権限を付与する仕組み。",
       "explanation": "認可サーバーから取得したアクセストークンを使って、API（Application Programming Interface）などへアクセスする。利用者に代わるアクセスとアプリ自身の権限によるアクセスなどの方式がある。",
       "point": "利用するフロー、トークンの宛先、権限の範囲、期限、通信暗号化、API側の検証方法を確認する。",
       "origin": "一般知識／azure-architecture-glossary.md 第6章／system-modernization-anonymized.md 第9章／Microsoft Learn: https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization"
