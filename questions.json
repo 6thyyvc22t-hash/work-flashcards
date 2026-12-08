@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-08-approved-cookie-session-1-523",
+  "revision": "2026-12-08-approved-network-ai-staging-8-531",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 524,
+  "nextId": 532,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5249,6 +5249,86 @@
       "explanation": "一般的なサーバー側セッション管理では、ブラウザのCookieにセッションID（Session Identifier）を保存し、以降のHTTPリクエストで送信する。サーバーはそのIDに対応するセッション情報を参照して、ログイン状態や作業状態を維持する。HTTPはHypertext Transfer Protocolの略。なお、セッション情報をクライアント側で保持する方式もある。",
       "point": "セッション情報の保存先、有効期限、ログアウト時の無効化、複数サーバー間での状態共有を確認する。セッションIDを保護するため、CookieのSecure・HttpOnly・SameSite属性などの設定も確認する。",
       "origin": "添付資料「IT用語を60秒で #24 Cookieとセッションの違い」／一般的なHTTP Cookie・サーバー側セッション管理技術知識"
+    },
+    {
+      "id": "524",
+      "section_no": 36,
+      "category": "ネットワーク",
+      "question": "サブネットマスクとは何か？",
+      "answer": "IPアドレスのネットワーク部とホスト部を区別するためのビット列。",
+      "explanation": "IPv4（Internet Protocol version 4）では32ビットのマスクを使用する。通常、先頭から連続する1がネットワーク部、0がホスト部を示す。例えば255.255.255.0は/24に相当し、192.168.1.10のネットワークアドレスは192.168.1.0となる。",
+      "point": "サブネットの範囲、利用可能なIP数、他ネットワークとのアドレス重複を確認する。クラウドでは予約IPも考慮する。",
+      "origin": "一般知識／RFC 950（Internet Standard Subnetting Procedure）／RFC 4632 §3.1"
+    },
+    {
+      "id": "525",
+      "section_no": 37,
+      "category": "ネットワーク",
+      "question": "CIDRとは何か？",
+      "answer": "Classless Inter-Domain Routing。IPアドレスの範囲を192.168.1.0/24のように表現・管理する方式。",
+      "explanation": "従来のクラスA・B・Cに固定されず、プレフィックス長でネットワーク部のビット数を指定する。IPv4の/24は256個のアドレスを含む。CIDRはアドレス割当てや経路集約にも使われる。",
+      "point": "VNetやサブネットのCIDRが接続先と重複しないか、将来の拡張に必要な範囲が確保されているか確認する。",
+      "origin": "一般知識／RFC 4632（Classless Inter-domain Routing）§3.1"
+    },
+    {
+      "id": "526",
+      "section_no": 38,
+      "category": "ネットワーク",
+      "question": "デフォルトゲートウェイとは何か？",
+      "answer": "個別の経路がない宛先への通信を転送する接続先。",
+      "explanation": "端末は経路表を参照し、宛先に一致するより具体的な経路がない場合にデフォルトルートを利用する。その次ホップがデフォルトゲートウェイである。IPv4では0.0.0.0/0がデフォルトルートを表す。",
+      "point": "デフォルトルートの転送先が適切か、必要な通信が意図したFW（Firewall）などを経由するか確認する。",
+      "origin": "一般知識／RFC 1122 §3.3.1 ／ azure-architecture-glossary.md §2"
+    },
+    {
+      "id": "527",
+      "section_no": 39,
+      "category": "ネットワーク",
+      "question": "FQDNとは何か？",
+      "answer": "Fully Qualified Domain Name。ホスト名からドメイン階層までを完全に指定した名前。",
+      "explanation": "例えばapp.example.com.はDNSルートまで含めた完全な名前で、通常の表記では末尾のドットを省略することもある。DNS（Domain Name System）で名前をIPアドレスなどに解決する。",
+      "point": "DNSの名前解決結果、証明書の対象名、接続元による名前解決の違いを確認する。",
+      "origin": "一般知識／RFC 9499（DNS Terminology）Fully Qualified Domain Name"
+    },
+    {
+      "id": "528",
+      "section_no": 60,
+      "category": "Azure/クラウド",
+      "question": "UDRとは何か？",
+      "answer": "User Defined Route。Azureで利用者が宛先や次ホップを指定する経路設定。",
+      "explanation": "UDR（User Defined Route：ユーザー定義ルート）はルートテーブルに定義し、サブネットに関連付ける。例えば特定宛先への通信をネットワーク仮想アプライアンスやファイアウォールに転送できる。通信の許可・拒否を直接設定する機能ではない。",
+      "point": "ルートテーブルの関連付け、宛先プレフィックス、次ホップ、有効な経路、戻り経路を確認する。NSGなどの通信許可も別途確認する。",
+      "origin": "azure-architecture-glossary.md §2 ／ 一般知識（Azure仮想ネットワークのルーティング）"
+    },
+    {
+      "id": "529",
+      "section_no": 28,
+      "category": "開発/調達",
+      "question": "LLMとは何か？",
+      "answer": "Large Language Model（大規模言語モデル）。大量のデータから学習し、文章の理解や生成などを行うAIモデル。",
+      "explanation": "多くの生成型LLMは入力をトークンに分割し、学習したパターンを基に次のトークンを予測して文章を生成する。要約、翻訳、質問応答、コード生成などに使われるが、生成内容の正確性は保証されない。",
+      "point": "機密情報の入力可否、データの取扱い、回答の正確性、人による確認、利用コストを評価する。",
+      "origin": "一般知識／NIST AI 600-1（Generative Artificial Intelligence Profile）"
+    },
+    {
+      "id": "530",
+      "section_no": 29,
+      "category": "開発/調達",
+      "question": "RAGとは何か？",
+      "answer": "Retrieval-Augmented Generation（検索拡張生成）。外部情報を検索し、その情報を利用してAIが回答を生成する方式。",
+      "explanation": "質問に関連する文書などを検索し、取得した情報をLLMの入力に追加して回答を生成する。モデルを再学習させずに外部知識を活用できるが、検索精度や資料の品質によって回答の正確性は変わる。",
+      "point": "検索対象のアクセス権、資料の更新頻度、検索精度、出典表示、機密情報の漏えい防止を確認する。",
+      "origin": "一般知識／Lewis et al. (2020), Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks（arXiv:2005.11401）"
+    },
+    {
+      "id": "531",
+      "section_no": 17,
+      "category": "移行/テスト",
+      "question": "ステージング環境とは何か？",
+      "answer": "本番環境に近い構成で、リリース前の最終確認を行う環境。",
+      "explanation": "STG（Staging）とも呼ばれる。一般的には開発・テスト後、本番と類似した設定や依存サービスでリリース手順や動作を確認する。環境の役割や名称はプロジェクトにより異なる。",
+      "point": "本番との差分、外部IFの接続先、テストデータのマスキング、リリース手順、切戻し手順を確認する。",
+      "origin": "一般知識／Microsoft Azure Well-Architected Framework（Safe deployment practices）"
     }
   ],
   "archivedCards": [],
