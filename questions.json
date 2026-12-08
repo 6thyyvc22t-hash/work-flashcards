@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-08-approved-network-ai-staging-8-531",
+  "revision": "2026-12-08-approved-domain-tls-6-537",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 532,
+  "nextId": 538,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5329,6 +5329,66 @@
       "explanation": "STG（Staging）とも呼ばれる。一般的には開発・テスト後、本番と類似した設定や依存サービスでリリース手順や動作を確認する。環境の役割や名称はプロジェクトにより異なる。",
       "point": "本番との差分、外部IFの接続先、テストデータのマスキング、リリース手順、切戻し手順を確認する。",
       "origin": "一般知識／Microsoft Azure Well-Architected Framework（Safe deployment practices）"
+    },
+    {
+      "id": "532",
+      "section_no": 40,
+      "category": "ネットワーク",
+      "question": "ドメインとは何か？",
+      "answer": "インターネットなどのネットワーク上で、名前によって識別・管理される論理的な領域。",
+      "explanation": "DNS（Domain Name System）のドメインは階層的な名前空間の一部を指す。例えばexample.comの配下にはapp.example.comなどを設けられる。Active Directoryのドメインは認証や集中管理の単位であり、DNSのドメインと同一の概念ではない。",
+      "point": "DNSの名前空間と認証管理のドメインを区別し、どの領域を誰が管理するのか確認する。",
+      "origin": "一般知識／RFC 9499（DNS Terminology）Domain Name・Domain"
+    },
+    {
+      "id": "533",
+      "section_no": 41,
+      "category": "ネットワーク",
+      "question": "ドメイン名とは何か？",
+      "answer": "example.comのように、ネットワーク上のドメインを識別するための名前。",
+      "explanation": "DNSではドットで区切られたラベルによって階層的な名前を表す。例えばexample.comの下にapp.example.comを定義できる。DNSを利用すると、名前に対応するIPアドレスなどの情報を取得できる。",
+      "point": "内部・外部のDNSで名前解決が意図どおり行われるか、証明書の対象名と接続先の名前が一致するか確認する。",
+      "origin": "一般知識／RFC 1034 §3.1・RFC 9499（DNS Terminology）"
+    },
+    {
+      "id": "534",
+      "section_no": 42,
+      "category": "ネットワーク",
+      "question": "インバウンド通信とは何か？",
+      "answer": "対象のシステムやネットワークに外部から入ってくる通信。",
+      "explanation": "例えばWebサーバーが利用者のブラウザからHTTPSリクエストを受信する通信。インバウンドかアウトバウンドかは、どのシステムやネットワークを基準に見るかで決まる。",
+      "point": "NSG（Network Security Group）やFW（Firewall）の受信規則について、送信元・宛先・ポート・プロトコルと必要な公開範囲を確認する。",
+      "origin": "azure-architecture-glossary.md §2 ／ network-security-proxy-study.md §2 ／ 一般知識"
+    },
+    {
+      "id": "535",
+      "section_no": 43,
+      "category": "ネットワーク",
+      "question": "アウトバウンド通信とは何か？",
+      "answer": "対象のシステムやネットワークから外部へ出ていく通信。",
+      "explanation": "例えばアプリケーションサーバーが外部APIを呼び出す通信。APIはApplication Programming Interfaceの略。通信方向は対象を基準に判断し、外部はインターネットに限らず別のネットワークやシステムも含む。",
+      "point": "送信先の制限、経路、プロキシやFWの通過、送信元IPアドレス、戻り通信の扱いを確認する。",
+      "origin": "azure-architecture-glossary.md §2 ／ network-security-proxy-study.md §2・4 ／ 一般知識"
+    },
+    {
+      "id": "536",
+      "section_no": 48,
+      "category": "認証/セキュリティ",
+      "question": "TLSとは何か？",
+      "answer": "Transport Layer Security。通信の暗号化や改ざん検知、通信相手の認証を行うプロトコル。",
+      "explanation": "HTTPS（Hypertext Transfer Protocol Secure）などで利用され、通信中のデータを保護する。一般的なHTTPSではサーバー証明書を検証して接続相手を認証する。クライアント認証は構成によって追加できる。",
+      "point": "暗号化区間、TLS終端の位置、証明書の検証、有効なTLSバージョンと暗号設定を確認する。",
+      "origin": "RFC 8446 §1・4（TLS 1.3）／ network-security-proxy-study.md §2・4"
+    },
+    {
+      "id": "537",
+      "section_no": 49,
+      "category": "認証/セキュリティ",
+      "question": "SSL/TLS証明書とは何か？",
+      "answer": "通信相手の識別情報と公開鍵の対応を証明する電子証明書。",
+      "explanation": "SSL（Secure Sockets Layer）はTLSの旧方式。現在の一般的なHTTPSではTLSとX.509証明書を使用する。クライアントは証明書の信頼チェーン、有効期限、接続先名などを検証し、相手の公開鍵と識別情報の対応を確認する。",
+      "point": "証明書の対象名、信頼する認証局（CA：Certificate Authority）、有効期限、更新手順、秘密鍵の保護を確認する。",
+      "origin": "RFC 5280（X.509 PKI Certificate and CRL Profile）／ RFC 9525（Service Identity in TLS）／ network-security-proxy-study.md §4"
     }
   ],
   "archivedCards": [],
