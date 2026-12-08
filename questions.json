@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-08-approved-domain-tls-6-537",
+  "revision": "2026-12-09-approved-cli-gui-3-540",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 538,
+  "nextId": 541,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5389,6 +5389,36 @@
       "explanation": "SSL（Secure Sockets Layer）はTLSの旧方式。現在の一般的なHTTPSではTLSとX.509証明書を使用する。クライアントは証明書の信頼チェーン、有効期限、接続先名などを検証し、相手の公開鍵と識別情報の対応を確認する。",
       "point": "証明書の対象名、信頼する認証局（CA：Certificate Authority）、有効期限、更新手順、秘密鍵の保護を確認する。",
       "origin": "RFC 5280（X.509 PKI Certificate and CRL Profile）／ RFC 9525（Service Identity in TLS）／ network-security-proxy-study.md §4"
+    },
+    {
+      "id": "538",
+      "section_no": 30,
+      "category": "開発/調達",
+      "question": "CLIとは何か？",
+      "answer": "Command Line Interface（コマンドラインインターフェース）。文字によるコマンド入力でコンピューターを操作する方式。",
+      "explanation": "CLIでは、端末などにコマンドを入力して処理を実行する。例えばAzure CLIでは、コマンドを使ってAzureリソースの作成や設定を行える。操作をスクリプトにまとめることで、繰り返し作業の自動化にも利用できる。",
+      "point": "運用手順で使用するコマンド、実行権限、対象環境、実行結果の確認方法を明確にする。繰り返す操作はスクリプト化を検討する。",
+      "origin": "添付画像「ITことば図解 #68 CLIとGUIとは」／正式名称・具体例・実務上のポイントは一般的なIT技術知識で補足"
+    },
+    {
+      "id": "539",
+      "section_no": 31,
+      "category": "開発/調達",
+      "question": "GUIとは何か？",
+      "answer": "Graphical User Interface（グラフィカルユーザーインターフェース）。アイコンやボタンなどをマウスやタッチで操作する方式。",
+      "explanation": "GUIでは、画面上のメニュー、アイコン、ボタンなどを利用して操作する。例えばAzure Portalでは、ブラウザの画面からAzureリソースの作成や設定を行える。キーボードによる画面操作も可能である。",
+      "point": "画面操作による設定変更では、操作手順、対象環境、設定値、変更履歴を確認し、作業者による設定のばらつきを防ぐ。",
+      "origin": "添付画像「ITことば図解 #68 CLIとGUIとは」／正式名称・具体例・実務上のポイントは一般的なIT技術知識で補足"
+    },
+    {
+      "id": "540",
+      "section_no": 32,
+      "category": "開発/調達",
+      "question": "CLIとGUIの違いは何か？",
+      "answer": "CLIは文字によるコマンド入力で操作し、GUIは画面上のアイコンやボタンなどを使って操作する。",
+      "explanation": "CLI（Command Line Interface）はコマンドを使う操作方式で、スクリプト化や繰り返し作業に向いている。GUI（Graphical User Interface）は画面を使う操作方式で、視覚的に設定を確認しやすい。Azure CLIとAzure Portalはその具体例である。",
+      "point": "作業の頻度、再現性、自動化の必要性、操作ミスの防止などを考慮して使い分ける。どちらの方式でも権限管理と変更記録を確認する。",
+      "origin": "添付画像「ITことば図解 #68 CLIとGUIとは」／正式名称・具体例・実務上のポイントは一般的なIT技術知識で補足"
     }
   ],
   "archivedCards": [],
