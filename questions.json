@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-09-oauth-simple-answer-540",
+  "revision": "2026-12-09-approved-spring-boot-batch-3-543",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 541,
+  "nextId": 544,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5419,6 +5419,36 @@
       "explanation": "CLI（Command Line Interface）はコマンドを使う操作方式で、スクリプト化や繰り返し作業に向いている。GUI（Graphical User Interface）は画面を使う操作方式で、視覚的に設定を確認しやすい。Azure CLIとAzure Portalはその具体例である。",
       "point": "作業の頻度、再現性、自動化の必要性、操作ミスの防止などを考慮して使い分ける。どちらの方式でも権限管理と変更記録を確認する。",
       "origin": "添付画像「ITことば図解 #68 CLIとGUIとは」／正式名称・具体例・実務上のポイントは一般的なIT技術知識で補足"
+    },
+    {
+      "id": "541",
+      "section_no": 65,
+      "category": "Web/Java",
+      "question": "Spring BootとSpring Batchの役割の違いは何か？",
+      "answer": "Spring Bootはオンライン処理などのアプリケーション開発の土台、Spring Batchはバッチ処理の開発の土台。",
+      "explanation": "Spring Bootは設定の自動化などでSpringを利用したJavaアプリケーション開発を簡素化する。Spring BatchはJob・Stepによるバッチ処理の構成、トランザクション管理、実行履歴、再開処理などを支援する。Spring Bootはオンライン処理専用ではなく、Spring Batchと組み合わせることもできる。",
+      "point": "オンラインとバッチの処理責任、起動方法、共通機能、障害時の再実行方法を確認する。Spring BootとSpring Batchを排他的な選択肢と考えない。",
+      "origin": "system-modernization-anonymized.md（Spring Boot・Spring Batchの説明）／ modernization-knowledge-map.md §1・2 ／ 一般知識（両者の併用、処理例・設計上の確認事項）"
+    },
+    {
+      "id": "542",
+      "section_no": 66,
+      "category": "Web/Java",
+      "question": "JavaによるWebアプリケーションやオンライン処理の開発に利用される仕組みは何か？",
+      "answer": "Spring Boot。",
+      "explanation": "Spring BootはSpring Frameworkを利用するJavaアプリケーションの設定や起動を簡素化する。Webアプリケーションでは画面やAPI（Application Programming Interface）からの要求を受け、業務処理やDBアクセスを行う構成などに利用できる。バッチアプリケーションにも利用できる。",
+      "point": "オンライン処理の受付、業務ロジック、データアクセスの責任分担、例外処理、認証・認可の設計を確認する。",
+      "origin": "system-modernization-anonymized.md（Spring Boot・Spring Batchの説明）／ modernization-knowledge-map.md §1・2 ／ 一般知識（両者の併用、処理例・設計上の確認事項）"
+    },
+    {
+      "id": "543",
+      "section_no": 28,
+      "category": "バッチ/ジョブ",
+      "question": "Javaによる大量データの一括処理や日次集計の開発に利用されるフレームワークは何か？",
+      "answer": "Spring Batch。",
+      "explanation": "Spring Batchはバッチ処理をJob（ジョブ）とStep（ステップ）で構成し、大量データ処理、トランザクション管理、実行履歴、再開処理などを支援する。定時起動やジョブ間の依存関係の管理には外部のジョブスケジューラなどを組み合わせることがある。",
+      "point": "処理対象件数、コミット単位、異常終了時の再開位置、二重更新防止、ジョブスケジューラとの役割分担を確認する。",
+      "origin": "system-modernization-anonymized.md（Spring Boot・Spring Batchの説明）／ modernization-knowledge-map.md §1・2 ／ 一般知識（両者の併用、処理例・設計上の確認事項）"
     }
   ],
   "archivedCards": [],
