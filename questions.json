@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-10-approved-pc-hardware-9-552",
+  "revision": "2026-12-10-approved-network-ip-15-567",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 553,
+  "nextId": 568,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5539,6 +5539,156 @@
       "explanation": "I/Oはコンピューターと記憶装置、ネットワーク、周辺機器などの間でデータをやり取りする処理。ディスクI/Oはストレージへの読み書きを指す。CPUに余裕があってもI/O待ちが多ければシステムの性能は低下する。",
       "point": "CPU使用率だけでなく、ディスクやネットワークのI/O量、待ち時間、IOPS、スループットを確認し、ボトルネックを特定する。",
       "origin": "一般的なIT技術知識（入出力・I/O性能）／ azure-architecture-glossary.md §3・7（実行基盤・監視）"
+    },
+    {
+      "id": "553",
+      "section_no": 44,
+      "category": "ネットワーク",
+      "question": "IPアドレスとは何か？",
+      "answer": "Internet Protocol Address。ネットワーク上の通信先や通信元を識別するための論理的な住所。",
+      "explanation": "IP（Internet Protocol）で通信する際に使用するアドレス。通常はネットワークインターフェースに割り当てる。IPv4は32ビット、IPv6は128ビットで表す。機器が複数のIPアドレスを持つ場合もある。",
+      "point": "通信元・宛先のIP、アドレス範囲、重複、名前解決、経路を確認する。",
+      "origin": "一般知識／RFC 791・RFC 8200"
+    },
+    {
+      "id": "554",
+      "section_no": 45,
+      "category": "ネットワーク",
+      "question": "IPv4とは何か？",
+      "answer": "Internet Protocol version 4。32ビットのIPアドレスを使用する通信規格。",
+      "explanation": "32ビットのアドレスを通常は192.0.2.10のように8ビットずつ10進数で表す。理論上の総数は約43億個だが、予約範囲などがあるためすべてを端末に割り当てられるわけではない。",
+      "point": "サブネットの範囲、利用可能なアドレス数、予約IP、接続先との重複を確認する。",
+      "origin": "一般知識／RFC 791（Internet Protocol）"
+    },
+    {
+      "id": "555",
+      "section_no": 46,
+      "category": "ネットワーク",
+      "question": "IPv6とは何か？",
+      "answer": "Internet Protocol version 6。128ビットのIPアドレスを使用する通信規格。",
+      "explanation": "IPv4のアドレス不足などに対応するため開発された。2001:db8::1のように16進数とコロンで表し、理論上約3.4×10の38乗個のアドレスを持つ。IPv4とは別のプロトコルである。",
+      "point": "IPv4・IPv6の対応状況、DNS、ルーティング、ファイアウォールの設定を確認する。",
+      "origin": "一般知識／RFC 8200（IPv6 Specification）・RFC 4291"
+    },
+    {
+      "id": "556",
+      "section_no": 47,
+      "category": "ネットワーク",
+      "question": "グローバルIPアドレスとプライベートIPアドレスの違いは何か？",
+      "answer": "グローバルIPはインターネット上で利用でき、プライベートIPは主に内部ネットワークで利用する。",
+      "explanation": "IPv4のプライベートアドレスは10.0.0.0/8、172.16.0.0/12、192.168.0.0/16であり、インターネット上で直接経路制御されない。グローバルIPを持っていても、通信許可や経路がなければ外部から接続できない。",
+      "point": "公開範囲、NAT（Network Address Translation）、経路、ファイアウォールの許可設定を確認する。",
+      "origin": "一般知識／RFC 1918 ／ azure-architecture-glossary.md §2"
+    },
+    {
+      "id": "557",
+      "section_no": 48,
+      "category": "ネットワーク",
+      "question": "固定IPアドレスとは何か？",
+      "answer": "原則として変更されないように割り当てられたIPアドレス。",
+      "explanation": "静的設定やDHCP予約などで同じIPを継続して使用する。サーバーやネットワーク機器など、接続先を安定させたい用途に利用される。構成変更によって変更される場合はある。",
+      "point": "IP管理台帳、重複防止、予約方法、変更時の影響、DNSや通信許可設定との整合性を確認する。",
+      "origin": "一般的なIT技術知識（静的IP割当て・DHCP予約）／ RFC 2131 §1"
+    },
+    {
+      "id": "558",
+      "section_no": 49,
+      "category": "ネットワーク",
+      "question": "動的IPアドレスとは何か？",
+      "answer": "接続状況などに応じて動的に割り当てられるIPアドレス。",
+      "explanation": "DHCP（Dynamic Host Configuration Protocol）などにより、利用可能なIPアドレスが一定の貸出期間で割り当てられる。再接続しても必ず変わるわけではない。",
+      "point": "貸出期間、割当て範囲、IP変更の影響、固定化が必要な機器を確認する。",
+      "origin": "一般知識／RFC 2131 §1（Dynamic Host Configuration Protocol）"
+    },
+    {
+      "id": "559",
+      "section_no": 50,
+      "category": "ネットワーク",
+      "question": "DHCPとは何か？",
+      "answer": "Dynamic Host Configuration Protocol。IPアドレスなどのネットワーク設定を自動的に割り当てる仕組み。",
+      "explanation": "DHCPサーバーが端末にIPアドレス、サブネットマスク、デフォルトゲートウェイ、DNSサーバーなどの設定情報を提供する。端末ごとの手動設定を減らせる。",
+      "point": "アドレスプールの枯渇、貸出期間、予約IP、配布するDNSやゲートウェイの設定を確認する。",
+      "origin": "一般知識／RFC 2131・RFC 2132"
+    },
+    {
+      "id": "560",
+      "section_no": 51,
+      "category": "ネットワーク",
+      "question": "MACアドレスとは何か？",
+      "answer": "Media Access Control Address。主に同一リンク内でネットワークインターフェースを識別するためのアドレス。",
+      "explanation": "Ethernetなどでは通常48ビットで表す。L2スイッチはMACアドレスを基にフレームを転送する。MACアドレスはソフトウェアで変更されたり、ランダム化されたりする場合がある。",
+      "point": "同一リンク内の識別とIPによるネットワーク間通信を区別する。MACアドレスだけを強固な本人認証に使わない。",
+      "origin": "一般知識／IEEE 802（LAN/MAN）・IEEE 802.3（Ethernet）"
+    },
+    {
+      "id": "561",
+      "section_no": 52,
+      "category": "ネットワーク",
+      "question": "WANとは何か？",
+      "answer": "Wide Area Network。離れた拠点などを接続する広域ネットワーク。",
+      "explanation": "LAN（Local Area Network）などの離れたネットワークを通信回線で接続する。専用線、通信事業者の広域網、インターネット上のVPNなどを利用する構成がある。",
+      "point": "拠点間の帯域、遅延、冗長性、通信品質、障害時の切替方法を確認する。",
+      "origin": "一般知識／ azure-hub-spoke-design-review.md §2（接続経路・冗長性）"
+    },
+    {
+      "id": "562",
+      "section_no": 53,
+      "category": "ネットワーク",
+      "question": "ルーターとは何か？",
+      "answer": "異なるネットワーク間でIPパケットを転送する機器。",
+      "explanation": "宛先IPアドレスとルーティングテーブルを参照し、次の転送先を選択する。物理機器だけでなくソフトウェアや仮想ネットワークでもルーティング機能を提供できる。",
+      "point": "宛先プレフィックス、次ホップ、戻り経路、障害時の経路切替を確認する。",
+      "origin": "一般知識／RFC 1812 ／ azure-hub-spoke-design-review.md §2"
+    },
+    {
+      "id": "563",
+      "section_no": 54,
+      "category": "ネットワーク",
+      "question": "ネットワークセグメントとは何か？",
+      "answer": "ネットワークを物理的または論理的に分割した区画。",
+      "explanation": "VLAN（Virtual Local Area Network）やIPサブネットなどで通信範囲を分け、用途や管理単位に応じた構成にする。L2の区画とL3のサブネットは同じ概念ではない。",
+      "point": "セグメントの分離目的、相互通信の必要性、経路、アクセス制御を確認する。区画を分けるだけで通信が禁止されるとは限らない。",
+      "origin": "一般知識／ azure-architecture-glossary.md §2 ／ network-security-proxy-study.md §2"
+    },
+    {
+      "id": "564",
+      "section_no": 55,
+      "category": "ネットワーク",
+      "question": "ネットワークアドレスとは何か？",
+      "answer": "IPアドレスの範囲をネットワーク単位で識別するためのアドレス。",
+      "explanation": "IPv4ではIPアドレスとサブネットマスクのビット単位のAND演算で求められる。192.0.2.10/24の場合、ネットワークアドレスは192.0.2.0となる。",
+      "point": "CIDR（Classless Inter-Domain Routing）の表記、ネットワーク境界、アドレス範囲の重複を確認する。",
+      "origin": "一般知識／RFC 950・RFC 4632 §3.1"
+    },
+    {
+      "id": "565",
+      "section_no": 56,
+      "category": "ネットワーク",
+      "question": "ブロードキャストアドレスとは何か？",
+      "answer": "IPv4で特定のネットワーク内の全端末に向けて通信するためのアドレス。",
+      "explanation": "通常のIPv4サブネットではホスト部の全ビットを1にしたアドレスが該当する。192.0.2.0/24なら192.0.2.255。/31のポイントツーポイント接続などは例外で、IPv6にはブロードキャストアドレスがない。",
+      "point": "通常の端末用IPとして割り当てないようにし、クラウドの予約アドレスやブロードキャスト対応も確認する。",
+      "origin": "一般知識／RFC 919・RFC 3021・RFC 4291"
+    },
+    {
+      "id": "566",
+      "section_no": 57,
+      "category": "ネットワーク",
+      "question": "pingとは何か？",
+      "answer": "主にICMPを利用して、通信相手への到達性や応答時間を確認するコマンド。",
+      "explanation": "ICMP（Internet Control Message Protocol）のEcho RequestとEcho Replyを用いる。応答時間は通常往復時間（RTT：Round Trip Time）を表す。pingが失敗してもICMPが遮断されているだけの場合がある。",
+      "point": "pingの結果だけで業務通信の可否を判断せず、DNSや対象ポートへの接続、アプリケーションの応答も確認する。",
+      "origin": "一般知識／RFC 792・RFC 4443（ICMPv6）"
+    },
+    {
+      "id": "567",
+      "section_no": 58,
+      "category": "ネットワーク",
+      "question": "VPNとは何か？",
+      "answer": "Virtual Private Network（仮想プライベートネットワーク）。共有ネットワーク上に論理的な専用ネットワークを構築する仕組み。",
+      "explanation": "拠点間接続やリモートアクセスなどに利用する。IPsec（Internet Protocol Security）などによる暗号化トンネルが代表例だが、VPNという名称だけでは暗号化の有無は決まらない。",
+      "point": "接続方式、認証、暗号化区間、経路、冗長性、切替手順を確認する。",
+      "origin": "一般知識／RFC 4026（Provider Provisioned VPN Terminology）／ azure-hub-spoke-design-review.md §2"
     }
   ],
   "archivedCards": [],
