@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-09-approved-spring-boot-batch-3-543",
+  "revision": "2026-12-10-approved-pc-hardware-9-552",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 544,
+  "nextId": 553,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5449,6 +5449,96 @@
       "explanation": "Spring Batchはバッチ処理をJob（ジョブ）とStep（ステップ）で構成し、大量データ処理、トランザクション管理、実行履歴、再開処理などを支援する。定時起動やジョブ間の依存関係の管理には外部のジョブスケジューラなどを組み合わせることがある。",
       "point": "処理対象件数、コミット単位、異常終了時の再開位置、二重更新防止、ジョブスケジューラとの役割分担を確認する。",
       "origin": "system-modernization-anonymized.md（Spring Boot・Spring Batchの説明）／ modernization-knowledge-map.md §1・2 ／ 一般知識（両者の併用、処理例・設計上の確認事項）"
+    },
+    {
+      "id": "544",
+      "section_no": 44,
+      "category": "運用/非機能",
+      "question": "CPUのコア数が多いとどのようなメリットがあるか？",
+      "answer": "複数の処理を並行して実行する能力が高まる。",
+      "explanation": "CPU（Central Processing Unit：中央処理装置）のコアは命令を実行する処理単位。複数のコアがあれば、複数のプログラムや並列化された処理を同時に実行しやすい。ただし、直列処理や他の資源の制約があるため、コア数に比例して性能が向上するとは限らない。",
+      "point": "同時利用者数やバッチの多重度、アプリの並列化、CPU使用率を確認し、負荷試験に基づいて必要なコア数を決める。",
+      "origin": "一般的なIT技術知識（マルチコアCPU・並列処理）／ azure-architecture-glossary.md §3・8（実行基盤・スケーリング）"
+    },
+    {
+      "id": "545",
+      "section_no": 45,
+      "category": "運用/非機能",
+      "question": "CPUのクロック周波数とは何か？",
+      "answer": "CPUの動作タイミングを決める信号の1秒当たりの周期数。",
+      "explanation": "CPU（Central Processing Unit：中央処理装置）のクロック周波数はHz（ヘルツ）で表す。3 GHz（ギガヘルツ）は1秒間に30億周期を意味する。1周期で実行する命令数はCPUの設計や処理内容に依存し、周波数だけで性能は比較できない。",
+      "point": "コア数やCPUの世代、実際の負荷での性能、電力・温度による動作周波数の変動も考慮する。",
+      "origin": "一般的なIT技術知識（CPUクロック周波数・プロセッサ性能）"
+    },
+    {
+      "id": "546",
+      "section_no": 46,
+      "category": "運用/非機能",
+      "question": "CPUの8コア16スレッドとは何か？",
+      "answer": "8個の物理コアを持ち、OSから16個の論理CPUとして認識される構成。",
+      "explanation": "CPU（Central Processing Unit）の8コア16スレッド構成では、一般にSMT（Simultaneous Multithreading：同時マルチスレッディング）により各コアが2つのハードウェアスレッドを扱う。OS（Operating System）は16個の論理CPUとして認識する。物理コア内の資源を共有するため、16物理コアと同等の性能ではない。",
+      "point": "物理コア数と論理CPU数、仮想CPUの割当て、ソフトウェアのライセンス条件を区別し、実測性能を確認する。",
+      "origin": "一般的なIT技術知識（SMT・物理コア・論理CPU）"
+    },
+    {
+      "id": "547",
+      "section_no": 47,
+      "category": "運用/非機能",
+      "question": "メモリ容量が大きいとどのようなメリットがあるか？",
+      "answer": "多くのプログラムやデータを同時にメモリ上に保持できる。",
+      "explanation": "PCやサーバーの主記憶には一般にRAM（Random Access Memory）が使われる。容量が十分であれば、複数アプリの同時実行や大量データの処理でストレージへの退避を減らせる。既にメモリが十分な場合は、増設しても処理が速くなるとは限らない。",
+      "point": "ピーク時のメモリ使用量、スワップの発生、アプリやDBへの割当て、OSの使用分と将来の増加を確認する。",
+      "origin": "一般的なIT技術知識（主記憶・仮想メモリ）／ azure-architecture-glossary.md §3・8（実行基盤・スケーリング）"
+    },
+    {
+      "id": "548",
+      "section_no": 48,
+      "category": "運用/非機能",
+      "question": "メモリとストレージの違いは何か？",
+      "answer": "メモリは作業中のデータを一時保存し、ストレージはデータを長期保存する。",
+      "explanation": "ここでいうメモリは通常の主記憶（RAM：Random Access Memory）を指し、高速だが通常は電源を切ると内容が失われる。SSDやHDDなどのストレージは電源を切ってもデータを保持する。調理台と冷蔵庫の違いに例えられる。",
+      "point": "メモリ容量とストレージ容量を別々に見積もる。保存容量だけでなく、メモリ不足やストレージの読み書き性能も確認する。",
+      "origin": "一般的なIT技術知識（主記憶・補助記憶）／ azure-architecture-glossary.md §3・4（実行基盤・ストレージ）"
+    },
+    {
+      "id": "549",
+      "section_no": 49,
+      "category": "運用/非機能",
+      "question": "SSDとは何か？",
+      "answer": "Solid State Drive。主にフラッシュメモリを利用してデータを保存する記憶装置。",
+      "explanation": "SSDは一般にNAND型フラッシュメモリを使用し、機械的に回転する部品を必要としない。電源を切ってもデータを保持でき、特にランダムアクセスではHDDより高速な傾向がある。",
+      "point": "容量、読み書き性能、IOPS（Input/Output Operations Per Second）、書き込み耐久性、コストを用途に応じて確認する。",
+      "origin": "一般的なIT技術知識（SSD・フラッシュメモリ）／ azure-architecture-glossary.md §3（Managed Disk・Premium SSD）"
+    },
+    {
+      "id": "550",
+      "section_no": 50,
+      "category": "運用/非機能",
+      "question": "HDDとは何か？",
+      "answer": "Hard Disk Drive。磁気ディスクを回転させてデータを読み書きする記憶装置。",
+      "explanation": "HDDは回転する磁気ディスクと磁気ヘッドを利用してデータを保存する。電源を切っても内容を保持する。一般にSSDよりランダムアクセスは遅いが、大容量を低い単位容量コストで確保しやすい場合がある。",
+      "point": "保存容量、読み書き性能、ランダムアクセスの頻度、障害対策、バックアップ、単位容量当たりのコストを確認する。",
+      "origin": "一般的なIT技術知識（磁気ディスク・補助記憶装置）"
+    },
+    {
+      "id": "551",
+      "section_no": 51,
+      "category": "運用/非機能",
+      "question": "SSDとHDDの違いは何か？",
+      "answer": "SSDは半導体メモリを使用し、HDDは磁気ディスクを使用する。一般的にSSDの方が高速。",
+      "explanation": "SSD（Solid State Drive）は通常フラッシュメモリを使用する。HDD（Hard Disk Drive）は磁気ディスクとヘッドの機械的な動作で読み書きする。SSDは特にランダムアクセスの遅延が小さく、HDDは大容量の保存でコスト面に利点がある場合がある。",
+      "point": "DBや頻繁な読み書きには低遅延・高IOPSを、長期保存では容量やコストを重視し、実際の性能と耐久性を確認する。",
+      "origin": "一般的なIT技術知識（SSD・HDDの構造と性能）／ azure-architecture-glossary.md §3・4"
+    },
+    {
+      "id": "552",
+      "section_no": 52,
+      "category": "運用/非機能",
+      "question": "I/Oとは何か？",
+      "answer": "Input/Output（入出力）。データの入力や出力を行う処理。",
+      "explanation": "I/Oはコンピューターと記憶装置、ネットワーク、周辺機器などの間でデータをやり取りする処理。ディスクI/Oはストレージへの読み書きを指す。CPUに余裕があってもI/O待ちが多ければシステムの性能は低下する。",
+      "point": "CPU使用率だけでなく、ディスクやネットワークのI/O量、待ち時間、IOPS、スループットを確認し、ボトルネックを特定する。",
+      "origin": "一般的なIT技術知識（入出力・I/O性能）／ azure-architecture-glossary.md §3・7（実行基盤・監視）"
     }
   ],
   "archivedCards": [],
