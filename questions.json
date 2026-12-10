@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-10-approved-dotnet-7-586",
+  "revision": "2026-12-11-clarify-instance-360",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
   "nextId": 587,
   "categories": [
@@ -3615,8 +3615,8 @@
       "section_no": 47,
       "category": "Azure/クラウド",
       "question": "インスタンスとは何か？",
-      "answer": "Instance（インスタンス）。仮想マシンやアプリケーションなどの具体的な実体・実行単位。",
-      "explanation": "例えば同じWebアプリケーションを3つのインスタンスで稼働させる構成では、複数の実行単位に要求を分散できる。Azure App ServiceではApp Service Planの実行資源上でアプリが動作する。インスタンスが指す単位はサービスによって異なる。",
+      "answer": "Instance（インスタンス）。仮想マシンやアプリケーションなどの個々の実体・実行環境。",
+      "explanation": "例えば同じWebアプリケーションを3つのインスタンスで稼働させる構成では、複数の実行単位に要求を分散できる。Azure App ServiceではApp Service Planの実行資源上でアプリが動作する。インスタンスが指す単位はサービスによって異なる。 Webアプリの負荷分散では、ロードバランサーがどのインスタンスに処理を担当させるかを決める。セッションアフィニティは同じ利用者のリクエストを原則として同じインスタンスに振り分ける仕組み。",
       "point": "インスタンス数、1インスタンス当たりの性能、負荷分散、セッション管理、冗長性、スケーリング条件を確認する。インスタンス数だけで可用性が保証されるわけではない。",
       "origin": "azure-architecture-glossary.md 第3章（実行基盤、VMSS、App Service Plan）／一般的なクラウド技術知識"
     },
