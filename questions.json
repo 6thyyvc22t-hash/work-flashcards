@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-10-approved-waf-redis-automation-3-575",
+  "revision": "2026-12-10-approved-security-load-testing-4-579",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 576,
+  "nextId": 580,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5769,6 +5769,46 @@
       "explanation": "Runbookと呼ばれる処理手順やスクリプトを実行して、例えば仮想マシンの起動・停止などの管理操作を自動化できる。スケジュールによる定期実行などに利用される。",
       "point": "Runbookの実行条件、実行権限、対象リソース、失敗時の通知・再実行方法、実行ログを確認する。",
       "origin": "azure-architecture-glossary.md §7（運用・監視・バックアップ：Azure Automation／Runbook）／ 一般知識（運用自動化の具体例）"
+    },
+    {
+      "id": "576",
+      "section_no": 18,
+      "category": "移行/テスト",
+      "question": "ペネトレーションテストとは何か？",
+      "answer": "実際の攻撃を模擬し、システムへの侵入や不正アクセスが可能かを検証するテスト。",
+      "explanation": "Penetration Testing（侵入テスト）。事前に許可された範囲で攻撃を模擬し、脆弱性が悪用された場合の影響や既存の防御対策の有効性を評価する。脆弱性診断が弱点の発見を主な目的とするのに対し、ペネトレーションテストは実際に生じ得る影響の検証を重視する。",
+      "point": "実施対象、許可範囲、実施時間帯、業務影響、中止条件、報告内容、対策後の再検証を確認する。",
+      "origin": "一般知識／ NIST CSRC Glossary（Penetration Testing）：https://csrc.nist.gov/glossary/term/penetration_testing ／ system-modernization-anonymized.md §9・12（関連するセキュリティ・テストの観点）"
+    },
+    {
+      "id": "577",
+      "section_no": 51,
+      "category": "認証/セキュリティ",
+      "question": "SASTとは何か？",
+      "answer": "Static Application Security Testing。アプリケーションを実行せず、ソースコードなどから脆弱性を調査する手法。",
+      "explanation": "静的アプリケーションセキュリティテスト。ソースコードやバイトコードなどを解析し、安全でない処理や入力検証の問題などを検出する。開発段階で脆弱性を早期発見するために利用され、CI/CDに組み込むこともできる。",
+      "point": "解析対象、検出ルール、誤検知の評価、修正基準、再解析の結果を確認する。一般的な静的解析のうち、セキュリティ上の問題の検出を重視する。",
+      "origin": "一般的なIT技術知識（SAST・静的解析）／ system-modernization-anonymized.md §9（脆弱性・変更管理の関連知識）"
+    },
+    {
+      "id": "578",
+      "section_no": 52,
+      "category": "認証/セキュリティ",
+      "question": "DASTとは何か？",
+      "answer": "Dynamic Application Security Testing。動作中のアプリケーションを対象に脆弱性を調査する手法。",
+      "explanation": "動的アプリケーションセキュリティテスト。実行中のWebアプリケーションなどに対し、外部からの入力や応答を通じてセキュリティ上の問題を調査する。ソースコードの解析を中心とするSASTとは異なり、実際の動作や実行環境での問題を発見できる。",
+      "point": "許可された診断環境、対象画面・API、認証後の診断範囲、業務影響、検出結果、修正後の再診断を確認する。",
+      "origin": "一般的なIT技術知識（DAST）／ OWASP Web Security Testing Guide：https://wstg.owasp.org/ （関連するWebセキュリティテスト資料）"
+    },
+    {
+      "id": "579",
+      "section_no": 19,
+      "category": "移行/テスト",
+      "question": "負荷テストとは何か？",
+      "answer": "想定される利用者数や処理量の負荷を与え、システムの性能を確認するテスト。",
+      "explanation": "Load Testing。想定する同時利用者数やリクエスト数、処理データ量を再現し、応答時間、スループット、エラー率、CPU・メモリなどの使用状況が性能要件を満たすか確認する。想定を超える負荷で限界を調べるストレステストとは目的が異なる。",
+      "point": "想定ピーク時の負荷、データ量、試験環境と本番環境の差、合否基準、ボトルネック、改善後の再試験を確認する。",
+      "origin": "一般的なIT技術知識（負荷テスト・性能評価）／ system-modernization-anonymized.md §12（テスト・移行の関連知識）"
     }
   ],
   "archivedCards": [],
