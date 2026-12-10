@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-11-clarify-instance-360",
+  "revision": "2026-12-11-approved-api-endpoints-2-588",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 587,
+  "nextId": 589,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5879,6 +5879,26 @@
       "explanation": "ソースコードの編集、補完、コンパイル、デバッグなどを一つの環境で利用できる。Visual StudioやEclipse、IntelliJ IDEAなどが代表例。開発作業の効率化を支援する。",
       "point": "チーム内の開発環境の標準化、対応言語、バージョン、ライセンス、ビルドやテスト環境との整合性を確認する。",
       "origin": "一般的なIT技術知識（統合開発環境）／ Microsoft Learn：Visual Studio IDEの概要（https://learn.microsoft.com/ja-jp/visualstudio/get-started/visual-studio-ide）"
+    },
+    {
+      "id": "587",
+      "section_no": 66,
+      "category": "外部IF",
+      "question": "APIとエンドポイントの違いは何か？",
+      "answer": "APIは窓口全体とその使い方の決まり。エンドポイントは、その中の1つの具体的な接続先。",
+      "explanation": "API（Application Programming Interface）はシステム間で機能やデータを利用するための取り決め。添付画像の天気情報APIでは、/now、/forecast、/alerts がそれぞれ個別の送り先に相当する。Web APIでは通常、URLとHTTPメソッドなどによって呼び出す操作が決まる（一般知識による補足）。",
+      "point": "API仕様書では接続先URL、HTTPメソッド、送受信データの形式、認証方式などを確認し、API全体と個々のエンドポイントを区別する。",
+      "origin": "ユーザー添付画像 IMG_8342.png（「エンドポイントのしくみ」：API＝窓口全体と使い方の決まり、エンドポイント＝1つの送り先）／ 一般知識（Web APIの仕様・設計確認事項）"
+    },
+    {
+      "id": "588",
+      "section_no": 67,
+      "category": "外部IF",
+      "question": "天気予報APIに /now、/forecast、/alerts がある場合、それぞれの送り先を何と呼ぶか？",
+      "answer": "エンドポイント。",
+      "explanation": "添付画像では、天気予報APIの個別の送り先として /now、/forecast、/alerts が示されている。これらは説明用のURLパスの例であり、実在サービスの仕様ではない。一般的なWeb APIでは、ベースURLとパスを組み合わせて接続先を指定する。",
+      "point": "API連携の設計では、利用したい機能に対応するエンドポイントのパス、ベースURL、HTTPメソッドを仕様書と照合する。",
+      "origin": "ユーザー添付画像 IMG_8342.png（「エンドポイントのしくみ」：/now、/forecast、/alerts の例）／ 一般知識（ベースURL・パス・HTTPメソッド）"
     }
   ],
   "archivedCards": [],
