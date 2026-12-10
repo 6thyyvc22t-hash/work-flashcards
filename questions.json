@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-10-approved-encoding-byte-length-1-572",
+  "revision": "2026-12-10-approved-waf-redis-automation-3-575",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 573,
+  "nextId": 576,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5739,6 +5739,36 @@
       "explanation": "一般的なひらがな・漢字を前提とする。例えば「ABC日本語」はShift_JISで9バイト、UTF-8で12バイトとなる。半角カナはShift_JISでは1バイト、UTF-8では通常3バイト。UTF-8（Unicode Transformation Format, 8-bit）は符号位置に応じて1～4バイトを使い、一部の漢字などは4バイトになる。JISはJapanese Industrial Standards（日本産業規格）。",
       "point": "システム間連携や固定長ファイル、DBの項目長制限では文字数とバイト数を区別し、変換後のバイト長、切り詰め、文字化け、変換不能文字を確認する。",
       "origin": "ユーザー添付画像（復習用フラッシュカード：文字コード・符号化方式）／ 一般的なIT技術知識（半角カナ・UTF-8の例外を補足）"
+    },
+    {
+      "id": "573",
+      "section_no": 50,
+      "category": "認証/セキュリティ",
+      "question": "WAFとは何か？",
+      "answer": "Web Application Firewall。Webアプリケーションに対する不正な通信や攻撃を検知・防御する仕組み。",
+      "explanation": "WAFはHTTP（Hypertext Transfer Protocol）やHTTPSの通信内容を検査し、SQLインジェクションやXSS（Cross-Site Scripting）などの攻撃を検知・防御する。AzureではApplication Gatewayなどと組み合わせて利用できる。一般的なファイアウォールのIPアドレスやポートによる通信制御とは検査対象が異なる。",
+      "point": "WAFの適用範囲、検知・遮断モード、ルール、誤検知、ログを確認する。HTTPS通信の検査にはTLS終端・復号の位置も考慮する。",
+      "origin": "azure-architecture-glossary.md §2（ネットワーク：WAF）／ azure-hub-spoke-design-review.md §2（Application Gateway + WAF）／ 一般知識（攻撃例・検査方式）"
+    },
+    {
+      "id": "574",
+      "section_no": 35,
+      "category": "DB",
+      "question": "Redisとは何か？",
+      "answer": "主にメモリ上にデータを保持し、高速なデータ参照などに利用されるデータストア。",
+      "explanation": "Redisはキーに対応する値を高速に読み書きできるデータストア。DBの検索結果をキャッシュしたり、複数のアプリケーションサーバーでセッション情報を共有したりする用途がある。設定によってデータを永続化することもできる。",
+      "point": "メモリ容量、データの有効期限（TTL：Time To Live）、キャッシュ更新・削除、障害時の動作、永続化や冗長化の必要性を確認する。",
+      "origin": "azure-architecture-glossary.md §4（データ・ストレージ：Redis系キャッシュ）／ 一般知識（キーバリュー・セッション共有・永続化）"
+    },
+    {
+      "id": "575",
+      "section_no": 61,
+      "category": "Azure/クラウド",
+      "question": "Azure Automationとは何か？",
+      "answer": "Azureリソースなどの管理操作や運用作業を自動化するサービス。",
+      "explanation": "Runbookと呼ばれる処理手順やスクリプトを実行して、例えば仮想マシンの起動・停止などの管理操作を自動化できる。スケジュールによる定期実行などに利用される。",
+      "point": "Runbookの実行条件、実行権限、対象リソース、失敗時の通知・再実行方法、実行ログを確認する。",
+      "origin": "azure-architecture-glossary.md §7（運用・監視・バックアップ：Azure Automation／Runbook）／ 一般知識（運用自動化の具体例）"
     }
   ],
   "archivedCards": [],
