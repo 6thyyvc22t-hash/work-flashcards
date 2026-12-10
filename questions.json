@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-10-approved-network-ip-15-567",
+  "revision": "2026-12-10-approved-browser-react-ajax-4-571",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 568,
+  "nextId": 572,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5689,6 +5689,46 @@
       "explanation": "拠点間接続やリモートアクセスなどに利用する。IPsec（Internet Protocol Security）などによる暗号化トンネルが代表例だが、VPNという名称だけでは暗号化の有無は決まらない。",
       "point": "接続方式、認証、暗号化区間、経路、冗長性、切替手順を確認する。",
       "origin": "一般知識／RFC 4026（Provider Provisioned VPN Terminology）／ azure-hub-spoke-design-review.md §2"
+    },
+    {
+      "id": "568",
+      "section_no": 67,
+      "category": "Web/Java",
+      "question": "Webブラウザとは何か？",
+      "answer": "Webサーバーなどからデータを取得し、Webページを表示・操作するためのソフトウェア。",
+      "explanation": "Chrome、Edge、Safariなどが代表例。HTTP（Hypertext Transfer Protocol）やHTTPSでサーバーと通信し、HTML（HyperText Markup Language）、CSS（Cascading Style Sheets）、JavaScriptなどを処理して画面を表示する。",
+      "point": "対応ブラウザ、画面表示の互換性、キャッシュ、Cookie、セキュリティ設定を確認する。",
+      "origin": "system-modernization-anonymized.md §4（新システムの一般的Web構成）／ aim-screen-study.md（Web化との比較）／ 一般知識（ブラウザの処理・具体例）"
+    },
+    {
+      "id": "569",
+      "section_no": 68,
+      "category": "Web/Java",
+      "question": "レンダリングとは何か？",
+      "answer": "HTMLやCSSなどの情報を基に、ブラウザ上に画面を描画すること。",
+      "explanation": "ブラウザはHTML（HyperText Markup Language）を解析し、CSS（Cascading Style Sheets）による見た目の設定を適用する。要素の配置や描画などを経て画面を表示する。JavaScriptによる画面内容の変更も表示に反映される。",
+      "point": "画面表示の遅延、ブラウザ間の表示差、画面更新時の描画負荷を確認する。",
+      "origin": "一般的なIT技術知識（ブラウザの描画処理）／ aim-screen-study.md（Web化との比較：画面実装例）"
+    },
+    {
+      "id": "570",
+      "section_no": 69,
+      "category": "Web/Java",
+      "question": "Reactとは何か？",
+      "answer": "Web画面などのユーザーインターフェースを構築するためのJavaScriptライブラリ。",
+      "explanation": "画面をコンポーネントという再利用可能な部品に分けて構築する。状態の変化に応じて画面を更新できる。一般的なWeb構成では、Reactが画面を担当し、JavaやSpring BootなどのバックエンドとAPI（Application Programming Interface）を介して連携する。",
+      "point": "画面部品の責任分担、状態管理、API連携、エラー表示、依存ライブラリの保守を確認する。",
+      "origin": "system-modernization-anonymized.md §4（フロントエンド・React）／ modernization-knowledge-map.md §1 ／ 一般知識（コンポーネント・状態管理）"
+    },
+    {
+      "id": "571",
+      "section_no": 70,
+      "category": "Web/Java",
+      "question": "Ajaxとは何か？",
+      "answer": "Asynchronous JavaScript and XML。画面全体を再読み込みせずにサーバーと通信する技術。",
+      "explanation": "JavaScriptからHTTP通信を行い、受け取ったデータを使って画面の一部などを更新できる。名称にXML（Extensible Markup Language）が含まれるが、JSON（JavaScript Object Notation）も利用される。Fetch APIやXMLHttpRequestなどで実現できる。",
+      "point": "通信中の表示、タイムアウト、エラー時の処理、二重送信の防止、認証・認可を確認する。",
+      "origin": "一般的なIT技術知識（Ajax・Fetch API・XMLHttpRequest）／ system-modernization-anonymized.md §4（Web構成・HTTP/API・JSONの関連知識）"
     }
   ],
   "archivedCards": [],
