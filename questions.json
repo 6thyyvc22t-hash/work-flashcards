@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-10-approved-security-load-testing-4-579",
+  "revision": "2026-12-10-approved-dotnet-7-586",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 580,
+  "nextId": 587,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5809,6 +5809,76 @@
       "explanation": "Load Testing。想定する同時利用者数やリクエスト数、処理データ量を再現し、応答時間、スループット、エラー率、CPU・メモリなどの使用状況が性能要件を満たすか確認する。想定を超える負荷で限界を調べるストレステストとは目的が異なる。",
       "point": "想定ピーク時の負荷、データ量、試験環境と本番環境の差、合否基準、ボトルネック、改善後の再試験を確認する。",
       "origin": "一般的なIT技術知識（負荷テスト・性能評価）／ system-modernization-anonymized.md §12（テスト・移行の関連知識）"
+    },
+    {
+      "id": "580",
+      "section_no": 71,
+      "category": "Web/Java",
+      "question": ".NET（ドットネット）とは何か？",
+      "answer": "Microsoftが提供するアプリケーションの開発・実行基盤。",
+      "explanation": "プログラムを実行するランタイム、標準ライブラリ、開発ツールなどから構成される。C#などでWebアプリケーション、API、バッチ、デスクトップアプリケーションなどを開発できる。現行の.NETは複数のOSに対応するが、利用する機能によって対応OSは異なる。",
+      "point": "利用する.NETのバージョン、サポート期限、対応OS、ライブラリの互換性、実行環境の配備方法を確認する。",
+      "origin": "Microsoft Learn：.NETの概要（https://learn.microsoft.com/ja-jp/dotnet/core/introduction）／ 一般的なIT技術知識"
+    },
+    {
+      "id": "581",
+      "section_no": 72,
+      "category": "Web/Java",
+      "question": ".NET Frameworkとは何か？",
+      "answer": "Microsoftが提供する、主にWindows向けのアプリケーション開発・実行基盤。",
+      "explanation": "Windows上で動作する従来の.NET実装。CLR（Common Language Runtime）とクラスライブラリなどを備え、既存のWindows業務アプリケーションやWebアプリケーションなどで利用される。現行のクロスプラットフォーム型.NETとは区別する。",
+      "point": "対象の.NET Frameworkバージョン、Windowsの対応状況、サポート、依存ライブラリ、現行.NETへの移行時の互換性を確認する。",
+      "origin": "Microsoft Learn：.NETの実装（https://learn.microsoft.com/ja-jp/dotnet/fundamentals/implementations）／ 一般的なIT技術知識"
+    },
+    {
+      "id": "582",
+      "section_no": 73,
+      "category": "Web/Java",
+      "question": "C#（シーシャープ）とは何か？",
+      "answer": "Microsoftが開発した、.NETで広く利用されるオブジェクト指向のプログラミング言語。",
+      "explanation": "C#はクラスやオブジェクトなどを用いて処理を記述できる言語であり、オブジェクト指向以外のプログラミングスタイルにも対応する。.NET上でWebアプリケーションや業務処理などを実装できる。C#は言語、.NETは開発・実行基盤である。",
+      "point": "言語とランタイムのバージョン、コーディング規約、例外処理、依存ライブラリ、保守性を確認する。",
+      "origin": "Microsoft Learn：.NETの概要（https://learn.microsoft.com/ja-jp/dotnet/core/introduction）／ 一般的なIT技術知識"
+    },
+    {
+      "id": "583",
+      "section_no": 33,
+      "category": "開発/調達",
+      "question": "Visual Studioとは何か？",
+      "answer": "Microsoftが提供する、プログラムの作成・実行・デバッグなどを行う統合開発環境。",
+      "explanation": "IDE（Integrated Development Environment：統合開発環境）の一つ。コードの編集、ビルド、デバッグ、テストなどの機能を統合し、C#や.NETなどによる開発を支援する。Visual Studio Codeとは別の製品である。",
+      "point": "開発環境のバージョン、利用する拡張機能、ライセンス条件、ビルド環境との整合性を確認する。",
+      "origin": "Microsoft Learn：Visual Studio IDEの概要（https://learn.microsoft.com/ja-jp/visualstudio/get-started/visual-studio-ide）／ 一般的なIT技術知識"
+    },
+    {
+      "id": "584",
+      "section_no": 74,
+      "category": "Web/Java",
+      "question": "ランタイムとは何か？",
+      "answer": "プログラムの実行に必要な機能を提供する実行環境。",
+      "explanation": "Runtime。プログラム実行時のコード実行、メモリ管理などを支える機能を提供する。JavaのJVM（Java Virtual Machine）や.NETのCLR（Common Language Runtime）は実行エンジンの例。開発用ツールを含むSDK（Software Development Kit）とは区別する。",
+      "point": "実行環境に必要なランタイムの種類・バージョン、配備方法、サポート期限、アプリケーションとの互換性を確認する。",
+      "origin": "Microsoft Learn：.NET用語集（https://learn.microsoft.com/ja-jp/dotnet/standard/glossary）／ 一般的なIT技術知識"
+    },
+    {
+      "id": "585",
+      "section_no": 75,
+      "category": "Web/Java",
+      "question": "DLLとは何か？",
+      "answer": "Dynamic Link Library。複数のプログラムから利用できる処理や機能などを格納したライブラリ。",
+      "explanation": "WindowsのDLLは実行時などに読み込まれ、共通機能を複数のプログラムで利用できる。.NETでも拡張子.dllのアセンブリが用いられるが、ネイティブDLLとは実行方式が異なる場合があり、実行可能な.NETアプリケーションも.dll形式で配布されることがある。",
+      "point": "依存DLLの有無、バージョン、互換性、配備先、更新時の影響範囲を確認する。",
+      "origin": "一般的なIT技術知識（動的リンクライブラリ）／ Microsoft Learn：.NET用語集（https://learn.microsoft.com/ja-jp/dotnet/standard/glossary）"
+    },
+    {
+      "id": "586",
+      "section_no": 34,
+      "category": "開発/調達",
+      "question": "IDEとは何か？",
+      "answer": "Integrated Development Environment（統合開発環境）。プログラムの作成・ビルド・デバッグなどをまとめて行える開発環境。",
+      "explanation": "ソースコードの編集、補完、コンパイル、デバッグなどを一つの環境で利用できる。Visual StudioやEclipse、IntelliJ IDEAなどが代表例。開発作業の効率化を支援する。",
+      "point": "チーム内の開発環境の標準化、対応言語、バージョン、ライセンス、ビルドやテスト環境との整合性を確認する。",
+      "origin": "一般的なIT技術知識（統合開発環境）／ Microsoft Learn：Visual Studio IDEの概要（https://learn.microsoft.com/ja-jp/visualstudio/get-started/visual-studio-ide）"
     }
   ],
   "archivedCards": [],
