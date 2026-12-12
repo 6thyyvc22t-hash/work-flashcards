@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-11-approved-api-key-3-591",
+  "revision": "2026-12-12-approved-azure-architecture-9-600",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 592,
+  "nextId": 601,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -5929,6 +5929,96 @@
       "explanation": "APIキーによって呼び出し元のアプリケーションなどを識別し、サービスの仕様に応じてアクセスの許可や利用回数の集計、利用制限などに活用する。APIキーだけでは個人の本人確認や詳細な権限管理を保証できない。",
       "point": "キーごとの利用制限、権限、利用ログ、漏えい時の無効化・再発行手順を確認する。必要に応じて別の認証・認可方式を組み合わせる。",
       "origin": "ユーザー添付画像 IMG_8343.png（APIキー＝使う人の確認）を起点とした一般知識による補足（アクセス制御・利用状況管理）"
+    },
+    {
+      "id": "592",
+      "section_no": 59,
+      "category": "ネットワーク",
+      "question": "ネクストホップ（Next Hop）とは何か？",
+      "answer": "パケットを宛先まで届けるための次の転送先。",
+      "explanation": "ルーターなどは宛先IPアドレスと経路情報を基に、次にパケットを渡す先を選択する。AzureのUDR（User Defined Route）では次ホップの種類や、必要に応じて転送先IPを指定する。",
+      "point": "宛先プレフィックス、次ホップ、実際に適用される経路、戻り経路を確認する。",
+      "origin": "azure-hub-spoke-design-review.md §2（ルートテーブル）／ Microsoft Learn：Azure virtual network traffic routing https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview"
+    },
+    {
+      "id": "593",
+      "section_no": 62,
+      "category": "Azure/クラウド",
+      "question": "VNetのアドレス空間とは何か？",
+      "answer": "VNet内で使用するIPアドレスの範囲。",
+      "explanation": "VNet（Virtual Network）のアドレス空間はCIDR（Classless Inter-Domain Routing）形式などで定義し、その範囲内にサブネットを作成する。例えば10.0.0.0/16の中に10.0.1.0/24のサブネットを設ける。数値は学習用の架空例。",
+      "point": "接続先ネットワークとのアドレス範囲の重複、予約アドレス、必要な容量、将来の拡張余地を確認する。",
+      "origin": "azure-architecture-glossary.md §2 ／ Microsoft Learn：Manage virtual networks https://learn.microsoft.com/en-us/azure/virtual-network/manage-virtual-network"
+    },
+    {
+      "id": "594",
+      "section_no": 63,
+      "category": "Azure/クラウド",
+      "question": "Azure Private Linkとは何か？",
+      "answer": "AzureサービスなどにプライベートIPアドレスを利用して接続できる仕組み。",
+      "explanation": "Private LinkはPrivate Endpointを通じて対応するサービスにプライベートに接続する技術。Private Endpointは利用側のVNet（Virtual Network）内に設ける接続口で、プライベートIPアドレスを持つ。",
+      "point": "対象サービスの対応状況、Private Endpoint、DNS（Domain Name System）、公開アクセス設定、アクセス権を確認する。",
+      "origin": "azure-architecture-glossary.md §2 ／ Microsoft Learn：Private Link and DNS guide https://learn.microsoft.com/azure/architecture/networking/guide/private-link-virtual-wan-dns-guide"
+    },
+    {
+      "id": "595",
+      "section_no": 64,
+      "category": "Azure/クラウド",
+      "question": "Private DNS ZoneのVNetリンクとは何か？",
+      "answer": "対象のVNetからPrivate DNS Zoneの名前解決を利用できるようにする関連付け。",
+      "explanation": "DNS（Domain Name System）のプライベートゾーンをVNet（Virtual Network）に関連付ける。Azure提供のDNSを利用する場合、リンクされたVNetからゾーン内のレコードを名前解決できる。独自DNSを利用する場合は問い合わせの転送経路なども必要になる。",
+      "point": "必要なVNetとのリンク、DNSレコード、独自DNSやオンプレミスからの問い合わせ経路を確認する。",
+      "origin": "azure-hub-spoke-design-review.md §2（Private DNS）／ Microsoft Learn：Virtual network links https://learn.microsoft.com/en-us/azure/dns/private-dns-virtual-network-links"
+    },
+    {
+      "id": "596",
+      "section_no": 65,
+      "category": "Azure/クラウド",
+      "question": "バックエンドプールとは何か？",
+      "answer": "負荷分散装置が通信を振り分ける先となるサーバーやサービスのグループ。",
+      "explanation": "Application Gatewayなどでは、転送先のIPアドレスやFQDN（Fully Qualified Domain Name）などをバックエンドプールとして設定する。ルーティングルールとバックエンド設定に基づき、正常と判定された対象へ通信を転送する。",
+      "point": "転送先の登録内容、名前解決、通信経路、ヘルスプローブの結果、冗長性を確認する。",
+      "origin": "Microsoft Learn：Application gateway components https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-components ／ azure-hub-spoke-design-review.md §2（Web入口）"
+    },
+    {
+      "id": "597",
+      "section_no": 66,
+      "category": "Azure/クラウド",
+      "question": "Application Gatewayのバックエンド設定とは何か？",
+      "answer": "転送先への通信プロトコル、ポート、タイムアウトなどを定める設定。",
+      "explanation": "バックエンドプールが転送先を定義するのに対し、バックエンド設定は転送時の接続条件を定義する。HTTP（Hypertext Transfer Protocol）やHTTPSの通信方式、ポート番号、要求タイムアウトなどを指定する。",
+      "point": "転送先のプロトコル・ポートとの一致、TLS（Transport Layer Security）証明書、タイムアウト、ヘルスプローブの設定を確認する。",
+      "origin": "Microsoft Learn：Application Gateway Backend Settings https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings"
+    },
+    {
+      "id": "598",
+      "section_no": 67,
+      "category": "Azure/クラウド",
+      "question": "ASEとは何か？",
+      "answer": "App Service Environment。VNet内に配置できる専用のApp Service実行環境。",
+      "explanation": "Azure App Serviceを専用の分離された環境で実行するための機能。VNet（Virtual Network）内の専用サブネットに配置し、WebアプリケーションやAPIなどをホストできる。通常の共有基盤型App Serviceとは実行環境の分離方式が異なる。",
+      "point": "専用サブネットの容量、受信経路、ネットワーク分離、必要な性能、可用性、費用を確認する。",
+      "origin": "Microsoft Learn：App Service Environment overview https://learn.microsoft.com/en-us/azure/app-service/environment/overview ／ Networking https://learn.microsoft.com/en-us/azure/app-service/environment/networking"
+    },
+    {
+      "id": "599",
+      "section_no": 68,
+      "category": "Azure/クラウド",
+      "question": "Blob Storageのコンテナーとは何か？",
+      "answer": "Blob Storage内のファイルなどをまとめて管理するための論理的な入れ物。",
+      "explanation": "Blob（Binary Large Object）をストレージアカウント内で整理する単位。ストレージアカウント、コンテナー、個々のBlobという階層で管理する。アプリケーション実行用のコンテナとは別の概念である。",
+      "point": "コンテナーの用途、アクセス権、公開設定、保存期間、データ削除やバックアップの要件を確認する。",
+      "origin": "azure-architecture-glossary.md §4（Blob Storage）／ Microsoft Learn：Introduction to Azure Storage https://learn.microsoft.com/azure/storage/common/storage-introduction ／ 一般知識（コンテナーの階層）"
+    },
+    {
+      "id": "600",
+      "section_no": 69,
+      "category": "Azure/クラウド",
+      "question": "Azure Filesのファイル共有（File Share）とは何か？",
+      "answer": "複数の端末やサーバーからファイルを共有するための保存領域。",
+      "explanation": "Azure Filesはマネージドファイル共有サービスであり、File Shareはその共有領域を指す。対応する構成ではSMB（Server Message Block）やNFS（Network File System）などを通じてアクセスできる。",
+      "point": "利用プロトコル、接続経路、認証・アクセス権、容量、性能、バックアップ、同時アクセス時の動作を確認する。",
+      "origin": "azure-architecture-glossary.md §4（Azure Files）／ Microsoft Learn：Introduction to Azure Storage https://learn.microsoft.com/azure/storage/common/storage-introduction ／ 一般知識（ファイル共有）"
     }
   ],
   "archivedCards": [],
