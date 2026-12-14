@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-12-approved-azure-architecture-9-600",
+  "revision": "2026-12-14-approved-asg-easyauth-ips-pitr-baseline-5-605",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 601,
+  "nextId": 606,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6019,6 +6019,56 @@
       "explanation": "Azure Filesはマネージドファイル共有サービスであり、File Shareはその共有領域を指す。対応する構成ではSMB（Server Message Block）やNFS（Network File System）などを通じてアクセスできる。",
       "point": "利用プロトコル、接続経路、認証・アクセス権、容量、性能、バックアップ、同時アクセス時の動作を確認する。",
       "origin": "azure-architecture-glossary.md §4（Azure Files）／ Microsoft Learn：Introduction to Azure Storage https://learn.microsoft.com/azure/storage/common/storage-introduction ／ 一般知識（ファイル共有）"
+    },
+    {
+      "id": "601",
+      "section_no": 60,
+      "category": "ネットワーク",
+      "question": "ASG（Application Security Group）とは何か？",
+      "answer": "VMをWebサーバー群やAPサーバー群などの役割でまとめ、NSGのルールで指定できるようにするAzureの機能。",
+      "explanation": "Application Security Group。厳密にはVM（Virtual Machine）のネットワークインターフェースを役割ごとにグループ化し、NSG（Network Security Group）の通信ルールの送信元・宛先に指定する。個別のIPアドレスの指定を減らし、VMの増減に伴うルール変更の負担を軽減できる。",
+      "point": "ASGへの所属、NSGの許可・拒否ルール、必要なポート、VM追加時のグループ設定を確認する。ASG自体が通信を許可・拒否するわけではない。",
+      "origin": "ユーザー提示資料（一般化）／ Microsoft Learn：Network security groups and application security groups https://learn.microsoft.com/azure/networking/design-guide/network-application-security-groups ／ Azure Application Security Groups Overview https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups"
+    },
+    {
+      "id": "602",
+      "section_no": 53,
+      "category": "認証/セキュリティ",
+      "question": "Easy Auth（App Service認証）とは何か？",
+      "answer": "App Serviceの組み込み認証機能で、アプリの認証コードをほとんど、または全く記述せずに認証を実装できる仕組み。",
+      "explanation": "App Serviceの実行基盤側で認証処理を行う機能。Microsoft Entra IDなどのIDプロバイダーと連携できる。基本的な認可機能も備えるが、画面や操作、業務データごとの詳細な認可は別途設計が必要である。",
+      "point": "認証プロバイダー、未認証要求の扱い、トークンの検証、業務アプリ側の認可、認証を迂回できる経路がないかを確認する。",
+      "origin": "ユーザー提示資料（一般化）／ Microsoft Learn：Authentication and authorization in Azure App Service https://learn.microsoft.com/en-us/azure/app-service/overview-authentication-authorization ／ Configure Microsoft Entra authentication https://learn.microsoft.com/en-us/azure/app-service/configure-authentication-provider-aad"
+    },
+    {
+      "id": "603",
+      "section_no": 54,
+      "category": "認証/セキュリティ",
+      "question": "仮想パッチ装置（IPS）とは何か？",
+      "answer": "業務サーバーの脆弱性を悪用する通信を装置側で検知・遮断し、サーバーを保護する装置。",
+      "explanation": "IPS（Intrusion Prevention System：侵入防止システム）を利用した仮想パッチでは、脆弱性を悪用する通信を検査し遮断することで、修正プログラムの適用前などのリスクを軽減する。脆弱性自体を修正するわけではなく、すべての攻撃を防げるとは限らない。",
+      "point": "対象脆弱性、検査可能な通信経路、ルール更新、誤検知、ログ、暗号化通信の検査範囲を確認する。恒久的な修正パッチの適用計画も別途管理する。",
+      "origin": "ユーザー提示資料（一般化）／ network-security-proxy-study.md（IPSの役割）／ OWASP Virtual Patching Cheat Sheet https://cheatsheetseries.owasp.org/cheatsheets/Virtual_Patching_Cheat_Sheet.html"
+    },
+    {
+      "id": "604",
+      "section_no": 36,
+      "category": "DB",
+      "question": "ポイントインタイムリカバリ（PITR）とは何か？",
+      "answer": "データベースを復元可能な範囲内で、指定した過去の時点の状態に復元する機能。",
+      "explanation": "PITR（Point-in-Time Recovery、Point-in-Time Restoreとも呼ぶ）。バックアップと変更ログを利用して指定時点の状態に復元する。Azure Database for PostgreSQL Flexible Serverの自動バックアップの保持期間は既定7日、最大35日であり、指定時点への復元では新しいデータベースサーバーが作成される。これは製品の一般仕様である。",
+      "point": "バックアップ保持期間、復元可能時点、RTO（Recovery Time Objective：目標復旧時間）、RPO（Recovery Point Objective：目標復旧時点）、接続先切替、復元後のデータ整合性を確認する。",
+      "origin": "ユーザー提示資料（一般化）／ Microsoft Learn：Backup and restore in Azure Database for PostgreSQL Flexible Server https://learn.microsoft.com/en-us/azure/postgresql/backup-restore/concepts-backup-restore"
+    },
+    {
+      "id": "605",
+      "section_no": 35,
+      "category": "開発/調達",
+      "question": "プロジェクト管理におけるベースラインとは何か？",
+      "answer": "合意して固定した、比較の基準となる計画や成果物の版。",
+      "explanation": "Baseline。承認されたスコープ、スケジュール、コスト計画や成果物の版などを比較基準として管理する。実績や最新の見通しと比較することで差異を把握する。変更が必要な場合は正式な変更管理手続きを経て承認し、変更履歴を残す。",
+      "point": "基準版、承認日、承認者、変更履歴、実績との差異、変更承認の手続きを確認する。遅延や予算超過を隠すために無断で基準を変更しない。",
+      "origin": "ユーザー提示資料（一般化）／ PMI：Earned Value—Establish the Project Baseline https://www.pmi.org/learning/library/earned-value-establish-the-project-baseline-10417 ／ CMS：Configuration Management Processes https://www.cms.gov/tra/Application_Development/AD_0520_Configuration_Management_Processes.htm"
     }
   ],
   "archivedCards": [],
