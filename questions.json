@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-14-approved-asg-easyauth-ips-pitr-baseline-5-605",
+  "revision": "2026-12-15-approved-host-api-testing-azure-8-613",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 606,
+  "nextId": 614,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6069,6 +6069,86 @@
       "explanation": "Baseline。承認されたスコープ、スケジュール、コスト計画や成果物の版などを比較基準として管理する。実績や最新の見通しと比較することで差異を把握する。変更が必要な場合は正式な変更管理手続きを経て承認し、変更履歴を残す。",
       "point": "基準版、承認日、承認者、変更履歴、実績との差異、変更承認の手続きを確認する。遅延や予算超過を隠すために無断で基準を変更しない。",
       "origin": "ユーザー提示資料（一般化）／ PMI：Earned Value—Establish the Project Baseline https://www.pmi.org/learning/library/earned-value-establish-the-project-baseline-10417 ／ CMS：Configuration Management Processes https://www.cms.gov/tra/Application_Development/AD_0520_Configuration_Management_Processes.htm"
+    },
+    {
+      "id": "606",
+      "section_no": 66,
+      "category": "メインフレーム",
+      "question": "AIDキーとは何か？",
+      "answer": "Attention Identifier。ホスト端末からキー操作をホスト側に通知するキー。ENTER、PF1～PF24、PA1～PA3、CLEARなど。",
+      "explanation": "3270系端末では、AID（Attention Identifier）により押されたキーの種類をホストへ通知する。ENTERやPF（Program Function）キーでは変更された入力項目も送信されることがあるが、PA（Program Attention）やCLEARなどでは入力データを伴わない場合がある。通常の文字入力とホストへの処理要求を区別する。",
+      "point": "端末方式ごとのキー割当、送信データ、画面遷移、Web化後のキーボード操作やボタンとの対応を確認する。",
+      "origin": "ユーザー提示資料（一般化）／ IBM Docs：Input from a 3270 terminal https://www.ibm.com/docs/en/cics-ts/6.x?topic=terminals-input-from-3270-terminal"
+    },
+    {
+      "id": "607",
+      "section_no": 29,
+      "category": "バッチ/ジョブ",
+      "question": "A-LOGとは何か？",
+      "answer": "ユニリタが提供する、メインフレームのジョブログやシステムログを収集・保存・管理する運用支援ツール。",
+      "explanation": "A-LOGは製品名。OSスプールなどから対象のジョブログを収集し、データベースに格納して検索・参照できる。システムログの管理にも利用される。A-AUTOなどのジョブ管理製品による実行制御と、ログの収集・保管は役割が異なる。",
+      "point": "収集対象、ログの保持期間、検索・出力方法、収集漏れの監視、移行後のログ管理機能との対応を確認する。",
+      "origin": "ユーザー提示資料（一般化）／ ユニリタ公式 A-LOG https://www.unirita.co.jp/products/alog.html ／ システム構成 https://www.unirita.co.jp/products/alog/operation.html"
+    },
+    {
+      "id": "608",
+      "section_no": 71,
+      "category": "外部IF",
+      "question": "WSMGRの画面ラッピングにおける1:1と1:Nの違いは何か？",
+      "answer": "1:1はオープン系の画面とホスト画面の遷移を対応させる方式。1:Nはオープン系の1画面からホストの複数画面を処理する方式。",
+      "explanation": "WSMGR（Workstation Manager）は端末エミュレータ製品。提示資料の方式分類では、1:1は画面単位で対応させ、1:Nは制御プログラムが複数のホスト画面を順次操作して結果を返す。これは提示資料の一般化した方式例であり、製品の標準機能名や全バージョン共通の分類とは確認していない。",
+      "point": "ホスト画面の遷移条件、途中エラー、タイムアウト、更新済み処理の再実行や整合性、結果の返却方法を確認する。",
+      "origin": "ユーザー提示資料（1:1・1:Nの方式例を一般化）／ mainframe-architecture-glossary.md（画面ラッピング）／ aim-screen-study.md（端末エミュレータと画面ラッピング）"
+    },
+    {
+      "id": "609",
+      "section_no": 72,
+      "category": "外部IF",
+      "question": "REST APIのX-Request-IDヘッダーとは何か？",
+      "answer": "APIリクエストごとに識別子を付与し、処理結果やログを追跡するためのHTTPヘッダー。",
+      "explanation": "REST（Representational State Transfer）、API（Application Programming Interface）、HTTP（Hypertext Transfer Protocol）、ID（Identifier）。X-Request-IDをログに記録することで、特定の要求と処理結果を関連付けられる。レスポンスへの返却や下流への引継ぎはAPIの設計に依存し、RESTの必須ヘッダーではない。",
+      "point": "IDの生成元、重複防止、ログへの記録、下流への伝播、レスポンスへの返却、外部入力の検証を確認する。",
+      "origin": "ユーザー提示資料（一般化）／ GitLab Docs：Find relevant log entries with a correlation ID https://docs.gitlab.com/administration/logs/tracing_correlation_id/"
+    },
+    {
+      "id": "610",
+      "section_no": 20,
+      "category": "移行/テスト",
+      "question": "現新比較におけるMD5自動突合とは何か？",
+      "answer": "現行システムと新システムの出力ファイルのMD5ハッシュ値を自動で比較し、ファイルの一致を確認する方法。",
+      "explanation": "MD5（Message Digest Algorithm 5）はデータから128ビットのハッシュ値を生成する。現新の出力ファイルを同じ方法で計算して比較する。ハッシュ一致は完全な同一性を保証しないため、厳密な確認にはバイト単位の比較を行う。MD5は衝突耐性が弱く、セキュリティ用途には適さない。",
+      "point": "文字コード、改行、並び順、日時などの可変項目、差分確認手順を定義する。帳票の見た目など、ハッシュ比較だけでは判断できない品質も別に確認する。",
+      "origin": "ユーザー提示資料（一般化）／ legacy-host-operation-reference-patterns.md（ハッシュ・現新比較）／ IETF RFC 6151 https://www.rfc-editor.org/info/rfc6151/"
+    },
+    {
+      "id": "611",
+      "section_no": 21,
+      "category": "移行/テスト",
+      "question": "パラメタライズドテストとは何か？",
+      "answer": "同じテスト手順を、入力値と期待値を変えて繰り返し実行するテスト。",
+      "explanation": "Parameterized Test。入力値と期待結果の組を複数用意し、共通のテストロジックを各組に対して実行する。JavaのJUnitでは@ParameterizedTestなどで実装できる。ゼロ、境界値、桁あふれなどのケースを効率よく検証できる。",
+      "point": "正常値、異常値、境界値、期待値の根拠、失敗ケースを個別に識別できるかを確認する。",
+      "origin": "ユーザー提示資料（一般化）／ JUnit 5 User Guide：Parameterized Tests https://docs.junit.org/5.13.4/user-guide/"
+    },
+    {
+      "id": "612",
+      "section_no": 70,
+      "category": "Azure/クラウド",
+      "question": "Azure Front Doorとは何か？",
+      "answer": "CDNによるWebコンテンツの高速配信、グローバルな負荷分散、WAFによる攻撃対策などを提供するAzureサービス。",
+      "explanation": "CDN（Content Delivery Network）、WAF（Web Application Firewall）。Microsoftのグローバルなエッジ拠点でHTTP/HTTPS通信を受け付け、オリジンへのルーティングやキャッシュ、Web攻撃対策を行う。利用可能な機能は選択するサービス構成に依存する。",
+      "point": "公開範囲、オリジン、キャッシュ対象、ヘルスプローブ、TLS証明書、WAFポリシー、オリジンへの直接アクセス制限を確認する。",
+      "origin": "ユーザー提示資料（一般化）／ azure-architecture-glossary.md（Front Door）／ Microsoft Learn：Azure Front Door Overview https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview"
+    },
+    {
+      "id": "613",
+      "section_no": 71,
+      "category": "Azure/クラウド",
+      "question": "Azure DMSとは何か？",
+      "answer": "Database Migration Service。データベースをAzureへ移行するためのマネージドサービス。対応する構成では全件移行と継続同期により停止時間を短縮できる。",
+      "explanation": "Azure DMSは移行元のDBからAzureのデータプラットフォームへの移行を支援する。オンライン移行では対応する組み合わせで初期データ移行後に変更を同期し、切替時の停止時間を抑える。すべてのDBや移行経路でオンライン移行が利用できるわけではない。",
+      "point": "移行元と移行先の対応状況、スキーマ・データ型の互換性、同期遅延、切替条件、件数・データ照合、切戻し手順を確認する。",
+      "origin": "ユーザー提示資料（一般化）／ Microsoft Learn：What is Azure Database Migration Service? https://learn.microsoft.com/en-us/azure/dms/dms-overview"
     }
   ],
   "archivedCards": [],
