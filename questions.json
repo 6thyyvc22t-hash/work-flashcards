@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-15-approved-host-api-testing-azure-8-613",
+  "revision": "2026-12-17-approved-route-table-1-614",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 614,
+  "nextId": 615,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6149,6 +6149,16 @@
       "explanation": "Azure DMSは移行元のDBからAzureのデータプラットフォームへの移行を支援する。オンライン移行では対応する組み合わせで初期データ移行後に変更を同期し、切替時の停止時間を抑える。すべてのDBや移行経路でオンライン移行が利用できるわけではない。",
       "point": "移行元と移行先の対応状況、スキーマ・データ型の互換性、同期遅延、切替条件、件数・データ照合、切戻し手順を確認する。",
       "origin": "ユーザー提示資料（一般化）／ Microsoft Learn：What is Azure Database Migration Service? https://learn.microsoft.com/en-us/azure/dms/dms-overview"
+    },
+    {
+      "id": "614",
+      "section_no": 61,
+      "category": "ネットワーク",
+      "question": "ルートテーブルには主にどのような情報が記載されているか？",
+      "answer": "宛先ネットワーク、次ホップの種類、次ホップのIPアドレスなど。",
+      "explanation": "Route Table（経路表）。AzureのUDR（User Defined Route：ユーザー定義ルート）では、宛先ネットワークをアドレスプレフィックスで指定し、次ホップの種類で転送方法を指定する。仮想アプライアンスを次ホップにする場合などには、そのIP（Internet Protocol）アドレスも指定する。すべての経路に次ホップIPアドレスが必要なわけではない。",
+      "point": "構成図や設計書では宛先プレフィックス、次ホップの種類と必要なIPアドレス、適用先サブネット、実効ルート、戻り経路を確認する。経路設定とNSG（Network Security Group）やFWによる通信許可は別に確認する。",
+      "origin": "azure-architecture-glossary.md（UDR／ルートテーブル）／ azure-hub-spoke-design-review.md 第2章（ルートテーブル）／ Microsoft Learn：Azure仮想ネットワーク トラフィックのルーティング https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview ／ ルートテーブルの作成、変更、削除 https://learn.microsoft.com/ja-jp/azure/virtual-network/manage-route-table"
     }
   ],
   "archivedCards": [],
