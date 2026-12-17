@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-17-approved-route-table-1-614",
+  "revision": "2026-12-17-approved-ase-traffic-manager-5-619",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 615,
+  "nextId": 620,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6159,6 +6159,56 @@
       "explanation": "Route Table（経路表）。AzureのUDR（User Defined Route：ユーザー定義ルート）では、宛先ネットワークをアドレスプレフィックスで指定し、次ホップの種類で転送方法を指定する。仮想アプライアンスを次ホップにする場合などには、そのIP（Internet Protocol）アドレスも指定する。すべての経路に次ホップIPアドレスが必要なわけではない。",
       "point": "構成図や設計書では宛先プレフィックス、次ホップの種類と必要なIPアドレス、適用先サブネット、実効ルート、戻り経路を確認する。経路設定とNSG（Network Security Group）やFWによる通信許可は別に確認する。",
       "origin": "azure-architecture-glossary.md（UDR／ルートテーブル）／ azure-hub-spoke-design-review.md 第2章（ルートテーブル）／ Microsoft Learn：Azure仮想ネットワーク トラフィックのルーティング https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview ／ ルートテーブルの作成、変更、削除 https://learn.microsoft.com/ja-jp/azure/virtual-network/manage-route-table"
+    },
+    {
+      "id": "615",
+      "section_no": 72,
+      "category": "Azure/クラウド",
+      "question": "通常のApp ServiceとApp Service Environment（ASE）の違いは何か？",
+      "answer": "通常のApp Serviceは共有基盤上で動作し、ASEはVNet内に専用の分離された実行環境を提供する。",
+      "explanation": "ASE（App Service Environment）はVNet（Virtual Network）内に配置するシングルテナントのApp Service環境。両者ともPaaS（Platform as a Service）である。通常のマルチテナント型でもプランによって専用ワーカーを使用でき、Private Endpoint等でネットワーク分離を実現できる。共有基盤という表現はすべての計算資源が他顧客と共有されることを意味しない。",
+      "point": "ネットワーク分離、コンピュートの専有要件、サブネット容量、性能、費用を比較する。物理ハードウェア専有が必要な場合は専用ホスト構成の要否も確認する。",
+      "origin": "ユーザー提示資料（一般化）／ Microsoft Learn：App Service Environmentの概要 https://learn.microsoft.com/ja-jp/azure/app-service/environment/overview"
+    },
+    {
+      "id": "616",
+      "section_no": 73,
+      "category": "Azure/クラウド",
+      "question": "App Service Environment（ASE）はどのような場合に利用するか？",
+      "answer": "専用の実行環境や高度なネットワーク分離が必要な場合。",
+      "explanation": "ASE（App Service Environment）はシングルテナントの実行環境を提供し、特別な分離要件や大規模な処理などに対応する。通常のApp ServiceでもPrivate EndpointやVNet Integrationを利用できるため、閉域接続が必要という理由だけでASEが必須になるわけではない。",
+      "point": "通常のApp Serviceで要件を満たせるかを先に確認し、分離要件、必要な規模、費用、運用負担を比較して採用を判断する。",
+      "origin": "ユーザー提示資料（一般化）／ Microsoft Learn：App Service Environmentの概要（使用シナリオ） https://learn.microsoft.com/ja-jp/azure/app-service/environment/overview"
+    },
+    {
+      "id": "617",
+      "section_no": 74,
+      "category": "Azure/クラウド",
+      "question": "App ServiceではなくAzure VMの利用を検討するのはどのような場合か？",
+      "answer": "App Serviceが対応していないソフトウェアや通信方式を利用する場合や、OSレベルの管理が必要な場合。",
+      "explanation": "VM（Virtual Machine：仮想マシン）はIaaS（Infrastructure as a Service）であり、利用者がOS（Operating System）やミドルウェア等を管理できる。App ServiceはPaaSであり、基盤管理を委ねてアプリ開発に集中できる一方、実行環境に制約がある。VMでは自由度が高まるが、OSの更新や運用管理などの責任も増える。",
+      "point": "製品・ライブラリ・プロトコルの対応状況、OS権限、保守・更新時の影響、可用性、運用コストを比較する。VMでも基盤メンテナンスの影響がなくなるわけではない。",
+      "origin": "ユーザー提示資料（一般化）／ system-modernization-anonymized.md（IaaS／PaaS）／ Microsoft Learn：Azure App Serviceのアーキテクチャのベストプラクティス https://learn.microsoft.com/ja-jp/azure/well-architected/service-guides/app-service-web-apps ／ 一般知識（VMの運用責任）"
+    },
+    {
+      "id": "618",
+      "section_no": 75,
+      "category": "Azure/クラウド",
+      "question": "Azure Traffic Managerとは何か？",
+      "answer": "DNSを利用して、複数のリージョンなどにある接続先へ通信を振り分けるAzureのサービス。",
+      "explanation": "DNS（Domain Name System）ベースの負荷分散サービス。ルーティング方式とエンドポイントの正常性に応じて名前解決の応答を変える。クライアントは選択された公開エンドポイントへ直接接続し、Traffic Manager自体はアプリケーション通信を中継しない。",
+      "point": "対象エンドポイントの公開・到達性、ルーティング方式、ヘルスプローブ、DNSのTTL（Time To Live）、障害時の切替動作を確認する。閉域専用構成には別の名前解決・切替方式が必要になる場合がある。",
+      "origin": "ユーザー提示資料（一般化）／ azure-architecture-glossary.md（Traffic Manager）／ Microsoft Learn：Azure Traffic Managerとは https://learn.microsoft.com/ja-jp/azure/traffic-manager/traffic-manager-overview"
+    },
+    {
+      "id": "619",
+      "section_no": 76,
+      "category": "Azure/クラウド",
+      "question": "Azure Traffic ManagerをリージョンDR対策に利用する目的は何か？",
+      "answer": "主系リージョンの障害時に、正常な別リージョンへ接続先を切り替えるため。",
+      "explanation": "DR（Disaster Recovery：災害復旧）。優先順位ルーティングの構成では、主系エンドポイントの異常をヘルスプローブで検知し、正常な副系エンドポイントをDNS応答で案内する。DNSキャッシュや既存接続により切替に時間がかかる場合がある。Traffic ManagerだけではアプリやDBの復旧・データ同期は行われない。",
+      "point": "副系のアプリ・DB・ネットワークの準備、データ同期、監視条件、DNS TTL、RTO（Recovery Time Objective）とRPO（Recovery Point Objective）、切替・切戻し試験を確認する。",
+      "origin": "ユーザー提示資料（一般化）／ azure-hub-spoke-design-review.md（可用性・環境分離・DR）／ Microsoft Learn：Traffic Managerの概要 https://learn.microsoft.com/ja-jp/azure/traffic-manager/traffic-manager-overview ／ エンドポイントの監視 https://learn.microsoft.com/ja-jp/azure/traffic-manager/traffic-manager-monitoring"
     }
   ],
   "archivedCards": [],
