@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-17-approved-ase-traffic-manager-5-619",
+  "revision": "2026-12-19-approved-dns-resolver-2-621",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 620,
+  "nextId": 622,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6209,6 +6209,26 @@
       "explanation": "DR（Disaster Recovery：災害復旧）。優先順位ルーティングの構成では、主系エンドポイントの異常をヘルスプローブで検知し、正常な副系エンドポイントをDNS応答で案内する。DNSキャッシュや既存接続により切替に時間がかかる場合がある。Traffic ManagerだけではアプリやDBの復旧・データ同期は行われない。",
       "point": "副系のアプリ・DB・ネットワークの準備、データ同期、監視条件、DNS TTL、RTO（Recovery Time Objective）とRPO（Recovery Point Objective）、切替・切戻し試験を確認する。",
       "origin": "ユーザー提示資料（一般化）／ azure-hub-spoke-design-review.md（可用性・環境分離・DR）／ Microsoft Learn：Traffic Managerの概要 https://learn.microsoft.com/ja-jp/azure/traffic-manager/traffic-manager-overview ／ エンドポイントの監視 https://learn.microsoft.com/ja-jp/azure/traffic-manager/traffic-manager-monitoring"
+    },
+    {
+      "id": "620",
+      "section_no": 77,
+      "category": "Azure/クラウド",
+      "question": "Azure DNS Private Resolverとは何か？",
+      "answer": "Azureの仮想ネットワークとオンプレミス環境間などの名前解決を支援するマネージドサービス。",
+      "explanation": "DNS（Domain Name System：ドメインネームシステム）。AzureのVNet（Virtual Network：仮想ネットワーク）内に配置し、受信エンドポイント経由でオンプレミスなどからAzureのプライベートDNSゾーンを名前解決できる。送信エンドポイントとDNS転送ルールセットを構成すると、Azure側からオンプレミスなどのDNSサーバーへ問い合わせを転送できる。DNS転送用の仮想マシンを自前で管理する必要がない。",
+      "point": "オンプレミスとAzure間の接続、受信・送信エンドポイント、DNS転送ルール、VNetとプライベートDNSゾーンのリンクを確認する。Private Endpointの名前が想定したプライベートIPアドレスに解決されるか、両方向の名前解決を試験する。",
+      "origin": "azure-architecture-glossary.md（ネットワーク：DNSフォワーダー／DNS Private Resolver）／ azure-hub-spoke-design-review.md（名前解決）／ Microsoft Learn：Azure DNS Private Resolverとは https://learn.microsoft.com/ja-jp/azure/dns/dns-private-resolver-overview ／ Azureとオンプレミスのドメインを解決する https://learn.microsoft.com/ja-jp/azure/dns/private-resolver-hybrid-dns"
+    },
+    {
+      "id": "621",
+      "section_no": 62,
+      "category": "ネットワーク",
+      "question": "DNSとは何か？",
+      "answer": "Domain Name System。ドメイン名に対応するIPアドレスなどの情報を検索する仕組み。",
+      "explanation": "DNS（Domain Name System：ドメインネームシステム）。ドメイン名を指定して、対応するIP（Internet Protocol）アドレスなどの情報を取得する。例えばWebサイトの名前をDNSで名前解決した後、取得したIPアドレスを宛先として通信する。DNSの情報と、通信経路を決めるルートテーブルの情報は別物である。",
+      "point": "利用するDNSサーバー、登録されたDNSレコード、名前解決の結果、TTL（Time To Live：キャッシュ保持時間）を確認する。Private Endpointなどを利用する場合は、接続先の名前が意図したプライベートIPアドレスに解決されるか確認する。",
+      "origin": "system-modernization-anonymized.md（Azure・ネットワーク：DNS／FQDN）／ Microsoft Learn：Azure DNSに関するFAQ https://learn.microsoft.com/ja-jp/azure/dns/dns-faq ／ Azure DNSの概要 https://learn.microsoft.com/ja-jp/azure/dns/dns-overview"
     }
   ],
   "archivedCards": [],
