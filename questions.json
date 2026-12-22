@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-azure-arc-arm-644-seq",
+  "revision": "2026-12-22-approved-sier-ses-646-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 645,
+  "nextId": 647,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6459,6 +6459,26 @@
       "explanation": "開発用と検証用で共通のテンプレートを使い、環境名やアドレス範囲だけをパラメーターで変えられる。",
       "point": "テンプレートを再利用すれば、環境ごとに画面から設定する手間を省ける。",
       "origin": "https://www.youtube.com/watch?v=CdZm53giP4s ／ Microsoft Learn https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/templates/overview"
+    },
+    {
+      "id": "645",
+      "section_no": 36,
+      "category": "開発/調達",
+      "question": "SIerとは何をする会社？",
+      "answer": "顧客の要望に合わせ、アプリやデータベース、ネットワークなどを組み合わせてシステムを構築する会社。",
+      "explanation": "SIerはSystem Integratorの略。例えば、設備管理システムの更改で、画面やデータベース、既存システムとの連携をまとめて設計・構築する。",
+      "point": "SIerはシステムを構築する企業を指す。",
+      "origin": "2026-12-22 選択問題 ／ 厚生労働省 調査報告書 p.15 https://www.mhlw.go.jp/content/11600000/001244078.pdf#page=16"
+    },
+    {
+      "id": "646",
+      "section_no": 37,
+      "category": "開発/調達",
+      "question": "SESとは何を提供するサービス？",
+      "answer": "エンジニアの技術や経験を活かして、設計・開発・運用などを支援するサービス。",
+      "explanation": "SESはSystem Engineering Serviceの略。例えば、設備管理システムの更改にAzureの技術者が参加し、ネットワーク設計を支援する。",
+      "point": "SESは技術支援のサービスを指す。",
+      "origin": "2026-12-22 選択問題 ／ 厚生労働省 調査報告書 p.15 https://www.mhlw.go.jp/content/11600000/001244078.pdf#page=16"
     }
   ],
   "archivedCards": [],
