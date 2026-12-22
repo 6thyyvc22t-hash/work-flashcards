@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-qiita-658-seq",
+  "revision": "2026-12-23-approved-apache-660-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 659,
+  "nextId": 661,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6599,6 +6599,26 @@
       "explanation": "同じイメージから複数のコンテナを起動できる。イメージにはアプリや依存ライブラリなどを含められる。",
       "point": "配備するイメージのバージョンと実行中のコンテナを区別する。",
       "origin": "2026-12-23 選択問題／https://qiita.com/studio_meowtoon/items/29b6d9dadcece2d723e2"
+    },
+    {
+      "id": "659",
+      "section_no": 83,
+      "category": "Web/Java",
+      "question": "Apache Software Foundationとは？",
+      "answer": "オープンソースソフトウェアの開発・管理を支援する非営利団体。",
+      "explanation": "Apache HTTP Server、Tomcat、Log4j 2、Kafkaなどは、それぞれ用途の異なるApacheソフトウェア財団のプロジェクト。Apacheという名称はWebサーバーだけを指すわけではない。",
+      "point": "製品名と開発・管理を支援する組織名を区別して理解する。",
+      "origin": "2026-12-23 ユーザー選択問題"
+    },
+    {
+      "id": "660",
+      "section_no": 84,
+      "category": "Web/Java",
+      "question": "Apache HTTP ServerとApache Tomcatの違いは？",
+      "answer": "前者はWebサーバー、後者はJavaのWebアプリケーションを実行するサーブレットコンテナ。",
+      "explanation": "例えばApache HTTP ServerがブラウザからのHTTPリクエストを受け付け、静的ファイルを配信したりTomcatへ転送したりする。TomcatはServletなどを実行し動的な応答を生成する。Tomcat単体でもHTTP通信を受け付けられる。",
+      "point": "構成図でHTTP受付、リクエスト転送、Javaアプリケーション実行をどの製品が担当するか確認する。",
+      "origin": "2026-12-23 ユーザー選択問題"
     }
   ],
   "archivedCards": [],
