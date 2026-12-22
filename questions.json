@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-proxy-7-638",
+  "revision": "2026-12-22-approved-radius-639",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 639,
+  "nextId": 640,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6399,6 +6399,16 @@
       "explanation": "世界各地のエッジ拠点で利用者のリクエストを受け、適切な配信元に転送する。",
       "point": "複数リージョンにまたがるWebサービスの入口として使える。",
       "origin": "Microsoft Learn https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/map-requests"
+    },
+    {
+      "id": "639",
+      "section_no": 32,
+      "category": "認証/セキュリティ",
+      "question": "RADIUSサーバーの役割は何か？",
+      "answer": "無線アクセスポイントやVPN装置からの依頼を受け、利用者や端末を認証し、ネットワークへの接続を許可するか判定して機器に返す。",
+      "explanation": "社内Wi-Fiでは、設定に応じて端末の証明書や社員の所属グループなどを確認する。判定結果に従って実際に通信を通すのは無線LAN機器。",
+      "point": "複数の機器で接続条件を一元管理できる。設計書では、どの機器が認証を依頼し、サーバーが何を基準に接続を許可するかを確認する。",
+      "origin": "Microsoft Learn「Plan NPS as a RADIUS server」 https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-plan-server"
     }
   ],
   "archivedCards": [],
