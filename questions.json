@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-service-bus-db-scheduler-3-631",
+  "revision": "2026-12-22-approved-proxy-7-638",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 632,
+  "nextId": 639,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6329,6 +6329,76 @@
       "explanation": "DBはDatabase（データベース）の略。標準ではscheduled_tasksという管理表を使い、単発や繰り返しのタスクを管理する。例えば、毎晩の集計ジョブを起動する処理をタスクとして登録できる。PostgreSQLは対応するDBの一つ。",
       "point": "タスクの登録先と実行側が同じ管理表を参照しているかを確認する。実行中にサーバーが停止した場合の再実行条件と、二重更新を防ぐ方法も確認する。",
       "origin": "db-scheduler公式README（Getting started、Database compatibility、Configuration） https://github.com/kagkarlsson/db-scheduler"
+    },
+    {
+      "id": "632",
+      "section_no": 63,
+      "category": "ネットワーク",
+      "question": "社内PCに代わって外部のWebサイトにアクセスする仕組みは？",
+      "answer": "フォワードプロキシ。",
+      "explanation": "社内PCがプロキシに接続し、プロキシが外部サイトに接続する。",
+      "point": "外部APIを呼ぶバッチサーバーも、この通信ではクライアントになる。",
+      "origin": "プロキシとリバースプロキシの違い https://www.youtube.com/watch?v=iokVAji7nTE"
+    },
+    {
+      "id": "633",
+      "section_no": 64,
+      "category": "ネットワーク",
+      "question": "Webサーバーに代わって利用者からのアクセスを受け付ける仕組みは？",
+      "answer": "リバースプロキシ。",
+      "explanation": "サービスの入口でリクエストを受け取り、処理を担当するサーバーへ転送する。",
+      "point": "利用者が接続する宛先と、実際に処理するサーバーを区別する。",
+      "origin": "プロキシとリバースプロキシの違い https://www.youtube.com/watch?v=iokVAji7nTE"
+    },
+    {
+      "id": "634",
+      "section_no": 65,
+      "category": "ネットワーク",
+      "question": "フォワードプロキシの代表的な役割を4つ挙げると？",
+      "answer": "接続先の制限、アクセスログの記録、キャッシュ、端末のIPアドレスの隠蔽。",
+      "explanation": "通信を集約すると、許可したサイトだけに接続させたり、アクセス履歴を調べたりできる。",
+      "point": "接続先から見える送信元IPは通常プロキシ側のもの。利用者が完全に匿名になるとは限らない。",
+      "origin": "プロキシとリバースプロキシの違い https://www.youtube.com/watch?v=iokVAji7nTE"
+    },
+    {
+      "id": "635",
+      "section_no": 66,
+      "category": "ネットワーク",
+      "question": "リバースプロキシの代表的な役割を4つ挙げると？",
+      "answer": "負荷分散、バックエンドの保護、TLS終端、キャッシュ。",
+      "explanation": "TLS終端とは、利用者との暗号化通信をプロキシで受けて復号すること。保存可能な応答は再利用できる。",
+      "point": "プロキシからバックエンドまでの通信も暗号化するかを別途確認する。",
+      "origin": "プロキシとリバースプロキシの違い https://www.youtube.com/watch?v=iokVAji7nTE"
+    },
+    {
+      "id": "636",
+      "section_no": 67,
+      "category": "ネットワーク",
+      "question": "リバースプロキシとロードバランサーの違いは？",
+      "answer": "リバースプロキシはサーバーに代わって通信を受け、ロードバランサーは複数の転送先に負荷を分散する。",
+      "explanation": "Webのリクエストを受けて複数のサーバーに振り分ける装置は両方を兼ねる。",
+      "point": "転送先が1台でもリバースプロキシとして動作できる。",
+      "origin": "プロキシとリバースプロキシの違い https://www.youtube.com/watch?v=iokVAji7nTE"
+    },
+    {
+      "id": "637",
+      "section_no": 78,
+      "category": "Azure/クラウド",
+      "question": "Azure Application Gatewayはフォワードプロキシとリバースプロキシのどちらに該当するか？",
+      "answer": "リバースプロキシ。",
+      "explanation": "リージョン内でWebリクエストを受け、URLのパスなどに応じてバックエンドに転送する。",
+      "point": "例えば、/api と /images で転送先を分けられる。",
+      "origin": "Microsoft Learn https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/map-requests"
+    },
+    {
+      "id": "638",
+      "section_no": 79,
+      "category": "Azure/クラウド",
+      "question": "Azure Front Doorはフォワードプロキシとリバースプロキシのどちらに該当するか？",
+      "answer": "リバースプロキシ。",
+      "explanation": "世界各地のエッジ拠点で利用者のリクエストを受け、適切な配信元に転送する。",
+      "point": "複数リージョンにまたがるWebサービスの入口として使える。",
+      "origin": "Microsoft Learn https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/map-requests"
     }
   ],
   "archivedCards": [],
