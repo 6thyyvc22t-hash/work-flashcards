@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-sier-ses-646-seq",
+  "revision": "2026-12-22-approved-servlet-jsp-647-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 647,
+  "nextId": 648,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6479,6 +6479,16 @@
       "explanation": "SESはSystem Engineering Serviceの略。例えば、設備管理システムの更改にAzureの技術者が参加し、ネットワーク設計を支援する。",
       "point": "SESは技術支援のサービスを指す。",
       "origin": "2026-12-22 選択問題 ／ 厚生労働省 調査報告書 p.15 https://www.mhlw.go.jp/content/11600000/001244078.pdf#page=16"
+    },
+    {
+      "id": "647",
+      "section_no": 81,
+      "category": "Web/Java",
+      "question": "ServletとJSPは、JavaのWebアプリでどう役割を分担するか？",
+      "answer": "典型的なMVC構成では、Servletがリクエストを受けて処理を振り分け、JSPが処理結果をHTMLに組み込んで画面を作る。",
+      "explanation": "顧客検索では、Servletが検索条件を受け取ってサービス層に検索を依頼し、結果をJSPに渡す。JSPは顧客名や住所を一覧表にして表示する。",
+      "point": "Servletは処理の流れを制御し、JSPは表示を担当する。",
+      "origin": "https://www.youtube.com/watch?v=h14S3a2KV0M"
     }
   ],
   "archivedCards": [],
