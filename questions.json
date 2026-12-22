@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-client-level-686-seq",
+  "revision": "2026-12-23-approved-er-687-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 687,
+  "nextId": 688,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6878,6 +6878,16 @@
       "answer": "サービスの品質水準について提供者と利用者が合意したもの。",
       "explanation": "Service Level Agreementの略。可用性、応答性能、サポート対応などについて合意した基準を定める。",
       "point": "測定方法、対象範囲、除外条件、未達時の対応を確認する。",
+      "origin": "2026-12-23 ユーザー選択問題（発注者向け一般知識）"
+    },
+    {
+      "id": "687",
+      "section_no": 50,
+      "category": "DB",
+      "question": "ER図とは？",
+      "answer": "データベースのテーブルなどのデータ構造と相互関係を示す図。",
+      "explanation": "ERはEntity Relationshipの略。例えば顧客テーブルと注文テーブルの関連や、1対多などの関係を視覚的に整理する。",
+      "point": "業務上必要なデータが定義されているか、テーブル間の関係や多重度が業務ルールと整合しているかを確認する。",
       "origin": "2026-12-23 ユーザー選択問題（発注者向け一般知識）"
     }
   ],
