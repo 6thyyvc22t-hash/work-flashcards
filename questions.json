@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-qiita-articles-673-seq",
+  "revision": "2026-12-23-approved-curl-674-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 674,
+  "nextId": 675,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6749,6 +6749,16 @@
       "explanation": "例えばPostgreSQLのpg_dumpは論理バックアップの手段であり、DBのストレージスナップショットなどは物理バックアップの手段となる。",
       "point": "取得・復元時間、復元単位、バージョン互換性、復旧目標に応じて方式を選ぶ。",
       "origin": "2026-12-23 ユーザー選択問題／https://qiita.com/chappy7121/items/e8d8eb78a63d34e9c1f2"
+    },
+    {
+      "id": "674",
+      "section_no": 69,
+      "category": "ネットワーク",
+      "question": "curlとは？",
+      "answer": "コマンドラインからWebサーバーやAPIにリクエストを送信し、通信や動作を確認できるツール。",
+      "explanation": "HTTPなどのプロトコルでデータを送受信するコマンドラインツール。例えばURLを指定してWebサーバーの応答を確認できる。",
+      "point": "ベンダーの疎通確認では、実行元・送信先・HTTPステータスコード・期待した応答内容を確認する。",
+      "origin": "2026-12-23 ユーザー承認／一般知識（curl公式マニュアル：https://curl.se/docs/manpage.html）"
     }
   ],
   "archivedCards": [],
