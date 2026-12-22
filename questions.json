@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-qiita-followup-669-seq",
+  "revision": "2026-12-23-approved-qiita-articles-673-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 670,
+  "nextId": 674,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6709,6 +6709,46 @@
       "explanation": "例えばデータ抽出タスクの成功後に集計タスクを実行するように、タスク間の実行順序を定義する。",
       "point": "先行タスクの失敗時の動作、後続タスクの起動条件、再実行時の扱いを確認する。",
       "origin": "2026-12-23 ユーザー選択問題（Qiita関連知識の追加候補）"
+    },
+    {
+      "id": "670",
+      "section_no": 86,
+      "category": "Azure/クラウド",
+      "question": "App ServiceのPrivate EndpointにIPアドレスではなくホスト名でアクセスする理由は？",
+      "answer": "ホスト名によってアクセス先のWebアプリを識別するため。",
+      "explanation": "Private EndpointのIPアドレスに直接アクセスするのではなく、対象アプリのホスト名を使う。適切なDNS設定によってその名前をプライベートIPアドレスへ解決する。",
+      "point": "Private DNS Zoneによる名前解決と、対象アプリのホスト名を使ったHTTPS接続を確認する。",
+      "origin": "2026-12-23 ユーザー選択問題／https://qiita.com/aktsmm/items/9ab681f82d81aae504df"
+    },
+    {
+      "id": "671",
+      "section_no": 37,
+      "category": "バッチ/ジョブ",
+      "question": "JobLauncherとは？",
+      "answer": "Spring Batchのジョブを起動するための仕組み。",
+      "explanation": "Jobと実行パラメータを指定して実行を開始する。同期・非同期の動作は構成によって異なる。",
+      "point": "スケジューラやAPIからどのようにジョブが起動され、異常終了が検知されるかを確認する。",
+      "origin": "2026-12-23 ユーザー選択問題／https://qiita.com/kanfutrooper/items/8456ea01ef984ee4e82f"
+    },
+    {
+      "id": "672",
+      "section_no": 38,
+      "category": "バッチ/ジョブ",
+      "question": "JobRepositoryとは？",
+      "answer": "Spring Batchのジョブやステップの実行状態・実行履歴などを管理する仕組み。",
+      "explanation": "ジョブやステップの実行情報などのメタデータを管理する。永続化構成ではDB等に記録し、実行状態の確認や再開に利用できる。",
+      "point": "業務データとバッチ実行管理データを区別し、履歴の保存方法や再実行時の扱いを確認する。",
+      "origin": "2026-12-23 ユーザー選択問題／https://qiita.com/kanfutrooper/items/8456ea01ef984ee4e82f"
+    },
+    {
+      "id": "673",
+      "section_no": 44,
+      "category": "DB",
+      "question": "論理バックアップと物理バックアップの違いは？",
+      "answer": "論理バックアップはデータや定義を論理的に取得し、物理バックアップはDBファイルやストレージの情報を取得する。",
+      "explanation": "例えばPostgreSQLのpg_dumpは論理バックアップの手段であり、DBのストレージスナップショットなどは物理バックアップの手段となる。",
+      "point": "取得・復元時間、復元単位、バージョン互換性、復旧目標に応じて方式を選ぶ。",
+      "origin": "2026-12-23 ユーザー選択問題／https://qiita.com/chappy7121/items/e8d8eb78a63d34e9c1f2"
     }
   ],
   "archivedCards": [],
