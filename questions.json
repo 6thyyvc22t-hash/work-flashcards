@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-db-orm-649-seq",
+  "revision": "2026-12-23-approved-postgresql-652-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 650,
+  "nextId": 653,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6509,6 +6509,36 @@
       "explanation": "例えばJavaのHibernateでは、顧客クラスを顧客テーブルに、氏名フィールドを氏名列に対応付ける。顧客IDで検索すると、取得した行を顧客オブジェクトとして扱える。",
       "point": "ORMがオブジェクトの操作をSQLに変換する。",
       "origin": "https://www.youtube.com/watch?v=IhNDSP_6sYI"
+    },
+    {
+      "id": "650",
+      "section_no": 39,
+      "category": "DB",
+      "question": "DBとDBMSの違いは？",
+      "answer": "DB（Database）は整理して蓄積したデータの集まり。DBMS（Database Management System）は、そのデータを管理するソフトウェア。",
+      "explanation": "例えば、社員情報や支店情報をまとめた人事データベースがDBで、それを管理するPostgreSQLがDBMSに当たる。",
+      "point": "設計書で「DB」と書かれていたら、データベース名を指すのか、管理製品を指すのかを確認する。",
+      "origin": "https://www.youtube.com/watch?v=SyVw6Vjsf8E"
+    },
+    {
+      "id": "651",
+      "section_no": 40,
+      "category": "DB",
+      "question": "Spring BootとPostgreSQLはどのように連携するのか？",
+      "answer": "Spring BootアプリがJDBCとPostgreSQL用のJDBCドライバーを通じて接続し、SQLを実行して結果を受け取る。",
+      "explanation": "社員検索の例では、画面から社員番号を受け取ったアプリが、社員番号を条件にSELECTを実行する。取得した行をJavaオブジェクトに変換し、画面に返す。",
+      "point": "接続できない場合は、接続先のホスト名、ポート、DB名、接続ユーザーを確認する。",
+      "origin": "動画のAPI連携をJavaに置き換えた例 ／ https://www.youtube.com/watch?v=SyVw6Vjsf8E"
+    },
+    {
+      "id": "652",
+      "section_no": 33,
+      "category": "バッチ/ジョブ",
+      "question": "db-schedulerでPostgreSQLはどのような役割を担うか？",
+      "answer": "タスクの識別情報、実行予定時刻、実行側が取得済みかどうかなどを管理表に保存し、登録側と実行側で共有する。",
+      "explanation": "例えば画面から翌朝の集計を予約すると、実行予定が管理表に残る。バッチサーバーのdb-schedulerが予定時刻を迎えたタスクを取得し、登録された処理を実行する。",
+      "point": "管理表への登録成功は受付を意味する。Spring Batchのジョブが正常終了したかはジョブの実行記録で確認する。",
+      "origin": "db-scheduler公式README https://github.com/kagkarlsson/db-scheduler ／ Spring Batchとの連携例"
     }
   ],
   "archivedCards": [],
