@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-19-approved-dns-resolver-2-621",
+  "revision": "2026-12-22-approved-log4j2-log-rotation-3-624",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 622,
+  "nextId": 625,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6229,6 +6229,36 @@
       "explanation": "DNS（Domain Name System：ドメインネームシステム）。ドメイン名を指定して、対応するIP（Internet Protocol）アドレスなどの情報を取得する。例えばWebサイトの名前をDNSで名前解決した後、取得したIPアドレスを宛先として通信する。DNSの情報と、通信経路を決めるルートテーブルの情報は別物である。",
       "point": "利用するDNSサーバー、登録されたDNSレコード、名前解決の結果、TTL（Time To Live：キャッシュ保持時間）を確認する。Private Endpointなどを利用する場合は、接続先の名前が意図したプライベートIPアドレスに解決されるか確認する。",
       "origin": "system-modernization-anonymized.md（Azure・ネットワーク：DNS／FQDN）／ Microsoft Learn：Azure DNSに関するFAQ https://learn.microsoft.com/ja-jp/azure/dns/dns-faq ／ Azure DNSの概要 https://learn.microsoft.com/ja-jp/azure/dns/dns-overview"
+    },
+    {
+      "id": "622",
+      "section_no": 76,
+      "category": "Web/Java",
+      "question": "Log4j 2とは何か？",
+      "answer": "Javaアプリケーションのログ出力を管理するApacheのオープンソースライブラリ。",
+      "explanation": "アプリケーションが処理の開始やエラーをLoggerに記録すると、Log4j 2は設定に従って出力対象を選ぶ。例えば、日時やエラー内容をLayoutで整形し、Appenderを通じてファイルに書き込む。",
+      "point": "障害調査に必要な日時・処理名・リクエスト識別子が記録され、パスワードなどが含まれないことを確認する。",
+      "origin": "ユーザー提示資料（ログ出力の一般知識）／ Apache Log4j 2 公式概要 https://logging.apache.org/log4j/2.x/"
+    },
+    {
+      "id": "623",
+      "section_no": 77,
+      "category": "Web/Java",
+      "question": "Log4j 2を利用するメリットは何か？",
+      "answer": "プログラムを修正せずに、設定ファイルでログの出力先・出力形式・出力レベルなどを変更できる。",
+      "explanation": "例えば、通常はINFO（情報）以上を出力し、調査中だけ特定の機能のDEBUG（デバッグ用の詳細情報）も出力できる。対象はプログラムにあらかじめ記述されたログに限られる。",
+      "point": "設定変更が自動で反映されるか、再起動が必要かを確認する。調査後は出力量が増えたままにならないよう、元の設定に戻す。",
+      "origin": "ユーザー提示資料（ログ出力の一般知識）／ Apache Log4j 2 公式マニュアル「Configuration file」 https://logging.apache.org/log4j/2.x/manual/configuration.html"
+    },
+    {
+      "id": "624",
+      "section_no": 53,
+      "category": "運用/非機能",
+      "question": "ログローテーションとは何か？",
+      "answer": "一定期間やファイルサイズごとにログファイルを切り替える仕組み。",
+      "explanation": "例えば毎日午前0時を区切りに、前日分を日付付きのファイルとして保管し、新しいファイルに記録を続ける。過去のファイルを残し続けると、切り替えても使用容量は増え続ける。",
+      "point": "切り替え条件に加え、保存期間・保存世代数・圧縮・削除条件を確認する。ログ収集先に切り替え前後の記録が漏れなく届くかも試験する。",
+      "origin": "Apache Log4j 2 公式マニュアル「Rolling file appenders」 https://logging.apache.org/log4j/2.x/manual/appenders/rolling-file.html"
     }
   ],
   "archivedCards": [],
