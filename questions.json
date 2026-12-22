@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-jvn-1-625",
+  "revision": "2026-12-22-approved-mybatis-jdbc-3-628",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 626,
+  "nextId": 629,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6269,6 +6269,36 @@
       "explanation": "IPA（情報処理推進機構）とJPCERT/CC（JPCERTコーディネーションセンター）が共同運営し、対象製品、バージョン、脆弱性の内容、対策方法などを公開している。",
       "point": "使用中のソフトウェアに関する脆弱性情報を定期的に確認し、影響調査やパッチ適用の要否を判断する。",
       "origin": "JVN公式サイト「JVNとは？」 https://jvn.jp/nav/jvn.html"
+    },
+    {
+      "id": "626",
+      "section_no": 78,
+      "category": "Web/Java",
+      "question": "MyBatisとは何か？",
+      "answer": "JavaからSQLを実行し、検索結果をJavaオブジェクトに変換する処理などを支援するフレームワーク。",
+      "explanation": "SQL（Structured Query Language：構造化問い合わせ言語）とJavaのメソッドをMapperで対応付ける。例えば顧客番号を渡すと、MyBatisが検索条件を設定してSQLを実行し、取得した氏名などを顧客オブジェクトに格納する。",
+      "point": "検索結果の列名とJava側の項目名が異なる場合は、対応付けの設定を確認する。検索結果が0件や複数件のときの動作もテストする。",
+      "origin": "MyBatis公式「イントロダクション」 https://mybatis.org/mybatis-3/ja/index.html ／ Mapper XMLファイル https://mybatis.org/mybatis-3/ja/sqlmap-xml.html"
+    },
+    {
+      "id": "627",
+      "section_no": 79,
+      "category": "Web/Java",
+      "question": "JDBCとは何か？",
+      "answer": "Java Database Connectivity。JavaからDBに接続し、SQLを実行するための標準API。",
+      "explanation": "DB（Database：データベース）への接続やSQL（Structured Query Language）の実行、結果の取得を共通のAPI（Application Programming Interface）で扱える。実際の通信は接続先に対応したJDBCドライバーが担う。MyBatisも内部でJDBCを利用する。",
+      "point": "対象DBとJavaのバージョンに対応したドライバーを選び、接続や処理のタイムアウト、例外発生時の接続の解放を確認する。",
+      "origin": "Oracle「Java Database Connectivity (JDBC)」 https://docs.oracle.com/javase/8/docs/technotes/guides/jdbc/ ／ MyBatis公式 https://mybatis.org/mybatis-3/ja/index.html"
+    },
+    {
+      "id": "628",
+      "section_no": 80,
+      "category": "Web/Java",
+      "question": "Spring BootとMyBatisはどう役割を分担するか？",
+      "answer": "Spring Bootはアプリの構成や起動を支援し、MyBatisはSQLを使うDBアクセスを支援する。",
+      "explanation": "MyBatis Spring Boot Starterを使うと、設定済みのデータソースを利用して、Mapperを呼び出すための準備を自動化できる。業務処理からMapperを呼ぶと、MyBatisがSQL（Structured Query Language）を実行し、DB（Database：データベース）から取得した結果をJava側へ返す。",
+      "point": "顧客検索を例に、接続先の設定、業務処理から呼ぶMapper、実行されるSQLの順に設計書をたどり、それぞれの責任範囲を確認する。",
+      "origin": "Spring Boot公式 https://spring.io/projects/spring-boot ／ MyBatis公式「MyBatis Spring Boot Starter」 https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/"
     }
   ],
   "archivedCards": [],
