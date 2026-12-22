@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-radius-639-seq",
+  "revision": "2026-12-22-approved-azure-arc-arm-644-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 640,
+  "nextId": 645,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6409,6 +6409,56 @@
       "explanation": "社内Wi-Fiでは、設定に応じて端末の証明書や社員の所属グループなどを確認する。判定結果に従って実際に通信を通すのは無線LAN機器。",
       "point": "複数の機器で接続条件を一元管理できる。設計書では、どの機器が認証を依頼し、サーバーが何を基準に接続を許可するかを確認する。",
       "origin": "Microsoft Learn「Plan NPS as a RADIUS server」 https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-plan-server"
+    },
+    {
+      "id": "640",
+      "section_no": 80,
+      "category": "Azure/クラウド",
+      "question": "Azure Arcとは何か？",
+      "answer": "オンプレミスや他社クラウドのサーバーなどを、Azureから一元管理できるサービス。",
+      "explanation": "社内サーバーを今の場所で稼働させたまま、Azureの管理対象に登録できる。",
+      "point": "ArcはAzureの管理範囲を外部に広げる。",
+      "origin": "https://www.youtube.com/watch?v=CdZm53giP4s ／ Microsoft Learn https://learn.microsoft.com/ja-jp/azure/azure-arc/overview"
+    },
+    {
+      "id": "641",
+      "section_no": 81,
+      "category": "Azure/クラウド",
+      "question": "オンプレミス・AWS・AzureのサーバーをAzureから一元管理したい。どのサービスを利用するか？",
+      "answer": "Azure Arc。",
+      "explanation": "社内やAWSにある対応サーバーをArcに接続すると、Azure上の仮想マシンと一緒に一覧で確認できる。",
+      "point": "既存サーバーを移設せずに管理したい場合に使える。",
+      "origin": "https://www.youtube.com/watch?v=CdZm53giP4s ／ Microsoft Learn https://learn.microsoft.com/ja-jp/azure/azure-arc/overview"
+    },
+    {
+      "id": "642",
+      "section_no": 82,
+      "category": "Azure/クラウド",
+      "question": "Azureポータルから仮想マシンを作成するとき、管理要求を受け付ける共通基盤は何か？",
+      "answer": "Azure Resource Manager（ARM）。",
+      "explanation": "ARMは操作権限を確認し、仮想マシンの作成要求を担当のリソースプロバイダーに渡す。",
+      "point": "Azure CLIやPowerShellからの作成要求もARMを経由する。",
+      "origin": "https://www.youtube.com/watch?v=CdZm53giP4s ／ Microsoft Learn https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/overview"
+    },
+    {
+      "id": "643",
+      "section_no": 83,
+      "category": "Azure/クラウド",
+      "question": "ARMテンプレートとは何か？",
+      "answer": "Azureに展開したいリソースとその設定をJSON形式で定義したファイル。",
+      "explanation": "例えば、必要な仮想ネットワークやサブネットの構成を記述する。展開の手順はAzure側が処理する。",
+      "point": "実現したい状態を記述する方式を宣言型という。",
+      "origin": "https://www.youtube.com/watch?v=CdZm53giP4s ／ Microsoft Learn https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/templates/overview"
+    },
+    {
+      "id": "644",
+      "section_no": 84,
+      "category": "Azure/クラウド",
+      "question": "ARMテンプレートを利用するメリットは何か？",
+      "answer": "複数のリソースをまとめて展開でき、手作業と設定ミスを減らし、同じ構成を再現しやすくなる。",
+      "explanation": "開発用と検証用で共通のテンプレートを使い、環境名やアドレス範囲だけをパラメーターで変えられる。",
+      "point": "テンプレートを再利用すれば、環境ごとに画面から設定する手間を省ける。",
+      "origin": "https://www.youtube.com/watch?v=CdZm53giP4s ／ Microsoft Learn https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/templates/overview"
     }
   ],
   "archivedCards": [],
