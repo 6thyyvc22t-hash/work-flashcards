@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-radius-639",
+  "revision": "2026-12-22-approved-radius-639-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
   "nextId": 640,
   "categories": [
@@ -6402,7 +6402,7 @@
     },
     {
       "id": "639",
-      "section_no": 32,
+      "section_no": 56,
       "category": "認証/セキュリティ",
       "question": "RADIUSサーバーの役割は何か？",
       "answer": "無線アクセスポイントやVPN装置からの依頼を受け、利用者や端末を認証し、ネットワークへの接続を許可するか判定して機器に返す。",
