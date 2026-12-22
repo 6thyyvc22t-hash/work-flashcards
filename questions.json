@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-servlet-jsp-647-seq",
+  "revision": "2026-12-23-approved-db-orm-649-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 648,
+  "nextId": 650,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6489,6 +6489,26 @@
       "explanation": "顧客検索では、Servletが検索条件を受け取ってサービス層に検索を依頼し、結果をJSPに渡す。JSPは顧客名や住所を一覧表にして表示する。",
       "point": "Servletは処理の流れを制御し、JSPは表示を担当する。",
       "origin": "https://www.youtube.com/watch?v=h14S3a2KV0M"
+    },
+    {
+      "id": "648",
+      "section_no": 37,
+      "category": "DB",
+      "question": "PostgreSQL・DynamoDB・Redisはどう使い分けるか？",
+      "answer": "複数の表の整合性を保ちたいときはPostgreSQL、大量のデータを決まったキーで高速に読み書きするときはDynamoDB、一時データに低遅延でアクセスするときはRedisが候補になる。",
+      "explanation": "動画のSNSでは、会員・ルーム情報をPostgreSQL、チャット履歴をDynamoDB、セッション情報をRedisに保存する。",
+      "point": "データの整合性、読み書きの方法、保存期間から選ぶ。",
+      "origin": "https://www.youtube.com/watch?v=IhNDSP_6sYI"
+    },
+    {
+      "id": "649",
+      "section_no": 38,
+      "category": "DB",
+      "question": "ORMとは何か？",
+      "answer": "ORM（Object-Relational Mapping）は、プログラムのオブジェクトとデータベースの表を対応付ける仕組み。基本的な検索や更新ではSQLを自分で書かずに済む。",
+      "explanation": "例えばJavaのHibernateでは、顧客クラスを顧客テーブルに、氏名フィールドを氏名列に対応付ける。顧客IDで検索すると、取得した行を顧客オブジェクトとして扱える。",
+      "point": "ORMがオブジェクトの操作をSQLに変換する。",
+      "origin": "https://www.youtube.com/watch?v=IhNDSP_6sYI"
     }
   ],
   "archivedCards": [],
