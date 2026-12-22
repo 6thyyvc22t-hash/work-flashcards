@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-mybatis-jdbc-3-628",
+  "revision": "2026-12-22-approved-service-bus-db-scheduler-3-631",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 629,
+  "nextId": 632,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6299,6 +6299,36 @@
       "explanation": "MyBatis Spring Boot Starterを使うと、設定済みのデータソースを利用して、Mapperを呼び出すための準備を自動化できる。業務処理からMapperを呼ぶと、MyBatisがSQL（Structured Query Language）を実行し、DB（Database：データベース）から取得した結果をJava側へ返す。",
       "point": "顧客検索を例に、接続先の設定、業務処理から呼ぶMapper、実行されるSQLの順に設計書をたどり、それぞれの責任範囲を確認する。",
       "origin": "Spring Boot公式 https://spring.io/projects/spring-boot ／ MyBatis公式「MyBatis Spring Boot Starter」 https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/"
+    },
+    {
+      "id": "629",
+      "section_no": 30,
+      "category": "バッチ/ジョブ",
+      "question": "Service Bus方式で、画面からSpring Batchのジョブを起動する流れは？",
+      "answer": "画面 → Spring Bootアプリ → Service Busのキュー → バッチサーバーの受信処理 → Spring Batchのジョブ起動。",
+      "explanation": "この構成例では、画面から依頼を受けたSpring Bootアプリが、ジョブ名や集計対象日などを含む起動要求をAzure Service Busのキューに送る。バッチサーバー上のアプリがそのメッセージを受信し、対象のジョブを起動する。",
+      "point": "キューへの送信成功とジョブの正常終了を区別する。受付番号で実行結果を追跡できるか、メッセージの再配信で同じ処理が重複しないかを確認する。",
+      "origin": "ユーザー提示の構成例（一般化）／ azure-architecture-glossary.md（連携・メッセージング）／ Microsoft Learn：Service Busのキュー https://learn.microsoft.com/ja-jp/azure/service-bus-messaging/service-bus-queues-topics-subscriptions ／ Spring Batch：Running a Job https://docs.spring.io/spring-batch/reference/job/running.html"
+    },
+    {
+      "id": "630",
+      "section_no": 31,
+      "category": "バッチ/ジョブ",
+      "question": "db-scheduler方式で、画面からSpring Batchのジョブを起動する流れは？",
+      "answer": "画面 → Spring Bootアプリ → PostgreSQLの管理表 → バッチサーバーのdb-schedulerが実行時刻を迎えたタスクを取得 → タスク内でSpring Batchのジョブを起動。",
+      "explanation": "この構成例では、Spring Bootアプリがdb-schedulerのSchedulerClientを使ってタスクの実行予定を登録する。バッチサーバー側のdb-schedulerが管理表を定期的に確認し、実行対象のタスクを取得する。タスクに実装した起動処理がSpring Batchのジョブを呼び出す。",
+      "point": "画面での受付から起動までの許容時間と管理表の確認間隔を照合する。起動が遅れた場合は、管理表の実行予定時刻、タスクの取得状況、ジョブの実行記録を順に確認する。",
+      "origin": "ユーザー提示の構成例（一般化）／ db-scheduler公式README（SchedulerClient、pollingInterval） https://github.com/kagkarlsson/db-scheduler ／ Spring Batch：Running a Job https://docs.spring.io/spring-batch/reference/job/running.html"
+    },
+    {
+      "id": "631",
+      "section_no": 32,
+      "category": "バッチ/ジョブ",
+      "question": "db-schedulerとは何か？",
+      "answer": "リレーショナルデータベースに実行予定を保存し、指定時刻を迎えたタスクを実行するJavaのスケジューラライブラリ。",
+      "explanation": "DBはDatabase（データベース）の略。標準ではscheduled_tasksという管理表を使い、単発や繰り返しのタスクを管理する。例えば、毎晩の集計ジョブを起動する処理をタスクとして登録できる。PostgreSQLは対応するDBの一つ。",
+      "point": "タスクの登録先と実行側が同じ管理表を参照しているかを確認する。実行中にサーバーが停止した場合の再実行条件と、二重更新を防ぐ方法も確認する。",
+      "origin": "db-scheduler公式README（Getting started、Database compatibility、Configuration） https://github.com/kagkarlsson/db-scheduler"
     }
   ],
   "archivedCards": [],
