@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-postgresql-652-seq",
+  "revision": "2026-12-23-approved-qiita-658-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 653,
+  "nextId": 659,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6539,6 +6539,66 @@
       "explanation": "例えば画面から翌朝の集計を予約すると、実行予定が管理表に残る。バッチサーバーのdb-schedulerが予定時刻を迎えたタスクを取得し、登録された処理を実行する。",
       "point": "管理表への登録成功は受付を意味する。Spring Batchのジョブが正常終了したかはジョブの実行記録で確認する。",
       "origin": "db-scheduler公式README https://github.com/kagkarlsson/db-scheduler ／ Spring Batchとの連携例"
+    },
+    {
+      "id": "653",
+      "section_no": 41,
+      "category": "DB",
+      "question": "PostgreSQLとAzure Database for PostgreSQLの違いは？",
+      "answer": "前者はDBソフトウェア、後者はAzureが管理するDBサービス。",
+      "explanation": "PostgreSQLはVMやオンプレミスでも動作する。Azureのサービスでは基盤管理やバックアップ機能などが提供される。",
+      "point": "設計レビューではDB製品と運用責任を区別する。",
+      "origin": "2026-12-23 選択問題／https://qiita.com/nobta/items/ac32715378c93fd32be0"
+    },
+    {
+      "id": "654",
+      "section_no": 42,
+      "category": "DB",
+      "question": "Flexible Serverとは？",
+      "answer": "Azure Database for PostgreSQLのマネージドDB提供形態。",
+      "explanation": "計算資源、ストレージ、バックアップ、高可用性などを設定できる。",
+      "point": "冗長化、保守時間、バックアップ保持期間を確認する。",
+      "origin": "2026-12-23 選択問題／https://qiita.com/takashiuesaka/items/f457e3b16e80f40f9f24"
+    },
+    {
+      "id": "655",
+      "section_no": 85,
+      "category": "Azure/クラウド",
+      "question": "Azure Batchのプールとノードの違いは？",
+      "answer": "プールは計算資源の集合、ノードは個々の計算資源。",
+      "explanation": "プール内の計算ノードにタスクを割り当てて並列実行する。",
+      "point": "ノード数やサイズ、スケール条件を確認する。",
+      "origin": "2026-12-23 選択問題／https://qiita.com/sho-yamashita/items/31b3335dbb99d5f0b29c"
+    },
+    {
+      "id": "656",
+      "section_no": 34,
+      "category": "バッチ/ジョブ",
+      "question": "Azure Batchのジョブとタスクの違いは？",
+      "answer": "ジョブは処理をまとめる管理単位、タスクは個々の実行単位。",
+      "explanation": "例えば複数地点の計算を一つのジョブにまとめ、地点ごとの計算をタスクとして実行する。",
+      "point": "タスクの失敗時の再実行やジョブの完了条件を確認する。",
+      "origin": "2026-12-23 選択問題／https://qiita.com/sho-yamashita/items/31b3335dbb99d5f0b29c"
+    },
+    {
+      "id": "657",
+      "section_no": 35,
+      "category": "バッチ/ジョブ",
+      "question": "Spring BatchとAzure Batchの違いは？",
+      "answer": "Spring Batchは処理実装のフレームワーク、Azure Batchは処理実行基盤。",
+      "explanation": "Spring BatchでJavaの業務処理を実装し、必要に応じてAzure Batchの計算ノード上で実行できる。",
+      "point": "業務ロジックと計算資源・実行管理の責任分界を確認する。",
+      "origin": "2026-12-23 選択問題／https://qiita.com/sho-yamashita/items/31b3335dbb99d5f0b29c"
+    },
+    {
+      "id": "658",
+      "section_no": 82,
+      "category": "Web/Java",
+      "question": "Dockerイメージとコンテナの違いは？",
+      "answer": "イメージは実行環境のひな型、コンテナはその実行インスタンス。",
+      "explanation": "同じイメージから複数のコンテナを起動できる。イメージにはアプリや依存ライブラリなどを含められる。",
+      "point": "配備するイメージのバージョンと実行中のコンテナを区別する。",
+      "origin": "2026-12-23 選択問題／https://qiita.com/studio_meowtoon/items/29b6d9dadcece2d723e2"
     }
   ],
   "archivedCards": [],
