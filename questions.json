@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-22-approved-log4j2-log-rotation-3-624",
+  "revision": "2026-12-22-approved-jvn-1-625",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 625,
+  "nextId": 626,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6259,6 +6259,16 @@
       "explanation": "例えば毎日午前0時を区切りに、前日分を日付付きのファイルとして保管し、新しいファイルに記録を続ける。過去のファイルを残し続けると、切り替えても使用容量は増え続ける。",
       "point": "切り替え条件に加え、保存期間・保存世代数・圧縮・削除条件を確認する。ログ収集先に切り替え前後の記録が漏れなく届くかも試験する。",
       "origin": "Apache Log4j 2 公式マニュアル「Rolling file appenders」 https://logging.apache.org/log4j/2.x/manual/appenders/rolling-file.html"
+    },
+    {
+      "id": "625",
+      "section_no": 55,
+      "category": "認証/セキュリティ",
+      "question": "JVNとは何か？",
+      "answer": "Japan Vulnerability Notes。ソフトウェアなどの脆弱性情報や対策方法を公開する日本の脆弱性対策情報ポータルサイト。",
+      "explanation": "IPA（情報処理推進機構）とJPCERT/CC（JPCERTコーディネーションセンター）が共同運営し、対象製品、バージョン、脆弱性の内容、対策方法などを公開している。",
+      "point": "使用中のソフトウェアに関する脆弱性情報を定期的に確認し、影響調査やパッチ適用の要否を判断する。",
+      "origin": "JVN公式サイト「JVNとは？」 https://jvn.jp/nav/jvn.html"
     }
   ],
   "archivedCards": [],
