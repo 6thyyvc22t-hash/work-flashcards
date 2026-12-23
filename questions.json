@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-svf-ucx-695-seq",
+  "revision": "2026-12-23-approved-az900-703-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 696,
+  "nextId": 704,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6969,6 +6969,86 @@
       "explanation": "印刷データには文字、図形、配置などを表す命令が含まれる。PDLの例にはPostScriptやPCLがある。",
       "point": "プリンターの交換時は、送信側が生成するPDLを新しい機種が解釈できるか確認する。",
       "origin": "2026-12-23 帳票の仕組み Q39 ／ https://navi.wingarc.com/product/svf/9260"
+    },
+    {
+      "id": "696",
+      "section_no": 88,
+      "category": "Azure/クラウド",
+      "question": "Azureの管理階層を上位から順に並べると？",
+      "answer": "管理グループ → サブスクリプション → リソースグループ → リソース。",
+      "explanation": "管理グループは複数のサブスクリプションをまとめる。各サブスクリプションには複数のリソースグループを作成できる。",
+      "point": "権限やポリシーの適用範囲を調べるときは、上位から継承した設定も確認する。",
+      "origin": "2026-12-23 AZ-900 Q17 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources"
+    },
+    {
+      "id": "697",
+      "section_no": 89,
+      "category": "Azure/クラウド",
+      "question": "Azure StorageのLRSとZRSでは、データの複製先がどう違う？",
+      "answer": "LRSは単一のデータセンター内、ZRSは同じリージョンの複数の可用性ゾーンに複製する。",
+      "explanation": "LRSはLocally Redundant Storage（ローカル冗長ストレージ）、ZRSはZone-Redundant Storage（ゾーン冗長ストレージ）の略。どちらも同期的に複製する。",
+      "point": "ゾーン全体の障害に備えるならZRSを検討する。リージョン全体の障害に備える場合は、別リージョンへの複製も検討する。",
+      "origin": "2026-12-23 AZ-900 Q30 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/storage/common/storage-redundancy"
+    },
+    {
+      "id": "698",
+      "section_no": 90,
+      "category": "Azure/クラウド",
+      "question": "担当者に特定のリソースグループ内のAzureリソースの設定だけを閲覧させるには？",
+      "answer": "Azure RBACで、対象のリソースグループをスコープにして「閲覧者」（Reader）ロールを割り当てる。",
+      "explanation": "RBACはRole-Based Access Control（ロールベースのアクセス制御）の略。閲覧者はリソースの設定を参照できるが、このロールだけでは変更できない。",
+      "point": "上位から継承した権限や所属グループの権限も確認する。ストレージ内のデータを読む権限は別に管理する。",
+      "origin": "2026-12-23 AZ-900 Q34 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/role-based-access-control/built-in-roles/general"
+    },
+    {
+      "id": "699",
+      "section_no": 91,
+      "category": "Azure/クラウド",
+      "question": "Azure RBACとAzure Policyの違いは？",
+      "answer": "RBACは「誰がどの範囲で何を操作できるか」を制御し、Policyは「リソースの構成がルールに沿っているか」を評価・制御する。",
+      "explanation": "RBACはRole-Based Access Control（ロールベースのアクセス制御）の略。仮想マシンの作成権限があっても、Azure Policyで禁止されたリージョンへの作成は拒否される。",
+      "point": "作成に失敗したら、操作権限の不足とポリシー違反をエラーメッセージから切り分ける。",
+      "origin": "2026-12-23 AZ-900 Q40 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/governance/policy/overview"
+    },
+    {
+      "id": "700",
+      "section_no": 92,
+      "category": "Azure/クラウド",
+      "question": "ブラウザー上でAzure CLIやAzure PowerShellを使える環境は？",
+      "answer": "Azure Cloud Shell。",
+      "explanation": "CLIはCommand-Line Interface（コマンドラインインターフェイス）の略。Cloud ShellではBashまたはPowerShellを選び、手元の端末に管理ツールをインストールせずに操作できる。",
+      "point": "コマンド実行前に、サインイン中のアカウントと操作対象のサブスクリプションを確認する。",
+      "origin": "2026-12-23 AZ-900 Q43 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/cloud-shell/overview"
+    },
+    {
+      "id": "701",
+      "section_no": 93,
+      "category": "Azure/クラウド",
+      "question": "利用率の低い仮想マシンを見つけ、コスト削減などの改善案を提示するAzureサービスは？",
+      "answer": "Azure Advisor。",
+      "explanation": "リソースの構成や利用状況を分析し、コスト、信頼性、パフォーマンスなどの改善を提案する。",
+      "point": "仮想マシンの縮小を提案されたら、月末処理など負荷が高い期間も含めて判断する。",
+      "origin": "2026-12-23 AZ-900 Q47 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/advisor/advisor-overview"
+    },
+    {
+      "id": "702",
+      "section_no": 94,
+      "category": "Azure/クラウド",
+      "question": "利用中のAzureサービスに影響する障害や計画メンテナンスを確認するには？",
+      "answer": "Azure Service Health。",
+      "explanation": "利用するサブスクリプション、サービス、リージョンに関係する障害情報やメンテナンス予定を確認できる。",
+      "point": "Azure全体の障害情報はAzure Status、特定の仮想マシンなど個別リソースの状態はResource Healthでも確認できる。",
+      "origin": "2026-12-23 AZ-900 Q48 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/service-health/overview"
+    },
+    {
+      "id": "703",
+      "section_no": 95,
+      "category": "Azure/クラウド",
+      "question": "Azureの仮想マシンで、直近5分間の平均CPU使用率が80％を超えたら通知するには？",
+      "answer": "Azure Monitorでメトリックアラートを作成し、通知先を設定したアクショングループを関連付ける。",
+      "explanation": "対象の仮想マシンでPercentage CPUを選び、集計方法を平均、集計期間を5分、条件を80％超に設定する。CPUはCentral Processing Unit（中央処理装置）の略。",
+      "point": "集計期間と評価頻度を区別する。例えば1分ごとに直近5分の平均値を判定できる。",
+      "origin": "2026-12-23 AZ-900 Q49 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-monitor/alerts/alerts-create-metric-alert-rule"
     }
   ],
   "archivedCards": [],
