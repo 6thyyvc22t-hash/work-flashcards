@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-er-687-seq",
+  "revision": "2026-12-23-approved-docker-689-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 688,
+  "nextId": 690,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6889,6 +6889,26 @@
       "explanation": "ERはEntity Relationshipの略。例えば顧客テーブルと注文テーブルの関連や、1対多などの関係を視覚的に整理する。",
       "point": "業務上必要なデータが定義されているか、テーブル間の関係や多重度が業務ルールと整合しているかを確認する。",
       "origin": "2026-12-23 ユーザー選択問題（発注者向け一般知識）"
+    },
+    {
+      "id": "688",
+      "section_no": 90,
+      "category": "Web/Java",
+      "question": "Dockerとは？",
+      "answer": "アプリと必要な実行環境をコンテナとして管理・実行するツール。",
+      "explanation": "実行環境のひな型であるイメージからコンテナを作成し、起動・停止などを管理する。",
+      "point": "環境構築の再現性、イメージのバージョン管理、開発環境と本番環境の差異を確認する。",
+      "origin": "2026-12-23 ユーザー選択問題／https://vt.tiktok.com/ZSGTMotBb/"
+    },
+    {
+      "id": "689",
+      "section_no": 87,
+      "category": "Azure/クラウド",
+      "question": "コンテナと仮想マシンの違いは？",
+      "answer": "コンテナはOSのカーネルを共有するが、仮想マシンは個別のゲストOSを持つ。",
+      "explanation": "一般的なOSレベルのコンテナはホスト側のカーネルを共有してプロセスを隔離する。仮想マシンは仮想化されたハードウェア上でゲストOSを起動する。",
+      "point": "実行環境の分離方式、OSの要件、資源消費、運用管理の違いを確認する。",
+      "origin": "2026-12-23 ユーザー選択問題（Docker学習・一般知識）"
     }
   ],
   "archivedCards": [],
