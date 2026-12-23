@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-az900-722-seq",
+  "revision": "2026-12-23-approved-auth-729-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 723,
+  "nextId": 730,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -7239,6 +7239,76 @@
       "explanation": "計測を有効にすると、Webアプリが処理した要求と、その中で実行したDB（Database）への問い合わせなどを関連付けて追跡できる。",
       "point": "遅い要求を選び、全体の処理時間と個々の呼び出し時間を比べて、どこで時間がかかったかを絞り込む。",
       "origin": "2026-12-23 AZ-900 Q50 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/dependencies"
+    },
+    {
+      "id": "723",
+      "section_no": 58,
+      "category": "認証/セキュリティ",
+      "question": "APIでリクエストごとに認可が必要な理由は？",
+      "answer": "操作内容や対象データによって許可範囲が変わるため。",
+      "explanation": "同じ利用者でも、申請の閲覧と承認では必要な権限が異なる。閲覧できる申請も所属部署などで変わる。",
+      "point": "API側で、誰が・何に対して・どの操作を行うかを確認する。",
+      "origin": "2026-12-23 認証・認可 50問 Q10 ／ https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    },
+    {
+      "id": "724",
+      "section_no": 59,
+      "category": "認証/セキュリティ",
+      "question": "SAMLアサーションとは？",
+      "answer": "認証結果やユーザー属性を伝えるXML形式の情報。",
+      "explanation": "IdP（認証を行う側）が発行し、SP（サービスを提供する側）が受け取る。SAMLレスポンスに含まれる。",
+      "point": "例えば、業務アプリは認証結果を検証し、受け取った識別子を利用者情報と照合する。",
+      "origin": "2026-12-23 認証・認可 50問 Q14 ／ https://learn.microsoft.com/ja-jp/entra/identity-platform/single-sign-on-saml-protocol"
+    },
+    {
+      "id": "725",
+      "section_no": 60,
+      "category": "認証/セキュリティ",
+      "question": "OAuth 2.0に利用者の認証機能を加えた規格は？",
+      "answer": "OpenID Connect（OIDC）。",
+      "explanation": "OAuth 2.0の認可の仕組みを利用し、IDトークンによって利用者の認証結果をアプリに伝える。",
+      "point": "OIDCで認証を要求するときは、スコープにopenidを含める。",
+      "origin": "2026-12-23 認証・認可 50問 Q21 ／ https://openid.net/specs/openid-connect-core-1_0.html"
+    },
+    {
+      "id": "726",
+      "section_no": 61,
+      "category": "認証/セキュリティ",
+      "question": "IDトークンとアクセストークンの違いは？",
+      "answer": "IDトークンは認証結果の確認、アクセストークンはAPIへのアクセスに使用する。",
+      "explanation": "IDトークンはログイン先のアプリが検証し、アクセストークンは呼び出されたAPIが検証する。",
+      "point": "どのシステムに向けて発行されたトークンかを区別する。",
+      "origin": "2026-12-23 認証・認可 50問 Q22 ／ https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens"
+    },
+    {
+      "id": "727",
+      "section_no": 62,
+      "category": "認証/セキュリティ",
+      "question": "リソースサーバーとは？",
+      "answer": "アクセストークンを検証し、データや機能を提供するサーバー。",
+      "explanation": "OAuth 2.0では、認可サーバーがアクセストークンを発行し、リソースサーバーがそれを受け取ってアクセスの可否を判断する。",
+      "point": "例えば、予定表のデータを返すAPIがリソースサーバーに当たる。",
+      "origin": "2026-12-23 認証・認可 50問 Q23 ／ https://learn.microsoft.com/ja-jp/entra/identity-platform/access-tokens"
+    },
+    {
+      "id": "728",
+      "section_no": 63,
+      "category": "認証/セキュリティ",
+      "question": "認可コードとは？",
+      "answer": "トークンと交換するための一時的な使い切りコード。",
+      "explanation": "認可コードフローでは、アプリは認可サーバーから受け取ったコードをトークンエンドポイントに送る。",
+      "point": "認可コードはトークンの取得に使い、業務APIの呼び出しにはアクセストークンを使う。",
+      "origin": "2026-12-23 認証・認可 50問 Q26 ／ https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow"
+    },
+    {
+      "id": "729",
+      "section_no": 64,
+      "category": "認証/セキュリティ",
+      "question": "リダイレクトURIとは？",
+      "answer": "認可処理後にブラウザがアプリへ戻る送信先。",
+      "explanation": "認可コードフローでは、認可サーバーがブラウザをアプリの指定されたURIへ戻し、認可コードなどを渡す。",
+      "point": "認可サーバーに登録した戻り先と、アプリが指定する戻り先の一致を確認する。",
+      "origin": "2026-12-23 認証・認可 50問 Q27 ／ https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow"
     }
   ],
   "archivedCards": [],
