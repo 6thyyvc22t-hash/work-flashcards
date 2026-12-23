@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-az900-703-seq",
+  "revision": "2026-12-23-approved-az900-722-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 704,
+  "nextId": 723,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -7049,6 +7049,196 @@
       "explanation": "対象の仮想マシンでPercentage CPUを選び、集計方法を平均、集計期間を5分、条件を80％超に設定する。CPUはCentral Processing Unit（中央処理装置）の略。",
       "point": "集計期間と評価頻度を区別する。例えば1分ごとに直近5分の平均値を判定できる。",
       "origin": "2026-12-23 AZ-900 Q49 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-monitor/alerts/alerts-create-metric-alert-rule"
+    },
+    {
+      "id": "704",
+      "section_no": 96,
+      "category": "Azure/クラウド",
+      "question": "複数のサブスクリプションに共通のルールを適用するには、どこにまとめる？",
+      "answer": "管理グループ。",
+      "explanation": "管理グループに割り当てたAzure Policyは、その配下のサブスクリプションにも継承される。",
+      "point": "共通ルールを適用する前に、配下のサブスクリプションと除外対象を確認する。",
+      "origin": "2026-12-23 AZ-900 Q18 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/governance/management-groups/overview"
+    },
+    {
+      "id": "705",
+      "section_no": 97,
+      "category": "Azure/クラウド",
+      "question": "Azureの課金やアクセス管理の境界となり、複数のリソースグループを含む単位は？",
+      "answer": "サブスクリプション。",
+      "explanation": "サブスクリプション（Subscription）はAzureの利用量や費用を管理し、アクセス権の適用範囲を指定できる単位。",
+      "point": "本番と開発で費用や管理権限を分けたい場合は、サブスクリプションを分ける方法がある。",
+      "origin": "2026-12-23 AZ-900 Q19 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources"
+    },
+    {
+      "id": "706",
+      "section_no": 98,
+      "category": "Azure/クラウド",
+      "question": "一緒に作成・削除するWebアプリやDBをまとめる単位は？",
+      "answer": "リソースグループ。各リソースが所属できるのは同時に1つだけ。",
+      "explanation": "リソースグループ（Resource Group）には、同じ時期に作成・更新・削除するリソースをまとめる。DBはDatabase（データベース）の略。",
+      "point": "アプリを削除した後もDBを残すなら、別のリソースグループに分けることを検討する。",
+      "origin": "2026-12-23 AZ-900 Q20 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/overview"
+    },
+    {
+      "id": "707",
+      "section_no": 99,
+      "category": "Azure/クラウド",
+      "question": "OSを自分で管理せずにJavaのWebアプリを公開できる代表的なAzureサービスは？",
+      "answer": "Azure App Service。",
+      "explanation": "Azureが基盤のOS（Operating System）を保守するため、利用者はJavaアプリの配置や設定に集中できる。",
+      "point": "利用するJavaのバージョンやWebサーバーがサポートされているか確認する。",
+      "origin": "2026-12-23 AZ-900 Q21 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/app-service/overview"
+    },
+    {
+      "id": "708",
+      "section_no": 100,
+      "category": "Azure/クラウド",
+      "question": "ファイルがアップロードされたら変換処理を実行したい。適したサーバーレスサービスは？",
+      "answer": "Azure Functions。イベントをきっかけにコードを実行できる。",
+      "explanation": "例えば、Blob Storageに画像が保存されたら、Blobトリガーで関数を起動して縮小画像を作成できる。",
+      "point": "変換後のファイルが同じ処理を繰り返し起動しないように、入力先と出力先を分ける。",
+      "origin": "2026-12-23 AZ-900 Q22 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-storage-blob-trigger"
+    },
+    {
+      "id": "709",
+      "section_no": 101,
+      "category": "Azure/クラウド",
+      "question": "複数の仮想マシンをまとめて管理し、負荷に応じて台数を増減できるサービスは？",
+      "answer": "Azure Virtual Machine Scale Sets（VMSS）。",
+      "explanation": "VMSSはVirtual Machine Scale Setsの略。自動スケールのルールを設定すると、負荷に応じて仮想マシンを追加・削減できる。",
+      "point": "負荷が急増したときの起動時間と、台数を減らす際の処理中のリクエストの扱いを確認する。",
+      "origin": "2026-12-23 AZ-900 Q23 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-machine-scale-sets/overview"
+    },
+    {
+      "id": "710",
+      "section_no": 102,
+      "category": "Azure/クラウド",
+      "question": "仮想ネットワーク（VNet）とサブネットの関係は？",
+      "answer": "VNetはAzure上のプライベートネットワーク。サブネットはそのアドレス空間を分割したもの。",
+      "explanation": "VNetはVirtual Networkの略。例えば、1つのVNet内にWeb用とデータベース用のサブネットを作成できる。",
+      "point": "サブネットを分けただけでは通信は遮断されない。必要に応じてネットワークセキュリティグループで制御する。",
+      "origin": "2026-12-23 AZ-900 Q24 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-overview"
+    },
+    {
+      "id": "711",
+      "section_no": 103,
+      "category": "Azure/クラウド",
+      "question": "2つのVNetをMicrosoftのバックボーン経由で直接接続する機能は？",
+      "answer": "VNetピアリング。",
+      "explanation": "VNet（Virtual Network）ピアリングでは、接続した仮想ネットワーク間でプライベートIPアドレスを使って通信できる。",
+      "point": "接続するVNet同士のアドレス範囲が重複していないことを確認する。",
+      "origin": "2026-12-23 AZ-900 Q25 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-network-peering-overview"
+    },
+    {
+      "id": "712",
+      "section_no": 104,
+      "category": "Azure/クラウド",
+      "question": "社内ネットワークとAzureをつなぐ場合、VPN GatewayとExpressRouteの違いは？",
+      "answer": "一般的なサイト間VPNはインターネット上に暗号化トンネルを作り、ExpressRouteは専用のプライベート接続を使う。",
+      "explanation": "VPNはVirtual Private Network（仮想専用網）の略。ExpressRouteは接続事業者などを介し、公開インターネットを経由せずにAzureへ接続する。",
+      "point": "閉域接続と暗号化は別の要件。必要な暗号化方式、帯域、費用を確認して選ぶ。",
+      "origin": "2026-12-23 AZ-900 Q26 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/vpn-gateway/vpn-gateway-about-vpngateways ／ https://learn.microsoft.com/ja-jp/azure/expressroute/expressroute-introduction"
+    },
+    {
+      "id": "713",
+      "section_no": 105,
+      "category": "Azure/クラウド",
+      "question": "VNet内のプライベートIPアドレスでAzure Storageに接続するには何を作る？",
+      "answer": "プライベートエンドポイント。Azure Private Linkを利用する。",
+      "explanation": "Azure Private Linkを通じて、VNet（Virtual Network）のサブネット内に割り当てたプライベートIPアドレスから対象のストレージへ接続する。",
+      "point": "接続先の名前がプライベートIPアドレスに解決されるか、公開アクセスの制限も設定したかを確認する。",
+      "origin": "2026-12-23 AZ-900 Q27 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/storage/common/storage-private-endpoints"
+    },
+    {
+      "id": "714",
+      "section_no": 106,
+      "category": "Azure/クラウド",
+      "question": "大量の画像やPDF帳票をオブジェクトとして保存するサービスは？",
+      "answer": "Azure Blob Storage。",
+      "explanation": "画像や帳票などの非構造化データを、コンテナー内のオブジェクトとして保存する。",
+      "point": "帳票の閲覧頻度と保存期間を基に、ストレージのアクセス層や削除ルールを検討する。",
+      "origin": "2026-12-23 AZ-900 Q28 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/storage/blobs/storage-blobs-introduction"
+    },
+    {
+      "id": "715",
+      "section_no": 107,
+      "category": "Azure/クラウド",
+      "question": "社内のファイルサーバーのようにSMBで共有フォルダーを使えるサービスは？",
+      "answer": "Azure Files。",
+      "explanation": "SMBはServer Message Blockの略。Azure Filesのファイル共有をネットワークドライブとしてマウントできる。",
+      "point": "既存アプリから利用する場合は、共有パス、利用者の権限、ネットワークの接続条件を確認する。",
+      "origin": "2026-12-23 AZ-900 Q29 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/storage/files/storage-files-introduction"
+    },
+    {
+      "id": "716",
+      "section_no": 108,
+      "category": "Azure/クラウド",
+      "question": "社員のアカウントやアプリへのサインインを管理するクラウドサービスは？",
+      "answer": "Microsoft Entra ID（旧Azure AD）。",
+      "explanation": "旧称はAzure Active Directory（Azure AD）。組織のユーザーやグループを管理し、複数のアプリで共通のアカウントを使える。",
+      "point": "サインインに成功した後の業務データの閲覧・更新権限は、アプリ側の設定も確認する。",
+      "origin": "2026-12-23 AZ-900 Q31 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/entra/fundamentals/whatis"
+    },
+    {
+      "id": "717",
+      "section_no": 109,
+      "category": "Azure/クラウド",
+      "question": "社外からサインインしたときに限りMFAを要求するには何を使う？",
+      "answer": "Microsoft Entra 条件付きアクセス。",
+      "explanation": "MFAはMulti-Factor Authentication（多要素認証）の略。例えば、社内の送信元IPアドレス範囲を登録し、その場所をMFA要求ポリシーの対象から除外する。",
+      "point": "社外から社内のVPNを経由すると、接続元が社内と判定される場合がある。実際に認識されるIPアドレスを確認する。",
+      "origin": "2026-12-23 AZ-900 Q33 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/entra/identity/conditional-access/concept-assignment-network"
+    },
+    {
+      "id": "718",
+      "section_no": 110,
+      "category": "Azure/クラウド",
+      "question": "部署別や案件別にコストを集計するため、リソースに付ける情報は？",
+      "answer": "タグ。「部署＝経理」のようなキーと値の組み合わせ。",
+      "explanation": "タグは名前と値の組み合わせで、複数のリソースグループにまたがる費用を同じ部署や案件にまとめて集計できる。",
+      "point": "部署名の表記揺れを避けるために、タグ名と使用する値を決めておく。",
+      "origin": "2026-12-23 AZ-900 Q38 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/tag-resources"
+    },
+    {
+      "id": "719",
+      "section_no": 111,
+      "category": "Azure/クラウド",
+      "question": "指定リージョン以外でのリソース作成を禁止するには？",
+      "answer": "Azure Policyで許可する場所を指定し、違反する作成要求を拒否する。",
+      "explanation": "Azure Policyの「許可されている場所」（Allowed locations）で作成可能なリージョンを定める。拒否の効果を持つポリシーで対象外の場所への作成を防ぐ。",
+      "point": "割り当て先の範囲と適用除外を確認する。既存リソースが自動で許可リージョンに移ることはない。",
+      "origin": "2026-12-23 AZ-900 Q39 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/governance/policy/overview"
+    },
+    {
+      "id": "720",
+      "section_no": 112,
+      "category": "Azure/クラウド",
+      "question": "オンプレミスや他社クラウドのサーバーもAzureから一元管理するには？",
+      "answer": "Azure Arc。",
+      "explanation": "Azure Arc対応サーバーとして登録すると、Azureの外にあるサーバーもAzure portalで管理できる。",
+      "point": "サーバーは元の環境で稼働し続ける。接続エージェントの導入条件や必要な通信先を確認する。",
+      "origin": "2026-12-23 AZ-900 Q44 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-arc/servers/overview"
+    },
+    {
+      "id": "721",
+      "section_no": 113,
+      "category": "Azure/クラウド",
+      "question": "Azure Resource Manager（ARM）で、作成したいリソース構成をJSONで定義するファイルは？",
+      "answer": "ARMテンプレート。",
+      "explanation": "JSONはJavaScript Object Notationの略。ARMテンプレートには、必要なリソースの種類や設定など、構築後に実現したい状態を記述する。",
+      "point": "環境ごとに異なる名前やサイズをパラメーターにすると、同じテンプレートを複数の環境で利用できる。",
+      "origin": "2026-12-23 AZ-900 Q46 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/templates/overview"
+    },
+    {
+      "id": "722",
+      "section_no": 114,
+      "category": "Azure/クラウド",
+      "question": "Webアプリの応答が遅い。要求ごとの処理時間や呼び出し先のDBの応答時間を追うには？",
+      "answer": "Azure MonitorのApplication Insights。",
+      "explanation": "計測を有効にすると、Webアプリが処理した要求と、その中で実行したDB（Database）への問い合わせなどを関連付けて追跡できる。",
+      "point": "遅い要求を選び、全体の処理時間と個々の呼び出し時間を比べて、どこで時間がかかったかを絞り込む。",
+      "origin": "2026-12-23 AZ-900 Q50 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-monitor/app/dependencies"
     }
   ],
   "archivedCards": [],
