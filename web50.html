@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Web開発 50問｜仕事用単語帳</title>
+<title>Web開発 100問｜仕事用単語帳</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#192c41;--teal:#046d65;--line:#d6e0e3;--dim:#526577;--paper:#f4f7f8;--tint:#e1f5ef}
@@ -50,20 +50,20 @@ textarea{width:100%;font:inherit}
 <body>
 <main>
 <header>
-<div class="row"><a href="./">‹ 仕事用単語帳</a><small>一問一答　全50問</small></div>
+<div class="row"><a href="./">‹ 仕事用単語帳</a><small>一問一答　全100問</small></div>
 <h1>Web開発の復習</h1>
 <p>問題と答えを読み、覚えたいカードをタップして選択します。分野を切り替えても選択は残ります。</p>
 <div id="target" role="status">登録先を確認中…</div>
 <p>元の単語帳をもとにした応用問題です。同じ問題文は除外します。聞き方が違う問題は別カードになります。</p>
 </header>
 <div class="tools">
-<select id="topic" aria-label="分野を選択"><option value="-1">全分野</option></select>
+<select id="topic" aria-label="分野を選択"><option value="-1">全100問</option><option value="-2">追加分　Q51〜100</option><option value="-3">前回分　Q1〜50</option></select>
 <button id="all">全問選択</button>
 <button id="filter" aria-pressed="false">選択分のみ</button>
 </div>
 <noscript>カードの表示と登録にはJavaScriptを有効にしてください。</noscript>
 <div id="list"></div>
-<p id="empty" hidden>選択中の問題はありません。「すべて表示」で一覧に戻れます。</p>
+<p id="empty" hidden>選択中の問題はありません。「一覧に戻る」で一覧に戻れます。</p>
 <details><summary>登録先と同期について</summary>
 <p>ログイン中は仕事用単語帳の個人カードに追加します。同期完了を確認してから閉じてください。未ログインの場合は、このブラウザの下書きに保存します。共通問題が更新されると端末の古い下書きは自動適用されないため、ログインしての登録をおすすめします。</p>
 <p>共通問題への追加を依頼する場合は「番号をコピー」で依頼文をコピーし、チャットに貼り付けてください。個人カードにも登録すると重複することがあります。</p></details>
@@ -475,15 +475,415 @@ const questions = [
   "category": "Web/Java",
   "refs": "665・244",
   "id": "ubaae21d1502b4407920a2990d56cb208"
+ },
+ {
+  "n": 51,
+  "question": "Reactで、親の一覧画面から子の行コンポーネントに申請データを渡す仕組みは？",
+  "answer": "props（プロパティ）。親が値を渡し、子は受け取った値を読み取り専用として扱う。",
+  "category": "Web/Java",
+  "refs": "129",
+  "id": "u42d3868ca922436c81d7ae4f98229882"
+ },
+ {
+  "n": 52,
+  "question": "Reactで「詳細欄が開いているか」をコンポーネント内で覚え、変更時に表示も更新したい。何を使う？",
+  "answer": "state。例えば useState で開閉状態を持ち、更新関数で値を変えると再描画が予約される。",
+  "category": "Web/Java",
+  "refs": "129",
+  "id": "u1acad404965147c188e47ab4fe19c5ac"
+ },
+ {
+  "n": 53,
+  "question": "Reactの一覧を並べ替えると、入力中の値が別の行に移った。行の key には何を使うとよい？",
+  "answer": "行を一意に識別する安定したID。配列の位置を使うと、並べ替え後も同じ位置の別の行に状態が残り得る。",
+  "category": "Web/Java",
+  "refs": "129",
+  "id": "u39e34908bc354ca29c7b666a4eda7309"
+ },
+ {
+  "n": 54,
+  "question": "Reactで、検索欄と検索結果一覧が同じ検索条件を使う。条件の二重管理を避けるには？",
+  "answer": "共通の親で検索条件を管理し、子に値と必要な更新処理を渡す。これを状態のリフトアップという。",
+  "category": "Web/Java",
+  "refs": "129",
+  "id": "ub2d476eb125a410da82d2e95e511ffe4"
+ },
+ {
+  "n": 55,
+  "question": "社員名の入力中、キーを押すたびに検索APIが呼ばれる。入力が止まってから1回だけ検索する手法は？",
+  "answer": "デバウンス。入力のたびに待ち時間をリセットし、最後の入力から一定時間が過ぎたら検索する。",
+  "category": "Web/Java",
+  "refs": "571",
+  "id": "u5db32b3d18b04e089a9744ef4207c975"
+ },
+ {
+  "n": 56,
+  "question": "「金」の検索結果が「金沢」の結果より遅く届き、古い結果に戻った。どう防ぐ？",
+  "answer": "検索ごとに番号を付け、最新の番号に一致する応答だけを表示する。古い通信を取り消す方法もある。",
+  "category": "Web/Java",
+  "refs": "571",
+  "id": "ua18d6369d05c438f898d32f64645c825"
+ },
+ {
+  "n": 57,
+  "question": "SPAで画面内のリンクは開けるのに、同じURLを再読み込みすると404になる。最初に何を確認する？",
+  "answer": "Webサーバーの経路設定。ブラウザが直接開く画面用のパスでも、SPAの起点となるHTMLを返せるか確認する。",
+  "category": "Web/Java",
+  "refs": "128",
+  "id": "u267f7bca7d224934973b4b344a46fb7f"
+ },
+ {
+  "n": 58,
+  "question": "社員番号「00123」を数値として扱うと何が困る？",
+  "answer": "先頭のゼロが消える。桁や表記に意味がある識別子は文字列で保持し、形式を検証する。",
+  "category": "Web/Java",
+  "refs": "134",
+  "id": "u79fc472bb6994431ab65223936401de0"
+ },
+ {
+  "n": 59,
+  "question": "画面は「10文字以内」、連携先は「10バイト以内」。日本語入力で何が起こり得る？",
+  "answer": "画面の検証を通っても連携時に長さを超える。例えばUTF-8では「あいうえ」は4文字で12バイトになる。",
+  "category": "Web/Java",
+  "refs": "290",
+  "id": "u12b6c071500f43b288635daaa41f67e7"
+ },
+ {
+  "n": 60,
+  "question": "申請フォームでエラー項目を赤枠にした。どの項目をどう直すか伝えるには何を加える？",
+  "answer": "項目の近くに「申請額は1円以上で入力してください」などの説明を表示し、入力欄と関連付ける。",
+  "category": "Web/Java",
+  "refs": "134",
+  "id": "u76d7eaa9016949bc9237fa126130ff78"
+ },
+ {
+  "n": 61,
+  "question": "申請の新規作成が完了した。作成成功を明示するHTTPステータスと、新しい申請のURLを示すヘッダーは？",
+  "answer": "201 Created と Location。例えば Location に /requests/42 を指定する。",
+  "category": "外部IF",
+  "refs": "503",
+  "id": "u6580f90c2884424e8e392911063b89f9"
+ },
+ {
+  "n": 62,
+  "question": "帳票作成を受け付け、まだ処理が終わっていないことを示すHTTPステータスは？",
+  "answer": "202 Accepted。受付後に失敗する可能性もあるため、進捗や結果の確認先を案内する。",
+  "category": "外部IF",
+  "refs": "261",
+  "id": "u3ff80efe21464b45a773d96c9396b634"
+ },
+ {
+  "n": 63,
+  "question": "削除処理に成功し、返す本文がない場合に適したHTTPステータスは？",
+  "answer": "204 No Content。呼び出し側は空の本文をJSONとして解析しない。",
+  "category": "外部IF",
+  "refs": "101",
+  "id": "ucc9586f732e54458aa040e42a294d941"
+ },
+ {
+  "n": 64,
+  "question": "APIで、希望する応答形式を伝えるヘッダーと、実際の本文形式を示すヘッダーは？",
+  "answer": "希望は Accept、実際の本文形式は Content-Type。例えばJSONなら application/json を指定する。",
+  "category": "外部IF",
+  "refs": "381",
+  "id": "u9a0422fd02b04c018dede62e22da547e"
+ },
+ {
+  "n": 65,
+  "question": "APIのURLは存在するが、GET専用のところへPOSTした。典型的なHTTPステータスは？",
+  "answer": "405 Method Not Allowed。応答の Allow ヘッダーで、その対象に許可されたメソッドを確認できる。",
+  "category": "外部IF",
+  "refs": "101",
+  "id": "u5ea31be21dd6479dbdddc74100a77366"
+ },
+ {
+  "n": 66,
+  "question": "最新の申請がすでに承認済みで、取り下げ要求が現在の状態と競合した。候補となるHTTPステータスは？",
+  "answer": "409 Conflict。現在の状態と、利用者が次に取れる操作を応答で示すとよい。",
+  "category": "外部IF",
+  "refs": "144",
+  "id": "u9cfbbeab827342e0b7100a6dd48a958e"
+ },
+ {
+  "n": 67,
+  "question": "JSON専用のAPIに、未対応の形式で本文を送った。典型的なHTTPステータスは？",
+  "answer": "415 Unsupported Media Type。送信した Content-Type と実際の本文形式を確認する。",
+  "category": "外部IF",
+  "refs": "101",
+  "id": "udb3ea647804d4fd3bb061b1e5e22147a"
+ },
+ {
+  "n": 68,
+  "question": "呼び出し回数の上限を超えて429が返った。再試行の時期を判断するため、どのヘッダーを見る？",
+  "answer": "Retry-After。指定があれば待ち時間や再試行可能な日時を確認する。",
+  "category": "外部IF",
+  "refs": "101",
+  "id": "u6696fd6cb5a24357baa00e173e1a2477"
+ },
+ {
+  "n": 69,
+  "question": "ゲートウェイで502と504が出た。上流サーバーとの間で起きたことの違いは？",
+  "answer": "502は上流から不正な応答を受けた場合、504は必要な応答が制限時間内に届かなかった場合を示す。",
+  "category": "外部IF",
+  "refs": "101",
+  "id": "ua800876574a240db855d8c28b895085c"
+ },
+ {
+  "n": 70,
+  "question": "ブラウザが保存済みのデータを再利用できるか、ETagを使ってどう確認する？",
+  "answer": "前回のETagを If-None-Match に入れてGETする。変更がなければ通常304が返り、保存済みの本文を再利用できる。",
+  "category": "外部IF",
+  "refs": "275",
+  "id": "u33f17823bd7b4a11bd7347085ac54d5f"
+ },
+ {
+  "n": 71,
+  "question": "Springで、Serviceが使うRepositoryを外部から渡す設計を何という？",
+  "answer": "依存性注入（DI）。例えばコンストラクターで受け取れば、テスト時に代替のRepositoryを渡せる。",
+  "category": "Web/Java",
+  "refs": "132",
+  "id": "ufe0b417b704046528df82f0cfd49961b"
+ },
+ {
+  "n": 72,
+  "question": "Springで、生成や依存関係の設定をコンテナが管理するオブジェクトを何という？",
+  "answer": "Bean。例えばコンポーネントスキャンの対象にある @Service 付きクラスのインスタンスが該当する。",
+  "category": "Web/Java",
+  "refs": "132",
+  "id": "u0b8e3bd17c1e4fdb97aac2e663675ebd"
+ },
+ {
+  "n": 73,
+  "question": "Spring MVCで、各メソッドの戻り値を原則HTTPレスポンスの本文にするには、クラスに何を付ける？",
+  "answer": "@RestController。@Controller と @ResponseBody の役割を組み合わせたアノテーション。",
+  "category": "Web/Java",
+  "refs": "405",
+  "id": "u0f466fc8c71346638c0677d17666b957"
+ },
+ {
+  "n": 74,
+  "question": "Spring MVCで、GET /requests の処理を担当するメソッドに付けるアノテーションの例は？",
+  "answer": "@GetMapping(\"/requests\")。クラス側で共通パスを指定している場合は、その分を除いて書く。",
+  "category": "Web/Java",
+  "refs": "405",
+  "id": "u2599628722f74ab6bb6e8933cc520505"
+ },
+ {
+  "n": 75,
+  "question": "Spring MVCで /requests/42?detail=true の「42」と「true」を受け取るアノテーションはそれぞれ何？",
+  "answer": "パスの42は @PathVariable、クエリのtrueは @RequestParam。パスは /requests/{id} のように定義する。",
+  "category": "Web/Java",
+  "refs": "405",
+  "id": "u07620594786b45d996089ab499f923a3"
+ },
+ {
+  "n": 76,
+  "question": "Spring MVCで、送信されたJSON本文を申請用DTOとして受け取るには引数に何を付ける？",
+  "answer": "@RequestBody。対応するメッセージ変換機能が本文を読み、DTOへ変換する。",
+  "category": "Web/Java",
+  "refs": "405",
+  "id": "u8679b8efe7e647329c36994d8dd5191e"
+ },
+ {
+  "n": 77,
+  "question": "Springで、申請登録と明細登録をまとめるServiceメソッドにトランザクション境界を指定するには？",
+  "answer": "@Transactional。トランザクション管理が有効で、対象の呼び出しに設定が適用されることが前提。",
+  "category": "Web/Java",
+  "refs": "405",
+  "id": "u34a637492c234532a63bdf57939270a8"
+ },
+ {
+  "n": 78,
+  "question": "Springの標準的な初期設定では、検査例外がメソッドの外に出ると必ずロールバックされる？",
+  "answer": "いいえ。通常はRuntimeExceptionとErrorが対象。検査例外でも戻したい場合は rollbackFor などで指定する。",
+  "category": "Web/Java",
+  "refs": "141",
+  "id": "uc1817e3a29c447868109a2b676396467"
+ },
+ {
+  "n": 79,
+  "question": "承認金額の判定だけを単体テストしたい。実際のDBを使わず、決まった申請データを返す代役を何という？",
+  "answer": "スタブ。依存先からの応答を固定して、判定ロジックを切り離して確かめる。",
+  "category": "移行/テスト",
+  "refs": "225",
+  "id": "ue7fba2512d00409a951dd100ba3ec0a8"
+ },
+ {
+  "n": 80,
+  "question": "申請の単体テストは通ったが、実際に送ると日付がDTOに入らない。どんなテストを追加する？",
+  "answer": "実際と同じ形式のJSONを送る結合テスト。項目名、日付形式、DTOへの変換結果、応答を確認する。",
+  "category": "移行/テスト",
+  "refs": "226",
+  "id": "u76fb9e8f49e14d1b9f1119a8d31d9ec7"
+ },
+ {
+  "n": 81,
+  "question": "応答時間の平均は0.5秒、95パーセンタイル（p95）は3秒。p95から何が分かる？",
+  "answer": "およそ95％の要求が3秒以内に完了したという意味。平均値だけでは見えにくい遅い要求の状況を把握できる。",
+  "category": "運用/非機能",
+  "refs": "222",
+  "id": "u9fc678d72ae74aa59fdb5b22592ce9de"
+ },
+ {
+  "n": 82,
+  "question": "負荷試験で5分間に18,000件の要求を処理した。平均スループットは何件／秒？",
+  "answer": "60件／秒。5分は300秒なので、18,000÷300で求める。",
+  "category": "運用/非機能",
+  "refs": "223",
+  "id": "u302313be61e8452d97b4ac33e5fffdae"
+ },
+ {
+  "n": 83,
+  "question": "安定稼働中のAPIが平均で毎秒40件を処理し、受け付けから完了まで平均0.5秒かかる。未完了の要求は平均何件？",
+  "answer": "平均20件。リトルの法則で、毎秒40件×0.5秒。受付から完了までの待機中の要求も含む。",
+  "category": "運用/非機能",
+  "refs": "223",
+  "id": "ubf92e24fcb534b3bbd6b01b7f61d2f11"
+ },
+ {
+  "n": 84,
+  "question": "APサーバーが4台あり、各台のDB接続プール上限は30。DB全体の接続上限が100なら何を見直す？",
+  "answer": "アプリだけで最大120接続となり得る。運用やバッチ用の枠を確保し、台数と各プールの上限を調整する。",
+  "category": "運用/非機能",
+  "refs": "668",
+  "id": "u0d15832ecd9c4373be89b8234296ae16"
+ },
+ {
+  "n": 85,
+  "question": "CPU使用率が低いのに、DB接続を借りるまでに時間がかかる。何を調べる？",
+  "answer": "接続プールの使用中件数、待ち件数、取得時間、接続の保持時間を確認する。遅いSQLや接続の返却漏れも候補になる。",
+  "category": "運用/非機能",
+  "refs": "668",
+  "id": "u4aee9727b695462a9e79141a775bb11d"
+ },
+ {
+  "n": 86,
+  "question": "一覧を1回検索し、表示する100件に対して部署名を1件ずつ追加検索した。何問題と呼ぶ？",
+  "answer": "N+1問題。合計101回の検索が発生する。JOINや部署情報の一括取得で往復回数を減らせる。",
+  "category": "DB",
+  "refs": "627",
+  "id": "u4641e243ed144ee3ba65db852ee4e418"
+ },
+ {
+  "n": 87,
+  "question": "1件の申請処理が複数サービスを通る。どこで時間を使ったかを追えるようにする仕組みは？",
+  "answer": "分散トレーシング。共通のトレースIDで関連付け、各処理区間の開始・終了や親子関係を記録する。",
+  "category": "運用/非機能",
+  "refs": "345",
+  "id": "ub6008f04acb648b4b243e1910fee32ff"
+ },
+ {
+  "n": 88,
+  "question": "利用者を増やしても処理件数は伸びず、応答時間だけが延び始めた。何が起きている可能性が高い？",
+  "answer": "どこかの処理能力が限界に達し、待ち行列が伸びている可能性がある。CPU、DB接続、外部APIの待ち時間を比較する。",
+  "category": "運用/非機能",
+  "refs": "579",
+  "id": "u040cc118199a406db360be998438e942"
+ },
+ {
+  "n": 89,
+  "question": "帳票キューに毎分120件到着し、毎分100件処理できる。空の状態から10分後の未処理件数は？",
+  "answer": "処理速度が一定で失敗や再送がなければ200件。毎分20件ずつ増えるため、待ち時間も長くなる。",
+  "category": "運用/非機能",
+  "refs": "105",
+  "id": "u0d3c6a05c9a54d7eb583f69f15d782f3"
+ },
+ {
+  "n": 90,
+  "question": "起動直後のアプリに通信を流したら初期化中で失敗した。生存確認に加えて、どんな確認が必要？",
+  "answer": "リクエストを受け付けられるかの確認（Readiness）。準備完了までは負荷分散の転送先から外す。",
+  "category": "運用/非機能",
+  "refs": "661",
+  "id": "uc98aedf860074fc8821c2884319a30ea"
+ },
+ {
+  "n": 91,
+  "question": "申請額が10万円以上なら部長決裁になる。1円単位の境界値テストで選ぶ代表的な3つの金額は？",
+  "answer": "99,999円、100,000円、100,001円。境界の直前・一致・直後で決裁ルートを確認する。",
+  "category": "移行/テスト",
+  "refs": "134",
+  "id": "ub41a5f3f7ae745ecbd23c319fccb0623"
+ },
+ {
+  "n": 92,
+  "question": "検索条件の追加後、従来の条件でCSV出力すると件数が変わった。再発防止にどんなテストを残す？",
+  "answer": "従来の検索条件ごとに、一覧とCSVの対象IDや件数を期待値と照合する回帰テスト。",
+  "category": "移行/テスト",
+  "refs": "229",
+  "id": "u415574f6ac7044e6b6fc31cbc12aee5c"
+ },
+ {
+  "n": 93,
+  "question": "申請を新着順に並べてページ分割する。同じ申請日時のデータが多いとき、並び順を安定させるには？",
+  "answer": "日時に加え、一意な申請IDを第2の並び替え条件にする。同じデータ集合なら同時刻の行も順序が決まる。",
+  "category": "外部IF",
+  "refs": "509",
+  "id": "u0cf9d18f9aad42e9ac0c5d74fc85dd6f"
+ },
+ {
+  "n": 94,
+  "question": "部分更新APIで「備考を送らない」と「備考にnullを送る」を区別したい。仕様書に何を明記する？",
+  "answer": "項目省略、null、空文字の意味を別々に定める。独自仕様なら、例えば省略は変更なし、nullは値の削除、空文字は空の文字列として保存する。",
+  "category": "外部IF",
+  "refs": "103",
+  "id": "ua4dd46554fb44089acb1215408ad3a65"
+ },
+ {
+  "n": 95,
+  "question": "申請の登録APIがタイムアウトした。すぐに新しい依頼IDで再送すると、なぜ危険？",
+  "answer": "サーバーで登録が完了し、応答だけが届いていない可能性がある。元の依頼IDで結果を照会し、再送する場合も重複防止の仕様に従う。",
+  "category": "外部IF",
+  "refs": "113",
+  "id": "u68a1a70949554c87b3f4a294ab1f587a"
+ },
+ {
+  "n": 96,
+  "question": "外部APIが一時停止し、全端末が同時に再試行して負荷が集中した。どう緩和する？",
+  "answer": "指数バックオフで再試行間隔を延ばし、ジッター（ランダムなずれ）を加える。再試行可能な処理に限定し、回数や総待ち時間にも上限を設ける。",
+  "category": "外部IF",
+  "refs": "260",
+  "id": "u0b65f90de7874b1b8c3c5dda008504ca"
+ },
+ {
+  "n": 97,
+  "question": "障害が続く外部サービスへの呼び出しを一時停止し、回復後に少しずつ再開する設計は？",
+  "answer": "サーキットブレーカー。失敗が続いたら呼び出しを止め、一定時間後に少数の試行で回復を確かめる。",
+  "category": "外部IF",
+  "refs": "260",
+  "id": "uaf8d5ccd44514f76a71a23068d2de713"
+ },
+ {
+  "n": 98,
+  "question": "新版をまず利用者の5％に提供し、エラー率や応答時間を見て対象を広げるリリース方式は？",
+  "answer": "カナリアリリース。旧版と比較する指標や、展開を止める基準を先に決めておく。",
+  "category": "移行/テスト",
+  "refs": "166",
+  "id": "u8e725c31a545441aa5c7c14b84b6393b"
+ },
+ {
+  "n": 99,
+  "question": "現行版と新版の環境を別々に用意し、検証後に通信の向き先を切り替えるリリース方式は？",
+  "answer": "ブルーグリーンデプロイ。旧環境を残すと切り戻しやすいが、DB変更の互換性も確認する。",
+  "category": "移行/テスト",
+  "refs": "166",
+  "id": "u30cdd97ced0d46b4bc2ce840b64d3d2b"
+ },
+ {
+  "n": 100,
+  "question": "新版のリリースと同時に、旧版が使うDB列を削除した。アプリだけ旧版に戻すと何が起きる？",
+  "answer": "旧版が削除済みの列を参照して失敗し得る。先に列を追加して両版が動く期間を設け、旧版の利用終了後に不要な列を削除する。",
+  "category": "DB",
+  "refs": "137",
+  "id": "ud513b1d1fd19428ebad2e571fe35d15a"
  }
 ];
-const titles=['ブラウザと画面表示','HTTPとREST API','JavaとSpring Boot','ログインと権限管理','設計レビューと障害対応'];
+const titles=['ブラウザと画面表示','HTTPとREST API','JavaとSpring Boot','ログインと権限管理','設計レビューと障害対応','Reactと入力画面','HTTPとAPIの応答','Springの実装とテスト','性能と障害の切り分け','リリースと設計レビュー'];
 const $=id=>document.getElementById(id);
 const selected=new Set();
 const selectionKey='work-web50-selection-v1';
 try{
   const saved=JSON.parse(sessionStorage.getItem(selectionKey)||'[]');
-  for(const n of saved)if(Number.isInteger(n)&&n>=1&&n<=50)selected.add(n);
+  for(const n of saved)if(Number.isInteger(n)&&n>=1&&n<=questions.length)selected.add(n);
 }catch{}
 const draftKey='work-flashcards-deck-draft-v2';
 let base,deck,sync,uid,mode='',only=false,draftRaw,auth,initialized=false;
@@ -497,7 +897,7 @@ const make=(tag,parent,text,cls)=>{
 };
 function build(){
   titles.forEach((name,i)=>{
-    make('option',$('topic'),name).value=i;
+    make('option',$('topic'),(10*i+1)+'〜'+(10*i+10)+'　'+name).value=i;
     const section=make('section',$('list'));
     const top=make('div',section,undefined,'section');
     make('h2',top,name);
@@ -529,7 +929,7 @@ function toggleRows(rows){
 function render(){
   try{sessionStorage.setItem(selectionKey,JSON.stringify([...selected]))}catch{}
   const topic=Number($('topic').value);
-  const inTopic=r=>topic===-1||topic===r.group;
+  const inTopic=r=>topic===-1||(topic===-2&&r.item.n>=51)||(topic===-3&&r.item.n<=50)||topic===r.group;
   let visible=0;
   for(const r of elements){
     const chosen=selected.has(r.item.n);
@@ -548,9 +948,9 @@ function render(){
   });
   const rows=elements.filter(r=>inTopic(r)&&!r.status);
   $('all').hidden=only;$('all').disabled=!rows.length;
-  $('all').textContent=rows.length&&rows.every(r=>selected.has(r.item.n))?'表示分を解除':topic<0?'全問選択':'この分野を選択';
+  $('all').textContent=rows.length&&rows.every(r=>selected.has(r.item.n))?'表示分を解除':topic===-1?'全問選択':'表示分を選択';
   $('topic').disabled=only;
-  $('filter').textContent=only?'すべて表示':'選択分のみ';
+  $('filter').textContent=only?'一覧に戻る':'選択分のみ';
   $('filter').setAttribute('aria-pressed',String(only));$('filter').classList.toggle('active',only);
   $('count').textContent=selected.size;$('empty').hidden=visible!==0;
   $('save').textContent=(selected.size?selected.size+'問を':'')+(mode==='local'?'この端末に登録':'単語帳に登録');
@@ -635,7 +1035,8 @@ function save(){
   if(!mode||!selected.size)return;
   const batch=prepare();
   if(!batch.length)return;
-  if(!confirm(batch.length+'問を'+(mode==='local'?'このブラウザの下書き':'仕事用単語帳の個人カード')+'に登録しますか？'))return;
+  const outside=elements.filter(r=>r.label.hidden&&selected.has(r.item.n)).length;
+  if(!confirm((outside?'表示外の'+outside+'問を含む計':'')+batch.length+'問を'+(mode==='local'?'このブラウザの下書き':'仕事用単語帳の個人カード')+'に登録しますか？'))return;
   lastCount=0;
   if(mode==='local'){
     if(auth.currentUser||localStorage.getItem(draftKey)!==draftRaw)throw Error('保存先が変更されました。再読み込みしてください。');
@@ -664,13 +1065,16 @@ $('clear').onclick=()=>{selected.clear();only=false;render()};
 $('filter').onclick=()=>{only=!only;render()};
 $('topic').onchange=render;
 $('copy').onclick=async()=>{
-  const msg='Web開発の復習50問のうち、問'+[...selected].sort((a,b)=>a-b).join('、')+'を仕事用単語帳の共通問題に登録して。問題文が同じものは除外して。';
+  const msg='Web開発の復習100問のうち、問'+[...selected].sort((a,b)=>a-b).join('、')+'を仕事用単語帳の共通問題に登録して。問題文が同じものは除外して。';
   try{await navigator.clipboard.writeText(msg);$('note').textContent='登録依頼をコピーしました。チャットに貼り付けてください。'}
   catch{const area=$('manual');area.hidden=false;area.value=msg;area.focus();area.select();$('note').textContent='選択した文をコピーしてチャットに貼り付けてください。'}
 };
 addEventListener('storage',e=>{if(mode==='local'&&(e.key===draftKey||!e.key))stop('別の画面で単語帳が更新されました。再読み込みしてください。')});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-build();render();
+build();
+const range=new URLSearchParams(location.search).get('set');
+if(range==='2'||range==='1')$('topic').value=range==='2'?'-2':'-3';
+render();
 setup().catch(()=>stop('単語帳に接続できません。Safariで再読み込みするか、「番号をコピー」でチャットから登録を依頼できます。'));
 </script>
 </body>
