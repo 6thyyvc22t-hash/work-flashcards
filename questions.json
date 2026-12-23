@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-auth-729-seq",
+  "revision": "2026-12-23-approved-az900-734-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 730,
+  "nextId": 735,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -7309,6 +7309,56 @@
       "explanation": "認可コードフローでは、認可サーバーがブラウザをアプリの指定されたURIへ戻し、認可コードなどを渡す。",
       "point": "認可サーバーに登録した戻り先と、アプリが指定する戻り先の一致を確認する。",
       "origin": "2026-12-23 認証・認可 50問 Q27 ／ https://learn.microsoft.com/ja-jp/entra/identity-platform/v2-oauth2-auth-code-flow"
+    },
+    {
+      "id": "730",
+      "section_no": 115,
+      "category": "Azure/クラウド",
+      "question": "複数のVMを障害ドメインと更新ドメインに分散する仕組みは？",
+      "answer": "可用性セット（Availability Set）。",
+      "explanation": "VM（Virtual Machine、仮想マシン）を分散し、機器の故障や計画保守で複数台が同時に停止するリスクを減らす。",
+      "point": "同じ役割のVMを複数台配置し、1台が停止しても処理を継続できるか確認する。",
+      "origin": "2026-12-23 AZ-900 Q65 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-machines/availability-set-overview"
+    },
+    {
+      "id": "731",
+      "section_no": 116,
+      "category": "Azure/クラウド",
+      "question": "社員にAzure上のWindowsデスクトップや業務アプリを遠隔提供するサービスは？",
+      "answer": "Azure Virtual Desktop（AVD）。",
+      "explanation": "AVDはAzure Virtual Desktopの略。Windowsのデスクトップ全体や、必要なアプリだけを利用者の端末から遠隔で操作できる。",
+      "point": "利用者ごとに必要なアプリと、ピーク時の同時接続人数を確認する。",
+      "origin": "2026-12-23 AZ-900 Q67 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-desktop/overview"
+    },
+    {
+      "id": "732",
+      "section_no": 117,
+      "category": "Azure/クラウド",
+      "question": "ブラウザーで画面を操作し、Azureリソースを作成・管理する管理画面は？",
+      "answer": "Azure portal。",
+      "explanation": "Azure portalはブラウザーで利用できるGUI（Graphical User Interface）。画面上でリソースの作成や設定変更、稼働状況の確認ができる。",
+      "point": "作業前に対象のディレクトリとサブスクリプションを確認し、本番環境と検証環境の取り違えを防ぐ。",
+      "origin": "2026-12-23 AZ-900 Q96 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-portal/azure-portal-overview"
+    },
+    {
+      "id": "733",
+      "section_no": 118,
+      "category": "Azure/クラウド",
+      "question": "Azure portalとAzure CLIからのリソース作成要求を受け付ける共通の管理基盤は？",
+      "answer": "Azure Resource Manager（ARM）。",
+      "explanation": "ARMはAzure Resource Manager、CLIはCommand-Line Interfaceの略。画面とコマンドのどちらから操作しても、リソースの管理要求はARMを経由する。",
+      "point": "作成要求が拒否されたときは、操作するアカウントの権限や適用されているAzure Policyを確認する。",
+      "origin": "2026-12-23 AZ-900 Q97 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/management/overview"
+    },
+    {
+      "id": "734",
+      "section_no": 119,
+      "category": "Azure/クラウド",
+      "question": "誰がいつAzureのVMを削除したか、最初に確認するログは？",
+      "answer": "Azureアクティビティログ。リソースに対する管理操作の履歴を確認できる。",
+      "explanation": "Azureアクティビティログには、仮想マシン（VM）の作成・更新・削除などの管理操作について、実行者、時刻、結果が記録される。",
+      "point": "削除を調べるときは、対象のサブスクリプションと期間を選び、削除操作の実行者と成否を確認する。",
+      "origin": "2026-12-23 AZ-900 Q98 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-monitor/platform/activity-log"
     }
   ],
   "archivedCards": [],
