@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-az900-734-seq",
+  "revision": "2026-12-24-approved-az900-745-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 735,
+  "nextId": 746,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -7359,6 +7359,116 @@
       "explanation": "Azureアクティビティログには、仮想マシン（VM）の作成・更新・削除などの管理操作について、実行者、時刻、結果が記録される。",
       "point": "削除を調べるときは、対象のサブスクリプションと期間を選び、削除操作の実行者と成否を確認する。",
       "origin": "2026-12-23 AZ-900 Q98 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/azure-monitor/platform/activity-log"
+    },
+    {
+      "id": "735",
+      "section_no": 120,
+      "category": "Azure/クラウド",
+      "question": "App ServiceからVNet内のDBへ接続したい。アプリ側の送信経路を作る機能は？",
+      "answer": "VNet統合（VNet Integration）。",
+      "explanation": "VNetはVirtual Network（仮想ネットワーク）の略。App Serviceが接続を開始し、統合先のサブネットを通ってDB（データベース）へ通信する。",
+      "point": "App Service側からDBのホスト名を解決できるか、DBのポートへの通信が許可されているかを確認する。",
+      "origin": "2026-12-24 AZ-900 Q111 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/app-service/networking-features"
+    },
+    {
+      "id": "736",
+      "section_no": 121,
+      "category": "Azure/クラウド",
+      "question": "VNet内の端末からApp ServiceへプライベートIPで接続したい。アプリ側に何を作る？",
+      "answer": "プライベートエンドポイント。アプリが受ける通信に使う。",
+      "explanation": "Private Endpointは、VNet（Virtual Network）内のプライベートIPアドレスを使って、端末からアプリに接続するための入口。",
+      "point": "接続端末からアプリのホスト名がプライベートIPに解決されるか確認する。公開経路を閉じる場合は別途設定する。",
+      "origin": "2026-12-24 AZ-900 Q112 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/app-service/networking-features"
+    },
+    {
+      "id": "737",
+      "section_no": 122,
+      "category": "Azure/クラウド",
+      "question": "送信元IP、宛先IP、ポート番号などで通信を許可・拒否するAzureの機能は？",
+      "answer": "ネットワークセキュリティグループ（NSG）。",
+      "explanation": "NSGはNetwork Security Groupの略。サブネットやネットワークインターフェイスに関連付け、受信と送信のセキュリティ規則を設定する。",
+      "point": "規則は優先度の数値が小さい順に評価される。対象の通信に最初に一致する規則を確認する。",
+      "origin": "2026-12-24 AZ-900 Q113 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-network/network-security-groups-overview"
+    },
+    {
+      "id": "738",
+      "section_no": 123,
+      "category": "Azure/クラウド",
+      "question": "NSGとルートテーブルの役割の違いは？",
+      "answer": "NSGは通信の許可・拒否を決め、ルートテーブルは宛先に応じた転送先を決める。",
+      "explanation": "NSG（Network Security Group）は通信を通してよいか判定する。ルートテーブルには、宛先のアドレス範囲ごとに次の転送先を指定する。",
+      "point": "通信できないときは、NSGで許可されているか、経路が意図した転送先を指しているかを分けて調べる。",
+      "origin": "2026-12-24 AZ-900 Q114 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview"
+    },
+    {
+      "id": "739",
+      "section_no": 124,
+      "category": "Azure/クラウド",
+      "question": "特定の宛先への通信を、指定した仮想ファイアウォール経由にするために追加する経路は？",
+      "answer": "ユーザー定義ルート（UDR）。ルートテーブルに登録してサブネットに関連付ける。",
+      "explanation": "UDRはUser-Defined Routeの略。例えば、特定の宛先の次ホップに仮想ファイアウォールのプライベートIPアドレスを指定する。",
+      "point": "送信元サブネットに適切なルートテーブルが関連付いているか、戻りの通信も想定どおりに流れるかを確認する。",
+      "origin": "2026-12-24 AZ-900 Q115 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/virtual-network/virtual-networks-udr-overview"
+    },
+    {
+      "id": "740",
+      "section_no": 125,
+      "category": "Azure/クラウド",
+      "question": "社内向けの名前をインターネットに公開せず、リンクしたVNetから名前解決するサービスは？",
+      "answer": "Azure Private DNS。プライベートDNSゾーンをVNetにリンクする。",
+      "explanation": "DNSはDomain Name Systemの略。プライベートDNSゾーンに登録した名前とIPアドレスの対応を、リンク先の仮想ネットワークから参照できる。",
+      "point": "名前解決に失敗したら、DNSレコード、VNetリンク、端末が利用しているDNSサーバーを確認する。",
+      "origin": "2026-12-24 AZ-900 Q118 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/dns/private-dns-overview"
+    },
+    {
+      "id": "741",
+      "section_no": 126,
+      "category": "Azure/クラウド",
+      "question": "VMにパブリックIPを付けず、Azure portalからRDPやSSHで接続するサービスは？",
+      "answer": "Azure Bastion。",
+      "explanation": "Azure Bastionは仮想マシン（VM）への管理接続を中継する。RDPはRemote Desktop Protocol、SSHはSecure Shellの略。",
+      "point": "対象VMの管理ポートをインターネットに公開せず、Bastionから接続できるか確認する。",
+      "origin": "2026-12-24 AZ-900 Q119 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/bastion/bastion-overview"
+    },
+    {
+      "id": "742",
+      "section_no": 127,
+      "category": "Azure/クラウド",
+      "question": "同じWebサイトで「/orders」と「/reports」を別のサーバー群に振り分けたい。Azure Load BalancerとApplication Gatewayのどちらを使う？",
+      "answer": "Application Gateway。HTTPのURLパスを見て振り分けられる。",
+      "explanation": "Application Gatewayはアプリケーション層でHTTPリクエストを処理する。Azure Load Balancerは主にIPアドレスとポート番号などに基づいて通信を分散する。",
+      "point": "パスごとの振り分け規則に加え、どの規則にも一致しない場合の既定の転送先を確認する。",
+      "origin": "2026-12-24 AZ-900 Q120 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/azure/architecture/guide/technology-choices/load-balancing-overview"
+    },
+    {
+      "id": "743",
+      "section_no": 128,
+      "category": "Azure/クラウド",
+      "question": "Microsoft Entra IDで、組織のユーザーやグループを管理する独立したディレクトリを何という？",
+      "answer": "テナント。",
+      "explanation": "テナント（Tenant）は、組織のユーザー、グループ、アプリなどを管理するMicrosoft Entra IDの単位。1つのテナントに複数のAzureサブスクリプションを関連付けられる。",
+      "point": "目的のサブスクリプションが表示されない場合は、サインイン中のアカウントと選択中のディレクトリを確認する。",
+      "origin": "2026-12-24 AZ-900 Q131 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/entra/fundamentals/how-subscriptions-associated-directory"
+    },
+    {
+      "id": "744",
+      "section_no": 129,
+      "category": "Azure/クラウド",
+      "question": "パスワードを入力せず、端末の顔認証や指紋などを使ってサインインする方法の例は？",
+      "answer": "パスキー（FIDO2）によるパスワードレス認証。",
+      "explanation": "パスキーでは、端末の顔認証や指紋、PINなどで本人確認を行い、公開鍵を使った方式でサインインする。生体情報は認証先のサービスに送られない。",
+      "point": "端末を紛失した場合に備えて、別のサインイン手段と復旧手順を確認する。",
+      "origin": "2026-12-24 AZ-900 Q137 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/entra/identity/authentication/concept-authentication-passwordless"
+    },
+    {
+      "id": "745",
+      "section_no": 130,
+      "category": "Azure/クラウド",
+      "question": "App ServiceからAzure Storageを使いたい。アプリに接続用の秘密情報を保存せずに認証する仕組みは？",
+      "answer": "マネージドID。ストレージに対する必要な権限は別途付与する。",
+      "explanation": "マネージドID（Managed Identity）を使うと、App Serviceはパスワードやアクセスキーをコードに埋め込まずにMicrosoft Entra IDからアクセストークンを取得できる。",
+      "point": "Blobの読み取りだけが必要な場合は、対象範囲に「ストレージ BLOB データ閲覧者」などの必要最小限のロールを付与する。",
+      "origin": "2026-12-24 AZ-900 Q138 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview"
     }
   ],
   "archivedCards": [],
