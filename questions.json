@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-24-approved-dbms-746-seq",
+  "revision": "2026-12-24-approved-gateway-747",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 747,
+  "nextId": 748,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -7479,6 +7479,16 @@
       "explanation": "DBMSは、OSと業務アプリケーションの間で、データの検索・更新やトランザクション管理などの共通機能を提供する。",
       "point": "構成図でJavaアプリがPostgreSQLに接続している場合、PostgreSQLがデータ管理を担うミドルウェアに当たる。",
       "origin": "2026-12-24 DBの3層スキーマ Q2 ／ ITを分かりやすく解説 ／ https://www.youtube.com/watch?v=uJ6_WaKWoWY"
+    },
+    {
+      "id": "747",
+      "section_no": 72,
+      "category": "ネットワーク",
+      "question": "デフォルトゲートウェイを担う機器は？",
+      "answer": "ルーターやL3スイッチ。",
+      "explanation": "IPパケットを別のネットワークへ転送するルーティング機能を持つ機器が担う。",
+      "point": "端末には通常、同一サブネット上のゲートウェイのIPアドレスを設定する。",
+      "origin": "2026-12-24 ユーザー選択問題"
     }
   ],
   "archivedCards": [],
