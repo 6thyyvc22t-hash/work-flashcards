@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-24-approved-gateway-747",
+  "revision": "2026-12-24-approved-java-749",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 748,
+  "nextId": 750,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -7488,6 +7488,26 @@
       "answer": "ルーターやL3スイッチ。",
       "explanation": "IPパケットを別のネットワークへ転送するルーティング機能を持つ機器が担う。",
       "point": "端末には通常、同一サブネット上のゲートウェイのIPアドレスを設定する。",
+      "origin": "2026-12-24 ユーザー選択問題"
+    },
+    {
+      "id": "748",
+      "section_no": 91,
+      "category": "Web/Java",
+      "question": "Javaが異なるOSで動作できる理由は？",
+      "answer": "各OSに対応したJVMが共通のバイトコードを実行するため。",
+      "explanation": "Javaのソースコードはバイトコードにコンパイルされ、各環境のJVMが実行する。",
+      "point": "OS固有のライブラリなどへの依存がある場合は移植性に注意する。",
+      "origin": "2026-12-24 ユーザー選択問題"
+    },
+    {
+      "id": "749",
+      "section_no": 92,
+      "category": "Web/Java",
+      "question": "JITコンパイラとは？",
+      "answer": "プログラムの実行中にバイトコードを機械語に変換し、処理を高速化する仕組み。",
+      "explanation": "JVMは頻繁に実行されるコードなどを実行時にコンパイルして最適化する。",
+      "point": "起動直後とウォームアップ後では性能が異なる場合がある。",
       "origin": "2026-12-24 ユーザー選択問題"
     }
   ],
