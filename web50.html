@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Web開発 50問｜仕事用単語帳</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192c41;--teal:#046d65;--line:#d6e0e3;--dim:#526577;--paper:#f4f7f8;--tint:#e1f5ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+main,.bar{max-width:780px;margin:auto;padding:0 16px}
+main{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+a{color:var(--teal);font-weight:650;text-underline-offset:3px}
+header{padding:20px 0 8px}
+h1{font-size:clamp(25px,5vw,32px);margin:12px 0 4px;line-height:1.4;letter-spacing:.02em}
+small,.meta,p{font-size:13px;color:var(--dim)}
+p{margin:6px 0}
+.row,.tools,.section,.meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools{flex-wrap:wrap;margin:12px 0 0}
+button,select{color:var(--ink);background:white;border:1px solid var(--line);border-radius:11px;min-height:44px;padding:8px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+select{min-width:0;flex:1;font-size:16px;max-width:100%}
+button:disabled{opacity:.46;cursor:default}
+button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #d2891c;outline-offset:2px}
+.link{border:0;padding:6px 2px;color:var(--teal);background:none;font-size:13px}
+h2{font-size:17px;line-height:1.45;margin:0}
+.section{margin:20px 0 6px}
+.section button{white-space:nowrap}
+label{background:white;border:1px solid var(--line);border-radius:16px;padding:15px 16px;display:block;margin-bottom:12px;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 2px 3px #192c4105;touch-action:manipulation}
+label.picked{border-color:var(--teal);background:#f2fffb;box-shadow:inset 0 0 0 1px var(--teal)}
+label.locked{cursor:auto;background:#edf1f3}
+.meta{font-size:12px;font-weight:600;line-height:1.5}
+.meta b{font-size:14px;letter-spacing:.04em;color:var(--teal);margin-right:10px}
+input{margin:0;width:24px;height:24px;accent-color:var(--teal);vertical-align:middle;cursor:pointer}
+strong{display:block;font-size:16px;line-height:1.6;margin:8px 0 11px}
+.ans{display:flex;align-items:baseline;gap:9px;border-top:1px solid var(--line);padding-top:11px}
+.ans b{color:var(--teal)}
+.ans span{min-width:0}
+#target{background:#e6eef2;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px;overflow-wrap:anywhere}
+#note{overflow-wrap:anywhere;font-weight:600;color:var(--teal);margin:0 0 6px;max-height:72px;overflow:auto}
+#note:empty,[hidden]{display:none!important}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 24px #1a37440b;padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:4}
+#save{background:var(--teal);color:white;font-size:16px;min-height:50px;border:0;flex:1}
+#count{font-size:22px;line-height:1.25;font-weight:750;color:var(--teal);font-variant-numeric:tabular-nums}
+#copy{font-size:12px}
+textarea{width:100%;font:inherit}
+#filter.active{background:var(--tint);color:var(--teal);border-color:var(--teal)}
+@media(max-width:410px){.tools select{flex-basis:100%}.tools button{flex:1}label{padding:13px}.section h2{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="row"><a href="./">‹ 仕事用単語帳</a><small>一問一答　全50問</small></div>
+<h1>Web開発の復習</h1>
+<p>問題と答えを読み、覚えたいカードをタップして選択します。分野を切り替えても選択は残ります。</p>
+<div id="target" role="status">登録先を確認中…</div>
+<p>元の単語帳をもとにした応用問題です。同じ問題文は除外します。聞き方が違う問題は別カードになります。</p>
+</header>
+<div class="tools">
+<select id="topic" aria-label="分野を選択"><option value="-1">全分野</option></select>
+<button id="all">全問選択</button>
+<button id="filter" aria-pressed="false">選択分のみ</button>
+</div>
+<noscript>カードの表示と登録にはJavaScriptを有効にしてください。</noscript>
+<div id="list"></div>
+<p id="empty" hidden>選択中の問題はありません。「すべて表示」で一覧に戻れます。</p>
+<details><summary>登録先と同期について</summary>
+<p>ログイン中は仕事用単語帳の個人カードに追加します。同期完了を確認してから閉じてください。未ログインの場合は、このブラウザの下書きに保存します。共通問題が更新されると端末の古い下書きは自動適用されないため、ログインしての登録をおすすめします。</p>
+<p>共通問題への追加を依頼する場合は「番号をコピー」で依頼文をコピーし、チャットに貼り付けてください。個人カードにも登録すると重複することがあります。</p></details>
+<textarea hidden readonly id="manual" aria-label="コピー用の登録依頼"></textarea>
+</main>
+<footer><div class="bar">
+<div class="row"><span><span id="count">0</span> 問選択中</span><button class="link" id="clear">選択解除</button><button class="link" id="copy">番号をコピー</button></div>
+<p role="status" id="note"></p>
+<div class="row"><button id="save" disabled>単語帳に登録</button><a href="./" hidden id="open">単語帳を開く</a></div>
+</div></footer>
+<script type="module">
+const questions = [
+ {
+  "n": 1,
+  "question": "ブラウザが申請APIを呼び、申請APIが社員APIを呼ぶ。各通信のクライアントはどれ？",
+  "answer": "最初はブラウザ、次は申請API。通信ごとに、依頼を出す側がクライアントになる。",
+  "category": "Web/Java",
+  "refs": "253",
+  "id": "u80b1282c08924cef8b9f8a9ec40216e4"
+ },
+ {
+  "n": 2,
+  "question": "入力フォームの表示と、申請の承認可否の最終判定は、それぞれどこが担当する？",
+  "answer": "表示はフロントエンド、承認可否の最終判定はバックエンド。画面の表示状態だけで権限を判断しない。",
+  "category": "Web/Java",
+  "refs": "125・126",
+  "id": "uf4c735d3629842d4bde459fe1e209624"
+ },
+ {
+  "n": 3,
+  "question": "ブラウザがHTMLやCSSをもとに画面を描画する処理を何という？",
+  "answer": "レンダリング。",
+  "category": "Web/Java",
+  "refs": "569",
+  "id": "uf937ce98585748ca88bfb27d0476824a"
+ },
+ {
+  "n": 4,
+  "question": "申請ボタンの色や余白を変えたい。主に何を修正する？",
+  "answer": "CSS。文字の大きさ、配色、レイアウトなどを指定する。",
+  "category": "Web/Java",
+  "refs": "411",
+  "id": "ua72b5ace77974827a30ff76233530bf1"
+ },
+ {
+  "n": 5,
+  "question": "ブラウザ上で入力金額に応じて合計を再計算する代表的な言語は？",
+  "answer": "JavaScript。入力イベントに応じて計算し、結果を画面に反映できる。",
+  "category": "Web/Java",
+  "refs": "127",
+  "id": "u0659623054cd4160a638318dba419f63"
+ },
+ {
+  "n": 6,
+  "question": "Reactは何を作るためのライブラリ？",
+  "answer": "ユーザーインターフェース（UI）。例えば申請フォームや一覧画面を部品の組み合わせで作る。",
+  "category": "Web/Java",
+  "refs": "570",
+  "id": "ub29c5cb00ac741ff8db6caaf5d1d1cbd"
+ },
+ {
+  "n": 7,
+  "question": "複数の画面で使い回せるように作ったReactの検索欄などの部品を何という？",
+  "answer": "コンポーネント。表示内容や動作をひとまとまりにできる。",
+  "category": "Web/Java",
+  "refs": "129",
+  "id": "u353e42b200b5453aa220086b6b4cedc9"
+ },
+ {
+  "n": 8,
+  "question": "ページ全体を毎回読み直さず、表示内容を切り替えて画面遷移するWebアプリの構成は？",
+  "answer": "SPA（Single Page Application）。一つのページを土台に必要な部分を更新する。",
+  "category": "Web/Java",
+  "refs": "128",
+  "id": "uf6105dd7a0774a7abf1580f2caeda223"
+ },
+ {
+  "n": 9,
+  "question": "検索ボタンを押すと、ページ全体を再読み込みせずにサーバーから結果を取得した。この通信手法は？",
+  "answer": "Ajax。JavaScriptから非同期に通信する手法で、SPA以外のページでも使える。",
+  "category": "Web/Java",
+  "refs": "571",
+  "id": "ub2024aad699b47229886e5b6b6e9aae4"
+ },
+ {
+  "n": 10,
+  "question": "申請額が未入力、または上限超過でないかを検証する処理を何という？",
+  "answer": "バリデーション（入力チェック）。画面側では早く誤りを伝え、サーバー側でも業務上の条件を検証する。",
+  "category": "Web/Java",
+  "refs": "134",
+  "id": "u818d0758f3814ed6b66d21256f541447"
+ },
+ {
+  "n": 11,
+  "question": "HTTPとHTTPSの違いは？",
+  "answer": "HTTPSはTLSでHTTP通信を保護する。通信内容の暗号化や改ざんの検知、接続先の確認に使う。",
+  "category": "外部IF",
+  "refs": "101・683",
+  "id": "u637f306d34f24b019408a0091c84dc28"
+ },
+ {
+  "n": 12,
+  "question": "APIとエンドポイントの違いを、申請システムを例に説明すると？",
+  "answer": "APIは申請の取得や登録などを利用するための取り決め。エンドポイントはその具体的な接続先。例えば GET /requests/42 で申請42を取得する。",
+  "category": "外部IF",
+  "refs": "587",
+  "id": "u53d900a76b4d4580b9bc6474938efadc"
+ },
+ {
+  "n": 13,
+  "question": "REST APIで取得・更新の対象となる「申請42」のようなものを何という？",
+  "answer": "リソース。通常、個々のリソースをURIで識別する。",
+  "category": "外部IF",
+  "refs": "507",
+  "id": "uda580df7f27b4adc9f36efeb43102872"
+ },
+ {
+  "n": 14,
+  "question": "申請一覧を取得するHTTPメソッドは？",
+  "answer": "GET。例は GET /requests。",
+  "category": "外部IF",
+  "refs": "502",
+  "id": "u33583add22904844abd8d3db3ca93954"
+ },
+ {
+  "n": 15,
+  "question": "申請一覧のURLにデータを送って新しい申請を登録する場合、一般的に使うHTTPメソッドは？",
+  "answer": "POST。例は POST /requests。サーバーが新しい申請番号を割り当てる設計などで使う。",
+  "category": "外部IF",
+  "refs": "503",
+  "id": "u18425cd9710c4a2e8da559c3f8426043"
+ },
+ {
+  "n": 16,
+  "question": "既存の申請全体を置き換える場合と、備考だけを部分更新する場合のHTTPメソッドは？",
+  "answer": "全体の置き換えはPUT、部分更新はPATCH。利用できる操作はAPIの仕様で確認する。",
+  "category": "外部IF",
+  "refs": "504・505",
+  "id": "u6ecd39142eaf442a83e24f7d541d62be"
+ },
+ {
+  "n": 17,
+  "question": "「/requests?status=pending&page=2」の「status」と「page」は何と呼ぶ？",
+  "answer": "クエリパラメーター。status が pending、page が 2。",
+  "category": "外部IF",
+  "refs": "509",
+  "id": "u932dc407752142709c3c9341f4a57c70"
+ },
+ {
+  "n": 18,
+  "question": "データ形式を示すContent-Typeと、申請金額を含むJSON本文は、それぞれHTTPのどこに入る？",
+  "answer": "Content-Typeはヘッダー、JSON本文はボディ。ヘッダーはデータの扱い方などを伝える。",
+  "category": "外部IF",
+  "refs": "514",
+  "id": "u28babc30a0c043e79842cf7e9b3011c9"
+ },
+ {
+  "n": 19,
+  "question": "{\"id\":42,\"amount\":3000} は何形式？ 金額の値は数値か文字列か？",
+  "answer": "JSON形式。3000 は引用符がないので数値。文字列なら \"3000\" と書く。",
+  "category": "外部IF",
+  "refs": "103",
+  "id": "u4011bf10796c4f788044df375e6a7891"
+ },
+ {
+  "n": 20,
+  "question": "APIキーで何を識別できる？ それだけで操作した社員まで特定できる？",
+  "answer": "通常はキーの発行先のアプリや利用契約などを識別する。アプリで共有するキーだけでは社員個人を特定できない。",
+  "category": "外部IF",
+  "refs": "589・591",
+  "id": "u59f56aa654d34cbe9646c22612bb6af2"
+ },
+ {
+  "n": 21,
+  "question": "ReactとSpring Bootは、典型的なWebシステムでどう役割を分担する？",
+  "answer": "Reactは画面表示や操作、Spring Bootはサーバー側のAPIや業務処理を実装する基盤を担う。",
+  "category": "Web/Java",
+  "refs": "003",
+  "id": "u6824130e64a5496db266b08e0eaf7676"
+ },
+ {
+  "n": 22,
+  "question": "DBにアクセスする典型的な処理で、Service・Repository・Controllerを呼ばれる順に並べ、役割を答えると？",
+  "answer": "Controllerが要求を受け、Serviceが業務処理を行い、RepositoryがDBにアクセスする。典型的な分担例。",
+  "category": "Web/Java",
+  "refs": "004",
+  "id": "uce4e984f96fb4c3aa6ad1b4798ebe407"
+ },
+ {
+  "n": 23,
+  "question": "「申請額が10万円以上なら部長決裁」というルールは、Controller・Service・Repositoryのどこに置くのが自然？",
+  "answer": "この構成ならService。複数の画面やAPIから同じ業務ルールを使えるようにする。",
+  "category": "Web/Java",
+  "refs": "004・245",
+  "id": "u17365fa505d74678961deb61f6cb928a"
+ },
+ {
+  "n": 24,
+  "question": "DAOとDTOのうち、DBにアクセスするのはどちら？ もう一方の役割は？",
+  "answer": "DAOがDBアクセスを担当し、DTOは処理間でデータを受け渡す。",
+  "category": "Web/Java",
+  "refs": "488",
+  "id": "u59dd322447c24059abda73b40a4adca3"
+ },
+ {
+  "n": 25,
+  "question": "Entityに内部管理項目がある。画面に必要な項目だけをDTOに詰め替える利点は？",
+  "answer": "不要な情報の返却を防ぎ、画面向けのデータ形式をDBの構造から切り離せる。",
+  "category": "Web/Java",
+  "refs": "490・491",
+  "id": "u829489ab4e284162b6166e4e19e4db84"
+ },
+ {
+  "n": 26,
+  "question": "JavaからDBへ接続し、SQLを実行するための標準APIは？",
+  "answer": "JDBC（Java Database Connectivity）。",
+  "category": "Web/Java",
+  "refs": "627",
+  "id": "u1be7d6b594f24d15a85883fdaddc9468"
+ },
+ {
+  "n": 27,
+  "question": "SQLの検索結果をJavaオブジェクトに対応付ける、単語帳に登場するSQLマッピング用フレームワークは？",
+  "answer": "MyBatis。SQLとJavaオブジェクトの対応付けを支援する。Spring Bootと組み合わせて使える。",
+  "category": "Web/Java",
+  "refs": "626・628",
+  "id": "ua48f274ca6024eeaa51e7d3d79936dc1"
+ },
+ {
+  "n": 28,
+  "question": "典型的なMVC構成で、ServletとJSPはそれぞれ何を担当する？",
+  "answer": "Servletはリクエストの受付や処理の振り分け、JSPは処理結果を組み込んだHTMLの生成を担当する。",
+  "category": "Web/Java",
+  "refs": "647",
+  "id": "u0fea362701824f18ba62b44d47e8fb8f"
+ },
+ {
+  "n": 29,
+  "question": "Apache HTTP ServerとApache Tomcatの役割の違いは？",
+  "answer": "前者は静的ファイルの配信やリバースプロキシなどを担うWebサーバー。後者はJava Servletなどを実行するコンテナで、HTTP要求も受けられる。",
+  "category": "Web/Java",
+  "refs": "660",
+  "id": "u66089e2e63a04d01824ee90499b0dca4"
+ },
+ {
+  "n": 30,
+  "question": "日中の申請受付APIと夜間の大量集計に、Spring BootとSpring Batchをどう使う？",
+  "answer": "受付APIはSpring Bootで構築できる。大量集計にはSpring Batchのジョブ管理や再開機能を活用できる。バッチもSpring Bootで起動できる。",
+  "category": "Web/Java",
+  "refs": "541",
+  "id": "u79d2f5100b6341608990aadce1c1f82b"
+ },
+ {
+  "n": 31,
+  "question": "「本人かを確認すること」と「承認操作を許可するか決めること」をそれぞれ何という？",
+  "answer": "前者は認証、後者は認可。ログインできても承認権限があるとは限らない。",
+  "category": "認証/セキュリティ",
+  "refs": "114・115",
+  "id": "u40d08c86685c489aa1be453fede3cb13"
+ },
+ {
+  "n": 32,
+  "question": "HTTPがステートレスだと、ログイン成功後の次の要求で何が自動的には引き継がれない？",
+  "answer": "HTTP自体は前回のログイン結果を自動的に引き継がない。次の要求でも利用者を判別する仕組みが必要になる。",
+  "category": "Web/Java",
+  "refs": "182",
+  "id": "u2541bd8a165b4d20ab73fceef73adf2e"
+ },
+ {
+  "n": 33,
+  "question": "ログイン後の一覧表示や詳細表示を、同じ利用者の一連の操作として管理する単位は？",
+  "answer": "セッション。ログイン状態や作業状態を管理するために使う。",
+  "category": "Web/Java",
+  "refs": "270",
+  "id": "u8a966227a48f40509d536542bce4b171"
+ },
+ {
+  "n": 34,
+  "question": "サーバー側セッション方式で、セッションIDを入れたCookieと利用者情報は、それぞれどこに保存する？",
+  "answer": "Cookieはブラウザ側。IDに対応する利用者情報はサーバー側のメモリや共有ストアに保存する。",
+  "category": "Web/Java",
+  "refs": "523・271",
+  "id": "ue8d934e9959d418cb7387fec2f42ed3d"
+ },
+ {
+  "n": 35,
+  "question": "一覧画面を開くとき、サーバーはCookieの中の何を使ってログイン済みの利用者を判別する？",
+  "answer": "セッションID。そのIDで有効なセッションを検索し、対応する利用者を特定する。",
+  "category": "Web/Java",
+  "refs": "271・273",
+  "id": "u7f5023fc5b0946d7a253b219f1431266"
+ },
+ {
+  "n": 36,
+  "question": "無操作のまま30分経つと再ログインが必要になる。この仕組みは？",
+  "answer": "セッションタイムアウト。この例では無操作時間を基準にセッションを無効にしている。",
+  "category": "Web/Java",
+  "refs": "272",
+  "id": "udb2d84ba0643431a8f83d4292149c9be"
+ },
+ {
+  "n": 37,
+  "question": "ログイン情報をAPサーバーAのメモリだけに保存した。次の要求がBに届くと何が起こり得る？",
+  "answer": "Bがセッションを参照できず、未ログイン扱いになる可能性がある。セッションの保存先と振り分け先を確認する。",
+  "category": "ネットワーク",
+  "refs": "486・487",
+  "id": "u8074e2ab9f2c4aa5ae2effe25f51db22"
+ },
+ {
+  "n": 38,
+  "question": "同じ利用者の要求を原則として同じAPサーバーに振り分ける機能は？",
+  "answer": "セッションアフィニティ。振り分け先が停止したときのセッション保持は別途検討する。",
+  "category": "ネットワーク",
+  "refs": "486",
+  "id": "ue2ca72bcbc8b41d6b106a380e030e1c2"
+ },
+ {
+  "n": 39,
+  "question": "保護されたAPIを呼び出す際に、アクセス権限を示すために提示するトークンは？",
+  "answer": "アクセストークン。API側ではトークンの有効性や対象操作に必要な権限を確認する。",
+  "category": "認証/セキュリティ",
+  "refs": "122",
+  "id": "u92a523f11ab94cfdb70efb7154b8ba8e"
+ },
+ {
+  "n": 40,
+  "question": "トークンを発行するサーバーと、トークンを確認して申請データを返すサーバーをそれぞれ何という？",
+  "answer": "発行するのが認可サーバー、保護されたデータを提供するのがリソースサーバー。",
+  "category": "認証/セキュリティ",
+  "refs": "512・513",
+  "id": "ua4ec11e7bbaf4e5789065e9ad8133dbc"
+ },
+ {
+  "n": 41,
+  "question": "Webの1画面からホストの3画面を順に処理する。画面ラッピングの1対1と1対Nのどちら？",
+  "answer": "1対N。Web側の1画面がホスト側の複数画面に対応する。途中で失敗した場合の扱いも確認したい。",
+  "category": "外部IF",
+  "refs": "608",
+  "id": "u6c6ab59bd7c6469dafe109a896515fe4"
+ },
+ {
+  "n": 42,
+  "question": "申請本体と明細を同じDBに登録する。片方だけが保存されるのを防ぐには、両方の登録をどんな単位にまとめる？",
+  "answer": "本体と明細の登録を一つのトランザクションにまとめる。全件成功でコミットし、失敗時はロールバックする。",
+  "category": "DB",
+  "refs": "007",
+  "id": "u7c00434f0551452686c9141b41973bf7"
+ },
+ {
+  "n": 43,
+  "question": "2人が同じ申請を編集した。保存時にバージョン番号を比較して競合を検知する方式は？",
+  "answer": "楽観ロック。読み込み時と同じバージョンであることを更新条件にし、他の人の変更を上書きしないようにする。",
+  "category": "DB",
+  "refs": "144",
+  "id": "ua7c0f5e97c5e40c292b0aa2d274ea962"
+ },
+ {
+  "n": 44,
+  "question": "DBの更新後も一覧に古い値が出る。以前の検索結果を再利用する仕組みで、何を確認する？",
+  "answer": "キャッシュの有効期限や更新時の無効化処理。ブラウザ側とサーバー側のどこに古い情報が残っているかを切り分ける。",
+  "category": "Web/Java",
+  "refs": "275",
+  "id": "u0d7413adb7b4471db11b036b9e5f3587"
+ },
+ {
+  "n": 45,
+  "question": "帳票出力を依頼するとすぐ受付番号が返る。PDFは後で完成する。この処理方式は？",
+  "answer": "非同期処理。受付成功と帳票作成の完了を区別し、完了や失敗の確認方法を決める。",
+  "category": "外部IF",
+  "refs": "261",
+  "id": "u54c162073ef54e2cb0eb5f5f96c4a27f"
+ },
+ {
+  "n": 46,
+  "question": "帳票作成の依頼を、バッチが受け取れるまで一時的に保持する仕組みは？",
+  "answer": "メッセージキュー。受付側と処理側が別のタイミングで動ける。",
+  "category": "外部IF",
+  "refs": "105",
+  "id": "u569451dbaf0f4834b2a01ad18fe116c9"
+ },
+ {
+  "n": 47,
+  "question": "同じ申請を再送しても、登録結果が1回分になる性質は？ 実現方法を一つ挙げると？",
+  "answer": "冪等性。例えば同じ依頼には同じ依頼IDを使い、DBの一意制約などで重複登録を防ぐ。",
+  "category": "外部IF",
+  "refs": "113",
+  "id": "ub49384eaf95a4a5faa166e717ba41cd3"
+ },
+ {
+  "n": 48,
+  "question": "複数のサーバーにまたがる1件のAPI要求をログで追うには、単語帳にあるどのヘッダーを使う？",
+  "answer": "X-Request-ID。各処理で同じ識別子を引き継ぎ、ログにも記録して照合する。",
+  "category": "外部IF",
+  "refs": "609",
+  "id": "uc4a4aff5939648c2a1d8fc600c214f0c"
+ },
+ {
+  "n": 49,
+  "question": "Log4j 2で特定機能の詳細ログを一時的に増やしたい。コードにDEBUG出力がある場合、何を変更する？",
+  "answer": "対象のロガーのログレベルをDEBUGに設定する。出力先のフィルターも確認し、調査後は設定を戻す。",
+  "category": "Web/Java",
+  "refs": "622・623",
+  "id": "u56971eb31a6c45b38dfbe6dc5ee7c006"
+ },
+ {
+  "n": 50,
+  "question": "開発環境と本番環境でDB接続先が違う。コードに直接書き込まずに設定を切り替えるSpringの仕組みは？",
+  "answer": "Spring Profiles。環境別の設定を用意し、起動時などに使用するプロファイルを指定する。",
+  "category": "Web/Java",
+  "refs": "665・244",
+  "id": "ubaae21d1502b4407920a2990d56cb208"
+ }
+];
+const titles=['ブラウザと画面表示','HTTPとREST API','JavaとSpring Boot','ログインと権限管理','設計レビューと障害対応'];
+const $=id=>document.getElementById(id);
+const selected=new Set();
+const selectionKey='work-web50-selection-v1';
+try{
+  const saved=JSON.parse(sessionStorage.getItem(selectionKey)||'[]');
+  for(const n of saved)if(Number.isInteger(n)&&n>=1&&n<=50)selected.add(n);
+}catch{}
+const draftKey='work-flashcards-deck-draft-v2';
+let base,deck,sync,uid,mode='',only=false,draftRaw,auth,initialized=false;
+const norm=s=>s.normalize('NFKC').replace(/[\s?。]/g,'').toLowerCase();
+const elements=[],groups=[];
+const make=(tag,parent,text,cls)=>{
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  if(cls)el.className=cls;
+  parent.append(el);return el;
+};
+function build(){
+  titles.forEach((name,i)=>{
+    make('option',$('topic'),name).value=i;
+    const section=make('section',$('list'));
+    const top=make('div',section,undefined,'section');
+    make('h2',top,name);
+    const toggle=make('button',top,'まとめて選択','link');
+    groups.push({section,toggle});
+    toggle.onclick=()=>toggleRows(elements.filter(r=>r.group===i&&!r.status));
+    for(const item of questions.slice(10*i,10*i+10)){
+      const label=make('label',section);
+      const meta=make('span',label,undefined,'meta');
+      const info=make('span',meta);
+      make('b',info,'Q'+String(item.n).padStart(2,'0'));
+      make('span',info,item.category);
+      const flag=make('span',meta);
+      const check=make('input',meta);
+      check.type='checkbox';check.setAttribute('aria-label','問'+item.n+'を選択');
+      make('strong',label,item.question);
+      const a=make('span',label,undefined,'ans');
+      make('b',a,'A');make('span',a,item.answer);
+      check.onchange=()=>{if(check.checked)selected.add(item.n);else selected.delete(item.n);render()};
+      elements.push({item,label,check,flag,group:i,status:''});
+    }
+  });
+}
+function toggleRows(rows){
+  const remove=rows.every(r=>selected.has(r.item.n));
+  for(const {item} of rows)if(remove)selected.delete(item.n);else selected.add(item.n);
+  render();
+}
+function render(){
+  try{sessionStorage.setItem(selectionKey,JSON.stringify([...selected]))}catch{}
+  const topic=Number($('topic').value);
+  const inTopic=r=>topic===-1||topic===r.group;
+  let visible=0;
+  for(const r of elements){
+    const chosen=selected.has(r.item.n);
+    r.check.checked=chosen;r.check.disabled=r.check.hidden=!!r.status;
+    r.flag.textContent=r.status;r.flag.hidden=!r.status;
+    r.label.classList.toggle('locked',!!r.status);r.label.classList.toggle('picked',chosen);
+    r.label.hidden=only?!chosen:!inTopic(r);
+    if(!r.label.hidden)visible++;
+  }
+  groups.forEach(({section,toggle},i)=>{
+    const rows=elements.filter(r=>r.group===i);
+    section.hidden=!rows.some(r=>!r.label.hidden);
+    const free=rows.filter(r=>!r.status);
+    toggle.hidden=only||!free.length;
+    toggle.textContent=free.every(r=>selected.has(r.item.n))?'この分野を解除':'まとめて選択';
+  });
+  const rows=elements.filter(r=>inTopic(r)&&!r.status);
+  $('all').hidden=only;$('all').disabled=!rows.length;
+  $('all').textContent=rows.length&&rows.every(r=>selected.has(r.item.n))?'表示分を解除':topic<0?'全問選択':'この分野を選択';
+  $('topic').disabled=only;
+  $('filter').textContent=only?'すべて表示':'選択分のみ';
+  $('filter').setAttribute('aria-pressed',String(only));$('filter').classList.toggle('active',only);
+  $('count').textContent=selected.size;$('empty').hidden=visible!==0;
+  $('save').textContent=(selected.size?selected.size+'問を':'')+(mode==='local'?'この端末に登録':'単語帳に登録');
+  $('save').disabled=!selected.size||!mode;
+  $('clear').disabled=$('copy').disabled=!selected.size;
+  $('manual').hidden=true;
+}
+function reconcile(next){
+  deck=next;
+  const active=new Set(),archived=new Set(),ids=new Set(next.retiredIds||[]);
+  for(const c of next.cards){active.add(norm(c.question));active.add(c.id)}
+  for(const c of next.archivedCards){archived.add(norm(c.question));archived.add(c.id)}
+  for(const r of elements){
+    const q=norm(r.item.question),id=r.item.id;
+    r.status=active.has(q)||active.has(id)?'登録済み':archived.has(q)||archived.has(id)?'保管中':ids.has(id)?'削除済み':'';
+    if(r.status)selected.delete(r.item.n);
+  }
+  render();
+}
+function prepare(){
+  const nums={};
+  for(const c of [...deck.cards,...deck.archivedCards])nums[c.category]=Math.max(nums[c.category]||0,Number(c.section_no)||0);
+  return questions.filter(q=>selected.has(q.n)).map(({id,category,question,answer,n,refs})=>{
+    if(!deck.categories.includes(category))throw Error('分野が変更されています。再読み込みしてください。');
+    nums[category]=(nums[category]||0)+1;
+    return {id,category,question,answer,section_no:nums[category],explanation:'',point:'',origin:'Web開発の復習 Q'+n+'（関連カード '+refs+'）'};
+  });
+}
+function local(){
+  draftRaw=localStorage.getItem(draftKey);
+  const old=draftRaw===null?null:JSON.parse(draftRaw);
+  if(draftRaw!==null&&(!old||old.baseRevision!==base.revision||old.deck?.deckId!=='work-it'||!Array.isArray(old.deck.cards)||!Array.isArray(old.deck.archivedCards))){
+    throw Error('以前の下書きを保護しています。単語帳で下書きを確認するか、ログイン後にこの画面を再読み込みしてください。');
+  }
+  mode='local';
+  $('target').textContent='未ログイン · このブラウザだけに保存します。端末間で同期するには、仕事用単語帳でログインしてから戻ってください。';
+  reconcile(old?.deck||base);
+}
+function stop(message){
+  mode='';$('target').textContent=message;render();
+}
+async function setup(){
+  const get=async path=>{const res=await fetch(path,{cache:'no-store'});if(!res.ok)throw Error('読み込み失敗');return res.json()};
+  base=await get('questions.json');
+  if(base.deckId!=='work-it'||!Array.isArray(base.cards)||!base.revision)throw Error('単語帳を確認できません');
+  reconcile(base);
+  const config=JSON.parse(localStorage.getItem('work-flashcards-firebase-config-v1')||'null')||await get('firebase-config.json');
+  if(!/^work-flashcards-[a-z0-9-]+$/.test(config.projectId)||!config.appId||!config.apiKey)throw Error('設定を確認できません');
+  const [{initializeApp},{getAuth},{createDeckSync,mergeCloudDeck}]=await Promise.all([
+    import('https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js'),
+    import('./deck-sync.js')
+  ]);
+  auth=getAuth(initializeApp(config,'work-flashcards-sync'));
+  sync=createDeckSync({
+    onUser(user){
+      mode='';uid=user?.uid||null;
+      if(initialized){selected.clear();lastCount=0;$('note').textContent='';$('open').hidden=true}
+      initialized=true;
+      reconcile(base);
+      if(!uid){try{local()}catch(e){stop('端末の下書きを保護するため保存を停止しました。単語帳で下書きを確認するか、ログインしてから戻ってください。')}return}
+      $('target').textContent='個人カードを確認中…';
+    },
+    onDeck(changes,loaded){
+      if(!uid)return;
+      mode=loaded?'cloud':'';
+      reconcile(mergeCloudDeck(base,changes));
+      if(loaded)$('target').textContent='登録先　仕事用単語帳の個人カード（ログイン中）';
+    },
+    onStatus(message,error){
+      if(!uid)return;
+      if(error)lastCount=0;
+      if(error||!$('open').hidden){
+        $('note').textContent=message;
+        if(!error&&sync.loaded&&!sync.pendingCount&&lastCount)$('note').textContent=lastCount+'問を登録し、同期しました。';
+      }
+    }
+  });
+}
+let lastCount=0;
+function save(){
+  if(!mode||!selected.size)return;
+  const batch=prepare();
+  if(!batch.length)return;
+  if(!confirm(batch.length+'問を'+(mode==='local'?'このブラウザの下書き':'仕事用単語帳の個人カード')+'に登録しますか？'))return;
+  lastCount=0;
+  if(mode==='local'){
+    if(auth.currentUser||localStorage.getItem(draftKey)!==draftRaw)throw Error('保存先が変更されました。再読み込みしてください。');
+    const next={...deck,cards:deck.cards.concat(batch)};
+    const raw=JSON.stringify({baseRevision:base.revision,deck:next});
+    localStorage.setItem(draftKey,raw);
+    draftRaw=raw;lastCount=batch.length;reconcile(next);
+    $('note').textContent=lastCount+'問をこのブラウザに登録しました。';
+  }else{
+    if(!uid||auth.currentUser?.uid!==uid||!sync.loaded)throw Error('同期状態が変わりました。再読み込みしてください。');
+    for(const card of batch){
+      if(!sync.queueChange(card.id,{status:'active',card}))break;
+      lastCount++;
+    }
+    $('note').textContent=lastCount+'問を保存しました。同期中…';
+    if(lastCount!==batch.length){
+      $('note').textContent=lastCount+'問を保存しました。残りは端末の空き容量を確認後に再登録してください。';
+      lastCount=0;return;
+    }
+  }
+  only=false;$('open').hidden=false;render();
+}
+$('save').onclick=()=>{try{save()}catch(e){$('note').textContent=e.name==='QuotaExceededError'?'端末の空き容量が足りません。':e.message}};
+$('all').onclick=()=>toggleRows(elements.filter(r=>!r.label.hidden&&!r.status));
+$('clear').onclick=()=>{selected.clear();only=false;render()};
+$('filter').onclick=()=>{only=!only;render()};
+$('topic').onchange=render;
+$('copy').onclick=async()=>{
+  const msg='Web開発の復習50問のうち、問'+[...selected].sort((a,b)=>a-b).join('、')+'を仕事用単語帳の共通問題に登録して。問題文が同じものは除外して。';
+  try{await navigator.clipboard.writeText(msg);$('note').textContent='登録依頼をコピーしました。チャットに貼り付けてください。'}
+  catch{const area=$('manual');area.hidden=false;area.value=msg;area.focus();area.select();$('note').textContent='選択した文をコピーしてチャットに貼り付けてください。'}
+};
+addEventListener('storage',e=>{if(mode==='local'&&(e.key===draftKey||!e.key))stop('別の画面で単語帳が更新されました。再読み込みしてください。')});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+build();render();
+setup().catch(()=>stop('単語帳に接続できません。Safariで再読み込みするか、「番号をコピー」でチャットから登録を依頼できます。'));
+</script>
+</body>
+</html>
