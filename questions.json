@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-24-approved-az900-745-seq",
+  "revision": "2026-12-24-approved-dbms-746-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 746,
+  "nextId": 747,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -7469,6 +7469,16 @@
       "explanation": "マネージドID（Managed Identity）を使うと、App Serviceはパスワードやアクセスキーをコードに埋め込まずにMicrosoft Entra IDからアクセストークンを取得できる。",
       "point": "Blobの読み取りだけが必要な場合は、対象範囲に「ストレージ BLOB データ閲覧者」などの必要最小限のロールを付与する。",
       "origin": "2026-12-24 AZ-900 Q138 ／ Microsoft Learn ／ https://learn.microsoft.com/ja-jp/entra/identity/managed-identities-azure-resources/overview"
+    },
+    {
+      "id": "746",
+      "section_no": 51,
+      "category": "DB",
+      "question": "DBMSはソフトウェアの何に分類される？",
+      "answer": "ミドルウェア。",
+      "explanation": "DBMSは、OSと業務アプリケーションの間で、データの検索・更新やトランザクション管理などの共通機能を提供する。",
+      "point": "構成図でJavaアプリがPostgreSQLに接続している場合、PostgreSQLがデータ管理を担うミドルウェアに当たる。",
+      "origin": "2026-12-24 DBの3層スキーマ Q2 ／ ITを分かりやすく解説 ／ https://www.youtube.com/watch?v=uJ6_WaKWoWY"
     }
   ],
   "archivedCards": [],
