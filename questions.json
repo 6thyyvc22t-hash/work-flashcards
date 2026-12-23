@@ -2,9 +2,9 @@
   "schemaVersion": 2,
   "deckId": "work-it",
   "title": "仕事理解用 デジタル単語帳",
-  "revision": "2026-12-23-approved-docker-689-seq",
+  "revision": "2026-12-23-approved-svf-ucx-695-seq",
   "description": "一般化したIT技術知識。承認された候補のみ追加する。",
-  "nextId": 690,
+  "nextId": 696,
   "categories": [
     "メインフレーム",
     "Web/Java",
@@ -6909,6 +6909,66 @@
       "explanation": "一般的なOSレベルのコンテナはホスト側のカーネルを共有してプロセスを隔離する。仮想マシンは仮想化されたハードウェア上でゲストOSを起動する。",
       "point": "実行環境の分離方式、OSの要件、資源消費、運用管理の違いを確認する。",
       "origin": "2026-12-23 ユーザー選択問題（Docker学習・一般知識）"
+    },
+    {
+      "id": "690",
+      "section_no": 43,
+      "category": "帳票",
+      "question": "UCXのタイマー監視を利用した帳票印刷の流れは？",
+      "answer": "業務アプリがCSVを配置 → UCXが検知 → SVF実行部が帳票を生成 → プリンターへ送信。",
+      "explanation": "UCXは監視対象のファイルを取り込み、ジョブの設定に従ってSVF実行部へデータを渡す。",
+      "point": "未出力時は、ファイルの配置、UCXの処理記録、帳票生成、印刷先の順に確認する。",
+      "origin": "2026-12-23 帳票の仕組み Q13 ／ https://www.wingarc.com/product/svf/example/key.html"
+    },
+    {
+      "id": "691",
+      "section_no": 44,
+      "category": "帳票",
+      "question": "SVFで帳票を出力する場合、UCXは必須か？",
+      "answer": "必須ではない。業務アプリからSVFのAPIを呼び出す方法もある。",
+      "explanation": "ファイル連携ではUCXが入力データを受け渡す。API連携では業務アプリがSVFの機能を呼び出して出力を制御できる。",
+      "point": "構成図では、どの処理が帳票出力を開始し、どこで結果を受け取るかを確認する。",
+      "origin": "2026-12-23 帳票の仕組み Q14 ／ https://www.wingarc.com/product/svf/example/key.html"
+    },
+    {
+      "id": "692",
+      "section_no": 45,
+      "category": "帳票",
+      "question": "UCXが読み込めるデータ形式には何がある？",
+      "answer": "CSV、固定長テキスト、XMLなど。",
+      "explanation": "CSVは区切り文字、固定長テキストは各項目の長さ、XMLは要素や属性などでデータを表す。",
+      "point": "入力形式に加え、文字コードや項目と帳票フィールドの対応を確認する。",
+      "origin": "2026-12-23 帳票の仕組み Q15 ／ https://www.wingarc.com/product/svf/output/on-premises/lineup/connect_suite.html"
+    },
+    {
+      "id": "693",
+      "section_no": 46,
+      "category": "帳票",
+      "question": "SVF Web Direct Printの利用に必要なものは？",
+      "answer": "Webアプリ側のJavaScriptライブラリと、利用者PC側の印刷用モジュール。",
+      "explanation": "WebアプリからJavaScript APIを呼び出し、利用者PCにインストールしたモジュールと連携して印刷する。",
+      "point": "特定のPCだけで印刷できない場合は、通常印刷の可否とモジュールの導入・起動状態を確認する。",
+      "origin": "2026-12-23 帳票の仕組み Q32 ／ https://jpn.nec.com/websam/svf/kinou_print.html"
+    },
+    {
+      "id": "694",
+      "section_no": 47,
+      "category": "帳票",
+      "question": "サーバー直接印刷とクライアント印刷の違いは？",
+      "answer": "サーバー直接印刷はサーバー側から、クライアント印刷は利用者PC側からプリンターへデータを送信する。",
+      "explanation": "サーバーからLPRで印刷する構成や、SVF Web Direct Printを使って利用者PCから印刷する構成がある。",
+      "point": "印刷ボタンの位置だけで判断せず、どの機器からプリンターへ通信するかを確認する。",
+      "origin": "2026-12-23 帳票の仕組み Q35 ／ https://www.wingarc.com/product/svf/output/on-premises/lineup/java_print.html ／ https://www.wingarc.com/product/svf/output/on-premises/lineup/web_pdf.html"
+    },
+    {
+      "id": "695",
+      "section_no": 48,
+      "category": "帳票",
+      "question": "印刷におけるPDLとは？",
+      "answer": "Page Description Language（ページ記述言語）。文字や図形をどこにどう印刷するかプリンターに伝える言語。",
+      "explanation": "印刷データには文字、図形、配置などを表す命令が含まれる。PDLの例にはPostScriptやPCLがある。",
+      "point": "プリンターの交換時は、送信側が生成するPDLを新しい機種が解釈できるか確認する。",
+      "origin": "2026-12-23 帳票の仕組み Q39 ／ https://navi.wingarc.com/product/svf/9260"
     }
   ],
   "archivedCards": [],
